@@ -1,0 +1,1497 @@
+# ```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>6-IN-1 CHAOS SUITE — Frame, Grid, Ghost, Pixel, Radial &amp; Baumkuchen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308080a'/><polygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23b5a642' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%2300ff99'/><circle cx='22' cy='12' r='2' fill='%23ff0055'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: rgba(12, 12, 16, 0.89);
+      --surface-elevated: rgba(24, 24, 32, 0.96);
+      --border: rgba(255, 255, 255, 0.24);
+      --border-strong: rgba(255, 255, 255, 0.72);
+      --accent: #00ff99;
+      --accent-2: #ff0055;
+      --durian: #b5a642;
+      --durian-light: #e6d67a;
+      --text: #f0f0f0;
+      --muted: #9a9aa6;
+      --radius: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 72px;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ドリアンのモザイク背景 */
+    .fruit-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .fruit-bg canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: blur(6px) contrast(1.18) saturate(1.24);
+      opacity: 0.44;
+      transform: scale(1.04);
+    }
+    /* スキャンライン＆グリッド */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 3px, 18px 18px, 18px 18px;
+    }
+
+    .container { width: 100%; max-width: 820px; position: relative; }
+
+    .lang-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sys-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      color: var(--durian-light);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--text);
+      color: #000;
+    }
+
+    header {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: 4px 4px 0 rgba(181, 166, 66, 0.36);
+    }
+    .header-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      text-shadow: 2px 0 rgba(255, 0, 85, 0.65), -2px 0 rgba(0, 255, 153, 0.55);
+      text-transform: uppercase;
+    }
+    header h1 span {
+      font-family: "IBM Plex Mono", monospace;
+      background: var(--text);
+      color: #000;
+      padding: 0 6px;
+      margin: 0 2px;
+      text-shadow: none;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+
+    /* 6種ツール切り替えタブ */
+    .tool-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .tool-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+    .tool-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .tool-tab .num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      color: var(--durian-light);
+    }
+    .tool-tab .name {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tool-tab.active {
+      background: var(--text);
+      border-color: var(--text);
+      box-shadow: 3px 3px 0 var(--accent-2);
+    }
+    .tool-tab.active .num,
+    .tool-tab.active .name {
+      color: #000;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
+    }
+    .card-title {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      color: #000;
+      background: var(--accent);
+      padding: 2px 6px;
+      font-weight: 700;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .upload-box {
+      border: 1px dashed var(--border-strong);
+      padding: 14px 12px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.55);
+    }
+    .upload-box:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-style: solid;
+    }
+    .upload-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text);
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+    .upload-box input[type="file"] {
+      width: 100%;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .meta-info {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 14px;
+      word-break: break-all;
+    }
+    .warn {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 10px;
+      color: #ffb86c;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .control-row { margin-bottom: 12px; }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .control-row label strong {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    input[type="range"]:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      background: #000;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      outline: none;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+    select:focus { border-color: var(--text); }
+
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+
+    .telemetry-bar {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .telemetry-bar span b { color: var(--durian-light); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #000;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 3px 3px 0 #ff0055;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #00ff99;
+      border-color: #00ff99;
+      box-shadow: 3px 3px 0 #fff;
+    }
+    .btn-primary:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-secondary {
+      padding: 13px 14px;
+      border: 1px solid var(--border-strong);
+      background: #000;
+      color: var(--text);
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-secondary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    canvas#workCanvas {
+      max-width: 100%;
+      max-height: 390px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    canvas#workCanvas.pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    video#resultVideo {
+      width: 100%;
+      max-height: 390px;
+      background: #000;
+      display: none;
+      border: 1px solid var(--border-strong);
+    }
+
+    .result-actions {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .download-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      text-align: center;
+      background: #00ff99;
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid #000;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+    .btn-share-main {
+      width: 100%;
+      padding: 10px;
+      background: #000;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+    .btn-share-main:hover { background: var(--text); color: #000; }
+    .btn-share {
+      width: 100%;
+      padding: 9px 10px;
+      background: #000;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+    .btn-share:hover { border-color: var(--text); background: var(--surface-elevated); }
+
+    .status {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 11px;
+      color: #00ff99;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    footer a { color: var(--text); font-weight: 700; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="fruit-bg" aria-hidden="true">
+    <canvas id="fruitBgCanvas" width="96" height="64"></canvas>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="lang-bar">
+      <span class="sys-tag" id="fruitTag">BG: DURIAN · 6-IN-1 SUITE</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnJa">日本語</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-kicker">6-IN-1 CHAOS SUITE / Local Browser Engine</div>
+      <h1>1000 <span>CHAOS</span> SUITE</h1>
+      <p id="subtitle">1000 knives / Rubik / Ghost Shift / Pixel Strobe / Radial 360 / Baumkuchen</p>
+    </header>
+
+    <!-- 6種ツール切り替えタブ -->
+    <div class="tool-tabs" role="tablist" aria-label="Effect Modes">
+      <button type="button" class="tool-tab active" data-tool="knives">
+        <span class="num">01</span>
+        <span class="name">1000 knives</span>
+      </button>
+      <button type="button" class="tool-tab" data-tool="rubik">
+        <span class="num">02</span>
+        <span class="name">Rubik</span>
+      </button>
+      <button type="button" class="tool-tab" data-tool="ghost">
+        <span class="num">03</span>
+        <span class="name">Ghost Shift</span>
+      </button>
+      <button type="button" class="tool-tab" data-tool="pixel">
+        <span class="num">04</span>
+        <span class="name">Pixel Strobe</span>
+      </button>
+      <button type="button" class="tool-tab" data-tool="radial">
+        <span class="num">05</span>
+        <span class="name">Radial 360</span>
+      </button>
+      <button type="button" class="tool-tab" data-tool="baum">
+        <span class="num">06</span>
+        <span class="name">Baumkuchen</span>
+      </button>
+    </div>
+
+    <!-- Step 1: Media Inputs -->
+    <div class="card">
+      <div class="card-title">
+        <span id="titleStep1">1. 素材を読み込む（動画・画像）</span>
+        <span class="mode-badge" id="activeBadge">01 · 1000 KNIVES</span>
+      </div>
+
+      <!-- 1000 knives 用 4スロット -->
+      <div id="slotsKnives" class="grid-2">
+        <div class="upload-box">
+          <label for="fileA" id="lblSlotA">Slot A（ベース / 動画・画像）</label>
+          <input type="file" id="fileA" accept="video/*,image/*" />
+          <div class="meta-info" id="infoA">未選択</div>
+        </div>
+        <div class="upload-box">
+          <label for="fileB" id="lblSlotB">Slot B（切替 / 動画・画像）</label>
+          <input type="file" id="fileB" accept="video/*,image/*" />
+          <div class="meta-info" id="infoB">未選択</div>
+        </div>
+        <div class="upload-box">
+          <label for="fileC" id="lblSlotC">Slot C（任意）</label>
+          <input type="file" id="fileC" accept="video/*,image/*" />
+          <div class="meta-info" id="infoC">任意</div>
+        </div>
+        <div class="upload-box">
+          <label for="fileD" id="lblSlotD">Slot D（任意）</label>
+          <input type="file" id="fileD" accept="video/*,image/*" />
+          <div class="meta-info" id="infoD">任意</div>
+        </div>
+      </div>
+
+      <!-- 単一素材モード（02〜06）用 -->
+      <div id="slotSingle" class="upload-box" style="display:none;">
+        <label for="fileSingle" id="lblSingle">Source Media（動画・静止画 1ファイル）</label>
+        <input type="file" id="fileSingle" accept="video/*,image/*" />
+        <div class="meta-info" id="infoSingle">未選択</div>
+      </div>
+
+      <div class="warn" id="warnText">※1000 knivesはA・B必須（C・D任意）。他5種は単一素材で動作します。</div>
+    </div>
+
+    <!-- Step 2: Shared + Mode-Specific Settings -->
+    <div class="card">
+      <div class="card-title"><span id="titleStep2">2. 共通＆モード別パラメータ</span></div>
+
+      <div class="grid-2">
+        <div class="control-row">
+          <label><span id="lblResolution">解像度（スマホは480p推奨）</span></label>
+          <select id="resolutionMode"></select>
+        </div>
+        <div class="control-row">
+          <label><span id="lblFps">FPS</span></label>
+          <select id="fpsMode"></select>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label>
+          <span id="lblDuration">出力尺（秒）</span>
+          <strong id="durVal">3.0s (36 frames @ 12fps)</strong>
+        </label>
+        <input type="range" id="durationRange" min="1" max="8" step="0.5" value="3" />
+      </div>
+
+      <!-- 01: 1000 knives -->
+      <div id="panel-knives" class="tool-panel active">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>Start A</span><strong id="startAVal">0.0s</strong></label>
+            <input type="range" id="startA" min="0" max="30" step="0.1" value="0" />
+          </div>
+          <div class="control-row">
+            <label><span>Start B</span><strong id="startBVal">0.0s</strong></label>
+            <input type="range" id="startB" min="0" max="30" step="0.1" value="0" />
+          </div>
+          <div class="control-row">
+            <label><span>Start C</span><strong id="startCVal">0.0s</strong></label>
+            <input type="range" id="startC" min="0" max="30" step="0.1" value="0" />
+          </div>
+          <div class="control-row">
+            <label><span>Start D</span><strong id="startDVal">0.0s</strong></label>
+            <input type="range" id="startD" min="0" max="30" step="0.1" value="0" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>切替間隔</span></label>
+            <select id="knivesStep"></select>
+          </div>
+          <div class="control-row">
+            <label><span>並びパターン</span></label>
+            <select id="knivesPattern"></select>
+          </div>
+        </div>
+        <div class="control-row" style="margin-bottom:0;">
+          <label><span>音声チョップ</span></label>
+          <select id="knivesAudio"></select>
+        </div>
+      </div>
+
+      <!-- 02: Rubik -->
+      <div id="panel-rubik" class="tool-panel">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>グリッド分割 (N×N)</span><strong id="rubikGridVal">6 × 6</strong></label>
+            <input type="range" id="rubikGrid" min="3" max="10" step="1" value="6" />
+          </div>
+          <div class="control-row">
+            <label><span>砂嵐ホールド比率</span><strong id="rubikHoldVal">65%</strong></label>
+            <input type="range" id="rubikHold" min="20" max="85" step="5" value="65" />
+          </div>
+          <div class="control-row">
+            <label><span>収束カーブ強度</span><strong id="rubikCurveVal">6.0x</strong></label>
+            <input type="range" id="rubikCurve" min="2" max="12" step="0.5" value="6" />
+          </div>
+          <div class="control-row">
+            <label><span>シード</span><strong id="rubikSeedVal">#1000</strong></label>
+            <input type="range" id="rubikSeed" min="1" max="9999" step="1" value="1000" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>目地</span></label>
+            <select id="rubikSeam"></select>
+          </div>
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>ロック音</span></label>
+            <select id="rubikAudio"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03: Ghost Shift -->
+      <div id="panel-ghost" class="tool-panel">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>レイヤー数 (5〜16)</span><strong id="ghostLayersVal">10</strong></label>
+            <input type="range" id="ghostLayers" min="5" max="16" step="1" value="10" />
+          </div>
+          <div class="control-row">
+            <label><span>層間ディレイ (ms)</span><strong id="ghostDelayVal">42ms</strong></label>
+            <input type="range" id="ghostDelay" min="8" max="180" step="2" value="42" />
+          </div>
+          <div class="control-row">
+            <label><span>微振動 (px)</span><strong id="ghostJitterVal">6.0px</strong></label>
+            <input type="range" id="ghostJitter" min="0" max="28" step="0.5" value="6" />
+          </div>
+          <div class="control-row">
+            <label><span>減衰</span><strong id="ghostDecayVal">0.72</strong></label>
+            <input type="range" id="ghostDecay" min="0.25" max="0.95" step="0.01" value="0.72" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>合成モード</span></label>
+            <select id="ghostBlend"></select>
+          </div>
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>カラーシフト</span></label>
+            <select id="ghostTint"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04: Pixel Strobe -->
+      <div id="panel-pixel" class="tool-panel">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>最大モザイク (px)</span><strong id="pixelMaxVal">28px</strong></label>
+            <input type="range" id="pixelMax" min="6" max="64" step="2" value="28" />
+          </div>
+          <div class="control-row">
+            <label><span>減色階調</span><strong id="pixelLevelsVal">4</strong></label>
+            <input type="range" id="pixelLevels" min="2" max="16" step="1" value="4" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>変調方向</span></label>
+            <select id="pixelDir"></select>
+          </div>
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>LEDグリッド</span></label>
+            <select id="pixelLed"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05: Radial 360 -->
+      <div id="panel-radial" class="tool-panel">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>放射セクター</span><strong id="radialSectorsVal">12</strong></label>
+            <input type="range" id="radialSectors" min="4" max="24" step="2" value="12" />
+          </div>
+          <div class="control-row">
+            <label><span>同心円リング</span><strong id="radialRingsVal">3</strong></label>
+            <input type="range" id="radialRings" min="1" max="6" step="1" value="3" />
+          </div>
+          <div class="control-row">
+            <label><span>回転ジャンプ (deg)</span><strong id="radialSpinVal">65°</strong></label>
+            <input type="range" id="radialSpin" min="10" max="180" step="5" value="65" />
+          </div>
+          <div class="control-row">
+            <label><span>セクター挙動</span></label>
+            <select id="radialPattern"></select>
+          </div>
+        </div>
+        <div class="control-row" style="margin-bottom:0;">
+          <label><span>カットライン</span></label>
+          <select id="radialSeam"></select>
+        </div>
+      </div>
+
+      <!-- 06: Baumkuchen -->
+      <div id="panel-baum" class="tool-panel">
+        <div class="grid-2">
+          <div class="control-row">
+            <label><span>年輪リング数</span><strong id="baumRingsVal">9</strong></label>
+            <input type="range" id="baumRings" min="3" max="20" step="1" value="9" />
+          </div>
+          <div class="control-row">
+            <label><span>回転速度 (deg/f)</span><strong id="baumSpinVal">28°</strong></label>
+            <input type="range" id="baumSpin" min="0" max="120" step="2" value="28" />
+          </div>
+          <div class="control-row">
+            <label><span>伸縮ポンプ</span><strong id="baumStretchVal">0.18</strong></label>
+            <input type="range" id="baumStretch" min="0" max="0.55" step="0.01" value="0.18" />
+          </div>
+          <div class="control-row">
+            <label><span>中心コア固定</span><strong id="baumCoreVal">1</strong></label>
+            <input type="range" id="baumCore" min="0" max="4" step="1" value="1" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>位相パターン</span></label>
+            <select id="baumPattern"></select>
+          </div>
+          <div class="control-row" style="margin-bottom:0;">
+            <label><span>年輪ライン</span></label>
+            <select id="baumSeam"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row" id="singleStartRow" style="display:none; margin-top:12px; margin-bottom:0;">
+        <label><span>開始位置（動画のみ）</span><strong id="startSingleVal">0.0s</strong></label>
+        <input type="range" id="startSingle" min="0" max="30" step="0.1" value="0" disabled />
+      </div>
+
+      <div class="telemetry-bar">
+        <span>ENGINE: <b id="statEngine">KNIVES</b></span>
+        <span>FRAME: <b id="statFrame">0/0</b></span>
+        <span>FRUIT: <b id="statFruit">DURIAN</b></span>
+      </div>
+    </div>
+
+    <!-- Step 3: Render & Export -->
+    <div class="card">
+      <div class="card-title"><span id="titleStep3">3. プレビュー＆書き出し</span></div>
+      <div class="btn-row">
+        <button class="btn-primary" id="renderBtn" disabled>素材を読み込んでください</button>
+        <button type="button" class="btn-secondary" id="previewBtn" disabled>LIVE</button>
+      </div>
+      <div class="status" id="statusText" style="margin-top:10px;"></div>
+
+      <div class="preview-area" style="margin-top:12px;">
+        <canvas id="workCanvas" width="360" height="640"></canvas>
+        <video id="resultVideo" controls playsinline></video>
+        <div class="result-actions" id="resultActions">
+          <a id="downloadLink" class="download-btn" download="chaos_output.mp4">動画をダウンロード</a>
+          <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（OS共有シート）</button>
+          <button type="button" class="btn-share" id="copyTextBtn">テキストをコピー</button>
+        </div>
+      </div>
+    </div>
+
+    <footer id="footerText">
+      6-IN-1 CHAOS SUITE · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
+    </footer>
+  </div>
+
+  <script>
+    // ドリアン背景（固定表示）
+    const DURIAN = {
+      id: 'DURIAN',
+      bg: '#121105',
+      shell: '#6d6324',
+      spike: '#b5a642',
+      tip: '#e6d67a',
+      stem: '#4e3b28'
+    };
+
+    function renderDurianMosaic() {
+      document.getElementById('fruitTag').textContent = `BG: ${DURIAN.id} · 6-IN-1 SUITE`;
+      const c = document.getElementById('fruitBgCanvas');
+      const cx = c.getContext('2d');
+      const w = c.width, h = c.height;
+
+      cx.fillStyle = DURIAN.bg;
+      cx.fillRect(0, 0, w, h);
+
+      const drawDurian = (ox, oy, s) => {
+        cx.save();
+        cx.translate(ox, oy);
+
+        // 太い茎
+        cx.fillStyle = DURIAN.stem;
+        cx.fillRect(-s * 0.12, -s * 1.18, s * 0.24, s * 0.42);
+
+        // 楕円シェル
+        cx.fillStyle = DURIAN.shell;
+        cx.beginPath();
+        cx.ellipse(0, 0, s * 0.76, s * 0.96, 0, 0, Math.PI * 2);
+        cx.fill();
+
+        // トゲ（ピラミッド状）
+        const rows = 7;
+        const cols = 7;
+        for (let r = 0; r < rows; r++) {
+          const ny = ((r / (rows - 1)) * 2 - 1) * 0.78;
+          const rowWidth = Math.cos(ny * 1.1) * 0.68;
+          for (let col = 0; col < cols; col++) {
+            const nx = ((col / (cols - 1)) * 2 - 1) * rowWidth;
+            const px = nx * s;
+            const py = ny * s;
+            const angle = Math.atan2(py, px);
+            const len = s * 0.22;
+
+            cx.fillStyle = (r + col) % 2 === 0 ? DURIAN.spike : DURIAN.tip;
+            cx.beginPath();
+            cx.moveTo(px - Math.sin(angle) * 2.1, py + Math.cos(angle) * 2.1);
+            cx.lineTo(px + Math.cos(angle) * len, py + Math.sin(angle) * len);
+            cx.lineTo(px + Math.sin(angle) * 2.1, py - Math.cos(angle) * 2.1);
+            cx.closePath();
+            cx.fill();
+          }
+        }
+        cx.restore();
+      };
+
+      drawDurian(w * 0.17, h * 0.27, 15);
+      drawDurian(w * 0.83, h * 0.23, 13);
+      drawDurian(w * 0.50, h * 0.54, 21);
+      drawDurian(w * 0.21, h * 0.82, 14);
+      drawDurian(w * 0.84, h * 0.79, 16);
+    }
+    renderDurianMosaic();
+
+    const TOOL_META = {
+      knives: { code: '01 · 1000 KNIVES', label: 'KNIVES' },
+      rubik:  { code: '02 · RUBIK',        label: 'RUBIK' },
+      ghost:  { code: '03 · GHOST SHIFT',  label: 'GHOST' },
+      pixel:  { code: '04 · PIXEL STROBE', label: 'PIXEL' },
+      radial: { code: '05 · RADIAL 360',   label: 'RADIAL' },
+      baum:   { code: '06 · BAUMKUCHEN',   label: 'BAUM' }
+    };
+
+    const I18N = {
+      en: {
+        title: '6-IN-1 CHAOS SUITE — Frame, Grid, Ghost, Pixel, Radial & Baumkuchen',
+        subtitle: '1000 knives / Rubik / Ghost Shift / Pixel Strobe / Radial 360 / Baumkuchen',
+        step1: '1. Load Source Media',
+        step2: '2. Shared & Mode Parameters',
+        step3: '3. Preview & Export',
+        warnKnives: '* 1000 knives requires Slot A & B (C/D optional). Modes 02–06 use Single Media.',
+        warnSingle: '* Single image or video source for spatial/temporal destruction.',
+        btnNotReady: 'Load Media to Start',
+        btnReady: (name) => `Render ${name} Video`,
+        rendering: (f, t, p) => `Rendering: ${f} / ${t} (${p}%)`,
+        livePlaying: (f, t) => `Live Preview: ${f} / ${t}`,
+        done: (ext) => `Done! (${ext}) Preview above or click Download.`,
+        dl: (ext) => `Download Video (.${ext})`,
+        shareNative: 'Share Video (OS Share Sheet)',
+        copyText: 'Copy Caption',
+        shareCaption: 'Made with 6-IN-1 CHAOS SUITE',
+        copied: 'Caption copied.',
+        footer: '6-IN-1 CHAOS SUITE · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.'
+      },
+      ja: {
+        title: '6-IN-1 CHAOS SUITE — 1000 knives / Rubik / Ghost / Pixel / Radial / Baumkuchen',
+        subtitle: '1000 knives / Rubik / Ghost Shift / Pixel Strobe / Radial 360 / Baumkuchen',
+        step1: '1. 素材を読み込む（動画・画像）',
+        step2: '2. 共通＆モード別パラメータ',
+        step3: '3. プレビュー＆書き出し',
+        warnKnives: '※1000 knivesはA・B必須（C・D任意）。02〜06は単一素材で動作します。',
+        warnSingle: '※静止画・動画どちらにも対応。ブラウザ内で完結します。',
+        btnNotReady: '素材を読み込んでください',
+        btnReady: (name) => `${name} 動画を生成`,
+        rendering: (f, t, p) => `レンダリング中: ${f} / ${t} (${p}%)`,
+        livePlaying: (f, t) => `ライブプレビュー: ${f} / ${t}`,
+        done: (ext) => `完了！(${ext}) 上でプレビューするかダウンロードを押してください。`,
+        dl: (ext) => `動画をダウンロード (.${ext})`,
+        shareNative: '動画をシェア（OS共有シート）',
+        copyText: 'テキストをコピー',
+        shareCaption: '6-IN-1 CHAOS SUITE で生成しました',
+        copied: 'テキストをコピーしました。',
+        footer: '6-IN-1 CHAOS SUITE · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。'
+      }
+    };
+
+    const savedLang = localStorage.getItem('chaos_suite_lang');
+    let lang = (savedLang === 'en' || savedLang === 'ja')
+      ? savedLang
+      : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+
+    let currentTool = 'knives';
+    let liveRafId = null;
+    let audioCtx = null;
+    let lastRenderedBlob = null;
+    let lastRenderedFilename = 'chaos_output.mp4';
+    let lastRenderedExt = 'MP4';
+
+    const slots = ['A', 'B', 'C', 'D'];
+    const mediaItems = {};
+    const audioBuffers = {};
+    let singleMedia = null;
+    const frameRing = [];
+    const MAX_RING = 48;
+
+    const canvas = document.getElementById('workCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const srcCanvas = document.createElement('canvas');
+    const srcCtx = srcCanvas.getContext('2d', { alpha: false });
+    const smallCanvas = document.createElement('canvas');
+    const smallCtx = smallCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+
+    const resolutionMode = document.getElementById('resolutionMode');
+    const fpsMode = document.getElementById('fpsMode');
+    const durationRange = document.getElementById('durationRange');
+    const renderBtn = document.getElementById('renderBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const statusText = document.getElementById('statusText');
+    const resultVideo = document.getElementById('resultVideo');
+    const resultActions = document.getElementById('resultActions');
+    const downloadLink = document.getElementById('downloadLink');
+    const shareNativeBtn = document.getElementById('shareNativeBtn');
+    const copyTextBtn = document.getElementById('copyTextBtn');
+
+    const hiddenVideoContainer = document.createElement('div');
+    hiddenVideoContainer.style.cssText = 'position:fixed; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0.01; pointer-events:none;';
+    document.body.appendChild(hiddenVideoContainer);
+
+    function populateSelect(sel, opts, fallbackVal) {
+      const prev = sel.value || fallbackVal;
+      sel.innerHTML = '';
+      opts.forEach(([val, label]) => {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = label;
+        sel.appendChild(o);
+      });
+      if (opts.some(([v]) => v === prev)) sel.value = prev;
+      else if (fallbackVal) sel.value = fallbackVal;
+    }
+
+    function initSelects() {
+      populateSelect(resolutionMode, [['480', '480p (Mobile)'], ['720', '720p'], ['1080', '1080p']], '480');
+      populateSelect(fpsMode, [['24', '24 fps (1/24s)'], ['12', '12 fps (Fast)']], currentTool === 'knives' ? '12' : '24');
+      populateSelect(document.getElementById('knivesStep'), [['1', '1 Frame'], ['2', '2 Frames'], ['4', '4 Frames']], '1');
+      populateSelect(document.getElementById('knivesPattern'), [['sequential', 'Sequential'], ['anchor', 'Anchor A'], ['random', 'Chaos Shuffle']], 'sequential');
+      populateSelect(document.getElementById('knivesAudio'), [['chop', 'Sync Chop'], ['baseA', 'Base A'], ['mute', 'Mute']], 'chop');
+      populateSelect(document.getElementById('rubikSeam'), [['bevel', 'Rubik Bevel'], ['hairline', 'Hairline'], ['none', 'None']], 'bevel');
+      populateSelect(document.getElementById('rubikAudio'), [['click', 'Lock Click'], ['mute', 'Mute']], 'click');
+      populateSelect(document.getElementById('ghostBlend'), [['lighter', 'lighter'], ['screen', 'screen'], ['source-over', 'source-over']], 'lighter');
+      populateSelect(document.getElementById('ghostTint'), [['dreamcore', 'Dreamcore'], ['none', 'None'], ['horror', 'Horror'], ['psyche', 'Psychedelic']], 'dreamcore');
+      populateSelect(document.getElementById('pixelDir'), [['strobe', '1/24s Strobe'], ['converge', 'Mosaic → Sharp'], ['collapse', 'Sharp → Mosaic']], 'strobe');
+      populateSelect(document.getElementById('pixelLed'), [['mesh', 'LED Grid'], ['scan', 'Scanline'], ['none', 'None']], 'mesh');
+      populateSelect(document.getElementById('radialPattern'), [['counter', 'Counter-Spin'], ['kaleido', 'Kaleidoscope'], ['vortex', 'Vortex']], 'counter');
+      populateSelect(document.getElementById('radialSeam'), [['glow', 'Neon Lines'], ['dark', 'Dark Cuts'], ['none', 'None']], 'glow');
+      populateSelect(document.getElementById('baumPattern'), [['alternating', 'Alternating'], ['vortex', 'Vortex'], ['strobeFlip', 'Strobe Invert']], 'alternating');
+      populateSelect(document.getElementById('baumSeam'), [['neon', 'Neon Rings'], ['dark', 'Dark Rings'], ['none', 'None']], 'neon');
+    }
+
+    function applyLanguage(newLang) {
+      lang = newLang;
+      localStorage.setItem('chaos_suite_lang', lang);
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+      document.title = t.title;
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnJa').classList.toggle('active', lang === 'ja');
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('titleStep1').textContent = t.step1;
+      document.getElementById('titleStep2').textContent = t.step2;
+      document.getElementById('titleStep3').textContent = t.step3;
+      document.getElementById('footerText').innerHTML = t.footer;
+      downloadLink.textContent = t.dl(lastRenderedExt);
+      shareNativeBtn.textContent = t.shareNative;
+      copyTextBtn.textContent = t.copyText;
+      updateToolUI();
+    }
+
+    document.getElementById('btnEn').addEventListener('click', () => applyLanguage('en'));
+    document.getElementById('btnJa').addEventListener('click', () => applyLanguage('ja'));
+
+    function isMediaReady() {
+      if (currentTool === 'knives') return Boolean(mediaItems['A'] && mediaItems['B']);
+      return Boolean(singleMedia);
+    }
+
+    function updateToolUI() {
+      const t = I18N[lang];
+      const meta = TOOL_META[currentTool];
+      document.getElementById('activeBadge').textContent = meta.code;
+      document.getElementById('statEngine').textContent = meta.label;
+
+      document.querySelectorAll('.tool-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tool === currentTool);
+      });
+      document.querySelectorAll('.tool-panel').forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${currentTool}`);
+      });
+
+      const isKnives = currentTool === 'knives';
+      document.getElementById('slotsKnives').style.display = isKnives ? 'grid' : 'none';
+      document.getElementById('slotSingle').style.display = isKnives ? 'none' : 'block';
+      document.getElementById('singleStartRow').style.display = isKnives ? 'none' : 'block';
+      document.getElementById('warnText').textContent = isKnives ? t.warnKnives : t.warnSingle;
+
+      canvas.classList.toggle('pixelated', currentTool === 'pixel');
+
+      const ready = isMediaReady();
+      renderBtn.disabled = !ready;
+      previewBtn.disabled = !ready;
+      renderBtn.textContent = ready ? t.btnReady(meta.label) : t.btnNotReady;
+
+      const fps = parseInt(fpsMode.value, 10) || 12;
+      const dur = parseFloat(durationRange.value);
+      document.getElementById('durVal').textContent = `${dur.toFixed(1)}s (${Math.round(dur * fps)} frames @ ${fps}fps)`;
+
+      document.getElementById('rubikGridVal').textContent = `${rubikGrid.value} × ${rubikGrid.value}`;
+      document.getElementById('rubikHoldVal').textContent = `${rubikHold.value}%`;
+      document.getElementById('rubikCurveVal').textContent = `${parseFloat(rubikCurve.value).toFixed(1)}x`;
+      document.getElementById('rubikSeedVal').textContent = `#${rubikSeed.value}`;
+      document.getElementById('ghostLayersVal').textContent = `${ghostLayers.value}`;
+      document.getElementById('ghostDelayVal').textContent = `${ghostDelay.value}ms`;
+      document.getElementById('ghostJitterVal').textContent = `${parseFloat(ghostJitter.value).toFixed(1)}px`;
+      document.getElementById('ghostDecayVal').textContent = `${parseFloat(ghostDecay.value).toFixed(2)}`;
+      document.getElementById('pixelMaxVal').textContent = `${pixelMax.value}px`;
+      document.getElementById('pixelLevelsVal').textContent = `${pixelLevels.value}`;
+      document.getElementById('radialSectorsVal').textContent = `${radialSectors.value}`;
+      document.getElementById('radialRingsVal').textContent = `${radialRings.value}`;
+      document.getElementById('radialSpinVal').textContent = `${radialSpin.value}°`;
+      document.getElementById('baumRingsVal').textContent = `${baumRings.value}`;
+      document.getElementById('baumSpinVal').textContent = `${baumSpin.value}°`;
+      document.getElementById('baumStretchVal').textContent = `${parseFloat(baumStretch.value).toFixed(2)}`;
+      document.getElementById('baumCoreVal').textContent = `${baumCore.value}`;
+      document.getElementById('startSingleVal').textContent = `${parseFloat(startSingle.value).toFixed(1)}s`;
+      slots.forEach(s => {
+        document.getElementById(`start${s}Val`).textContent = `${parseFloat(document.getElementById(`start${s}`).value).toFixed(1)}s`;
+      });
+    }
+
+    document.querySelectorAll('.tool-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (liveRafId) { cancelAnimationFrame(liveRafId); liveRafId = null; }
+        currentTool = tab.dataset.tool;
+        fpsMode.value = currentTool === 'knives' ? '12' : '24';
+        updateCanvasSize();
+        updateToolUI();
+      });
+    });
+
+    document.querySelectorAll('input[type="range"], select').forEach(el => {
+      el.addEventListener('input', updateToolUI);
+      el.addEventListener('change', updateToolUI);
+    });
+
+    async function loadMediaFile(file, infoEl, onDone) {
+      infoEl.textContent = 'Loading...';
+      const url = URL.createObjectURL(file);
+      const isImage = file.type.startsWith('image/');
+      if (isImage) {
+        const img = new Image();
+        img.src = url;
+        await new Promise(res => { img.onload = res; img.onerror = res; });
+        infoEl.textContent = `[IMG] ${file.name.slice(0, 18)}`;
+        onDone({ type: 'image', el: img, duration: 0 }, null);
+      } else {
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.setAttribute('playsinline', '');
+        vid.preload = 'auto';
+        hiddenVideoContainer.appendChild(vid);
+        await new Promise(res => {
+          const done = () => { vid.removeEventListener('loadeddata', done); vid.removeEventListener('error', done); res(); };
+          vid.addEventListener('loadeddata', done);
+          vid.addEventListener('error', done);
+          vid.load();
+        });
+        try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (e) {}
+        let buf = null;
+        if (file.size < 25 * 1024 * 1024) {
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            buf = await audioCtx.decodeAudioData(await file.arrayBuffer());
+          } catch (e) {}
+        }
+        infoEl.textContent = `[VID] ${file.name.slice(0, 18)} (${(vid.duration || 0).toFixed(1)}s)`;
+        onDone({ type: 'video', el: vid, duration: vid.duration || 0 }, buf);
+      }
+    }
+
+    slots.forEach(s => {
+      document.getElementById(`file${s}`).addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (mediaItems[s]?.type === 'video') hiddenVideoContainer.removeChild(mediaItems[s].el);
+        await loadMediaFile(file, document.getElementById(`info${s}`), (item, buf) => {
+          mediaItems[s] = item;
+          audioBuffers[s] = buf;
+          if (s === 'A') updateCanvasSize();
+          updateToolUI();
+        });
+      });
+    });
+
+    document.getElementById('fileSingle').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (singleMedia?.type === 'video') hiddenVideoContainer.removeChild(singleMedia.el);
+      await loadMediaFile(file, document.getElementById('infoSingle'), (item) => {
+        singleMedia = item;
+        startSingle.disabled = item.type !== 'video';
+        if (item.type === 'video') startSingle.max = Math.max(0, (item.duration || 0) - parseFloat(durationRange.value)).toFixed(1);
+        frameRing.length = 0;
+        updateCanvasSize();
+        updateToolUI();
+      });
+    });
+
+    function updateCanvasSize() {
+      const item = currentTool === 'knives' ? mediaItems['A'] : singleMedia;
+      if (!item) return;
+      const maxDim = parseInt(resolutionMode.value, 10);
+      const w = item.type === 'video' ? (item.el.videoWidth || 360) : (item.el.naturalWidth || 360);
+      const h = item.type === 'video' ? (item.el.videoHeight || 640) : (item.el.naturalHeight || 640);
+      const scale = Math.min(1, maxDim / Math.max(w, h));
+      canvas.width = Math.max(2, Math.round((w * scale) / 2) * 2);
+      canvas.height = Math.max(2, Math.round((h * scale) / 2) * 2);
+      srcCanvas.width = canvas.width;
+      srcCanvas.height = canvas.height;
+    }
+
+    function seekVideo(vid, time) {
+      return new Promise(resolve => {
+        const clamped = Math.min(time, Math.max(0, (vid.duration || 1) - 0.05));
+        if (Math.abs(vid.currentTime - clamped) < 0.01 && vid.readyState >= 2) { resolve(); return; }
+        let done = false;
+        const finish = () => { if (!done) { done = true; clearTimeout(timer); vid.removeEventListener('seeked', onSeeked); resolve(); } };
+        const timer = setTimeout(finish, 800);
+        const onSeeked = () => {
+          if (vid.readyState >= 2) requestAnimationFrame(finish);
+          else vid.addEventListener('canplay', () => requestAnimationFrame(finish), { once: true });
+        };
+        vid.addEventListener('seeked', onSeeked);
+        vid.currentTime = clamped;
+      });
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function drawCover(targetCtx, item, w, h, driftFrame = 0) {
+      const vw = item.type === 'video' ? (item.el.videoWidth || w) : (item.el.naturalWidth || w);
+      const vh = item.type === 'video' ? (item.el.videoHeight || h) : (item.el.naturalHeight || h);
+      const scale = Math.max(w / vw, h / vh);
+      const dw = vw * scale, dh = vh * scale;
+      targetCtx.fillStyle = '#000';
+      targetCtx.fillRect(0, 0, w, h);
+      if (item.type === 'image' && driftFrame > 0) {
+        const dx = Math.sin(driftFrame * 0.16) * 8;
+        const zoom = 1 + Math.cos(driftFrame * 0.11) * 0.03;
+        targetCtx.save();
+        targetCtx.translate(w / 2 + dx, h / 2);
+        targetCtx.scale(zoom, zoom);
+        targetCtx.drawImage(item.el, -dw / 2, -dh / 2, dw, dh);
+        targetCtx.restore();
+      } else {
+        targetCtx.drawImage(item.el, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+    }
+
+    function buildKnivesSeq(activeKeys, totalFrames) {
+      const step = parseInt(knivesStep.value, 10);
+      const pattern = knivesPattern.value;
+      const seq = [];
+      let lastKey = null, idx = 0;
+      for (let f = 0; f < totalFrames; f += step) {
+        let chosen = activeKeys[0];
+        if (pattern === 'sequential') chosen = activeKeys[idx % activeKeys.length];
+        else if (pattern === 'anchor') chosen = idx % 2 === 0 ? activeKeys[0] : activeKeys.slice(1)[Math.floor(idx / 2) % (activeKeys.length - 1)];
+        else {
+          const cands = activeKeys.length > 1 ? activeKeys.filter(k => k !== lastKey) : activeKeys;
+          chosen = cands[Math.floor(Math.random() * cands.length)];
+        }
+        lastKey = chosen; idx++;
+        for (let i = 0; i < step && f + i < totalFrames; i++) seq.push(chosen);
+      }
+      return seq;
+    }
+
+    async function renderFrameForTool(f, totalFrames, fps, knivesSeq) {
+      if (currentTool === 'knives') {
+        const key = knivesSeq[f];
+        const item = mediaItems[key];
+        const off = parseFloat(document.getElementById(`start${key}`).value) || 0;
+        if (item.type === 'video') await seekVideo(item.el, off + f / fps);
+        drawCover(ctx, item, canvas.width, canvas.height, 0);
+        return;
+      }
+
+      const off = parseFloat(startSingle.value) || 0;
+      if (singleMedia.type === 'video') await seekVideo(singleMedia.el, off + f / fps);
+
+      if (currentTool === 'rubik') {
+        drawCover(srcCtx, singleMedia, srcCanvas.width, srcCanvas.height, 0);
+        const n = parseInt(rubikGrid.value, 10);
+        const totalTiles = n * n;
+        const holdFrames = Math.max(1, Math.floor(totalFrames * (parseInt(rubikHold.value, 10) / 100)));
+        const snapFrames = Math.max(1, totalFrames - holdFrames);
+        const conv = f >= holdFrames ? Math.pow((f - holdFrames + 1) / snapFrames, parseFloat(rubikCurve.value)) : 0;
+        const seed = parseInt(rubikSeed.value, 10);
+        const rng = mulberry32(seed + f * 7919);
+        const lockRng = mulberry32(seed * 131 + 17);
+        const thresholds = Array.from({ length: totalTiles }, () => lockRng());
+        const tw = canvas.width / n, th = canvas.height / n;
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < totalTiles; i++) {
+          const isLocked = f >= totalFrames - 1 || conv >= 0.999 || conv > thresholds[i];
+          const srcIdx = isLocked ? i : Math.floor(rng() * totalTiles);
+          ctx.save();
+          ctx.translate((i % n) * tw + tw / 2, Math.floor(i / n) * th + th / 2);
+          if (!isLocked) ctx.rotate((Math.floor(rng() * 4) * Math.PI) / 2);
+          ctx.drawImage(srcCanvas, (srcIdx % n) * tw, Math.floor(srcIdx / n) * th, tw, th, -tw / 2, -th / 2, tw, th);
+          ctx.restore();
+        }
+      } else if (currentTool === 'ghost') {
+        const snap = document.createElement('canvas');
+        snap.width = canvas.width; snap.height = canvas.height;
+        drawCover(snap.getContext('2d', { alpha: false }), singleMedia, canvas.width, canvas.height, f + 1);
+        frameRing.unshift(snap);
+        if (frameRing.length > MAX_RING) frameRing.pop();
+
+        const layers = parseInt(ghostLayers.value, 10);
+        const delayMs = parseInt(ghostDelay.value, 10);
+        const jitterAmp = parseFloat(ghostJitter.value);
+        const decay = parseFloat(ghostDecay.value);
+        const blend = ghostBlend.value;
+        const tint = ghostTint.value;
+
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let l = layers - 1; l >= 0; l--) {
+          const idx = Math.min(frameRing.length - 1, Math.round(l * (delayMs / 1000) * fps));
+          const src = frameRing[idx];
+          if (!src) continue;
+          const phase = f * 0.55 + l * 1.73;
+          const jx = Math.sin(phase * 1.3 + l) * jitterAmp * (0.35 + l * 0.08);
+          const jy = Math.cos(phase * 1.7 - l * 0.7) * jitterAmp * (0.35 + l * 0.08);
+          ctx.save();
+          ctx.globalCompositeOperation = l === 0 ? 'source-over' : blend;
+          ctx.globalAlpha = l === 0 ? 0.92 : Math.min(0.72, Math.pow(decay, l) * 0.55);
+          if (tint === 'dreamcore') ctx.filter = l % 2 === 0 ? 'hue-rotate(-18deg)' : 'hue-rotate(155deg)';
+          else if (tint === 'horror') ctx.filter = l === 0 ? 'none' : 'hue-rotate(-45deg) saturate(1.5)';
+          else if (tint === 'psyche') ctx.filter = `hue-rotate(${(f * 14 + l * 32) % 360}deg) saturate(1.4)`;
+          ctx.drawImage(src, jx, jy, canvas.width, canvas.height);
+          ctx.restore();
+        }
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
+      } else if (currentTool === 'pixel') {
+        const maxB = parseInt(pixelMax.value, 10);
+        const p = totalFrames <= 1 ? 1 : f / (totalFrames - 1);
+        let blockSize = maxB;
+        if (pixelDir.value === 'converge') blockSize = Math.max(1, Math.round(1 + (maxB - 1) * (1 - Math.pow(p, 1.8))));
+        else if (pixelDir.value === 'collapse') blockSize = Math.max(1, Math.round(1 + (maxB - 1) * Math.pow(p, 1.8)));
+        else {
+          const r = (Math.sin(f * 12.9898 + 78.233) * 43758.5453) % 1;
+          blockSize = Math.abs(r) > 0.72 ? 1 : Math.abs(r) > 0.45 ? Math.max(2, Math.round(maxB * 0.4)) : maxB;
+        }
+        const sw = Math.max(2, Math.round(canvas.width / blockSize));
+        const sh = Math.max(2, Math.round(canvas.height / blockSize));
+        smallCanvas.width = sw; smallCanvas.height = sh;
+        smallCtx.imageSmoothingEnabled = false;
+        drawCover(smallCtx, singleMedia, sw, sh, 0);
+        const levels = parseInt(pixelLevels.value, 10);
+        if (levels < 16) {
+          const imgData = smallCtx.getImageData(0, 0, sw, sh);
+          const d = imgData.data, step = 255 / (levels - 1);
+          for (let i = 0; i < d.length; i += 4) {
+            d[i] = Math.round(Math.round(d[i] / step) * step);
+            d[i + 1] = Math.round(Math.round(d[i + 1] / step) * step);
+            d[i + 2] = Math.round(Math.round(d[i + 2] / step) * step);
+          }
+          smallCtx.putImageData(imgData, 0, 0);
+        }
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(smallCanvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
+        if (pixelLed.value !== 'none' && blockSize >= 4) {
+          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          for (let x = 0; x < canvas.width; x += canvas.width / sw) ctx.fillRect(Math.floor(x), 0, 1, canvas.height);
+          for (let y = 0; y < canvas.height; y += canvas.height / sh) ctx.fillRect(0, Math.floor(y), canvas.width, 1);
+        }
+      } else if (currentTool === 'radial') {
+        drawCover(srcCtx, singleMedia, srcCanvas.width, srcCanvas.height, 0);
+        const sectors = parseInt(radialSectors.value, 10);
+        const rings = parseInt(radialRings.value, 10);
+        const spinRad = (parseInt(radialSpin.value, 10) * Math.PI) / 180;
+        const cx = canvas.width / 2, cy = canvas.height / 2;
+        const maxR = Math.hypot(cx, cy) * 1.15;
+        const sliceA = (Math.PI * 2) / sectors;
+        const rng = mulberry32(360 + f * 104729);
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let r = rings - 1; r >= 0; r--) {
+          const inR = (r / rings) * maxR, outR = ((r + 1) / rings) * maxR;
+          const dir = r % 2 === 0 ? 1 : -1;
+          for (let s = 0; s < sectors; s++) {
+            const a0 = s * sliceA, a1 = a0 + sliceA + 0.015;
+            let rot = dir * (f * 0.22 + (rng() - 0.5) * spinRad);
+            let sx = 1;
+            if (radialPattern.value === 'kaleido') { rot = (s % 2 === 0 ? 1 : -1) * spinRad * Math.sin(f * 0.4 + r); sx = s % 2 === 0 ? 1 : -1; }
+            else if (radialPattern.value === 'vortex') rot = dir * f * 0.35 * (1 + (f / Math.max(1, totalFrames)) * 2.2);
+            ctx.save();
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, outR, a0, a1); ctx.arc(cx, cy, inR, a1, a0, true); ctx.closePath(); ctx.clip();
+            ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(sx, 1);
+            ctx.drawImage(srcCanvas, -cx, -cy, canvas.width, canvas.height);
+            ctx.restore();
+          }
+        }
+      } else if (currentTool === 'baum') {
+        drawCover(srcCtx, singleMedia, srcCanvas.width, srcCanvas.height, 0);
+        const rings = parseInt(baumRings.value, 10);
+        const spinRad = (parseInt(baumSpin.value, 10) * Math.PI) / 180;
+        const stretch = parseFloat(baumStretch.value);
+        const coreLock = Math.min(parseInt(baumCore.value, 10), Math.max(0, rings - 1));
+        const cx = canvas.width / 2, cy = canvas.height / 2;
+        const maxR = Math.hypot(cx, cy) * 1.12, stepR = maxR / rings;
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let r = rings - 1; r >= 0; r--) {
+          const inR = r * stepR, outR = (r + 1) * stepR;
+          const isCore = r < coreLock;
+          const dir = r % 2 === 0 ? 1 : -1;
+          let angle = isCore ? 0 : dir * f * spinRad;
+          let scaleR = isCore ? 1 : Math.max(0.65, 1 + Math.sin(f * 0.55 + r * 0.9) * stretch * (r / rings));
+          let flip = (!isCore && baumPattern.value === 'strobeFlip' && f % 3 === 0 && r % 2 === 1) ? -1 : 1;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx, cy, outR, 0, Math.PI * 2);
+          if (inR > 0) ctx.arc(cx, cy, inR, 0, Math.PI * 2, true);
+          ctx.clip();
+          ctx.translate(cx, cy); ctx.rotate(angle); ctx.scale(scaleR * flip, scaleR);
+          ctx.drawImage(srcCanvas, -cx, -cy, canvas.width, canvas.height);
+          ctx.restore();
+          if (!isCore && baumSeam.value !== 'none' && inR > 0) {
+            ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, inR, 0, Math.PI * 2);
+            ctx.strokeStyle = baumSeam.value === 'neon' ? 'rgba(230,214,122,0.48)' : 'rgba(0,0,0,0.75)';
+            ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+          }
+        }
+      }
+      document.getElementById('statFrame').textContent = `${f + 1}/${totalFrames}`;
+    }
+
+    previewBtn.addEventListener('click', async () => {
+      if (!isMediaReady()) return;
+      if (liveRafId) { cancelAnimationFrame(liveRafId); liveRafId = null; }
+      resultVideo.style.display = 'none'; canvas.style.display = 'block';
+      frameRing.length = 0;
+      const fps = parseInt(fpsMode.value, 10) || 12;
+      const totalFrames = Math.max(1, Math.round(parseFloat(durationRange.value) * fps));
+      const activeKeys = slots.filter(s => Boolean(mediaItems[s]));
+      const knivesSeq = currentTool === 'knives' ? buildKnivesSeq(activeKeys, totalFrames) : [];
+      let f = 0, last = performance.now();
+      const step = async (now) => {
+        if (now - last >= 1000 / fps) {
+          last = now;
+          await renderFrameForTool(f, totalFrames, fps, knivesSeq);
+          statusText.textContent = I18N[lang].livePlaying(f + 1, totalFrames);
+          f++;
+          if (f >= totalFrames) { liveRafId = null; return; }
+        }
+        liveRafId = requestAnimationFrame(step);
+      };
+      liveRafId = requestAnimationFrame(step);
+    });
+
+    function updateShareButtonVisibility() {
+      if (!lastRenderedBlob) { shareNativeBtn.style.display = 'none'; return; }
+      const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
+      shareNativeBtn.style.display = (navigator.canShare && navigator.canShare({ files: [file] })) ? 'block' : 'none';
+    }
+
+    copyTextBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(`${I18N[lang].shareCaption}\n${location.href}`); statusText.textContent = I18N[lang].copied; } catch (e) {}
+    });
+
+    shareNativeBtn.addEventListener('click', async () => {
+      if (!lastRenderedBlob) return;
+      const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: '6-IN-1 CHAOS SUITE', text: I18N[lang].shareCaption }); } catch (e) {}
+      }
+    });
+
+    renderBtn.addEventListener('click', async () => {
+      if (!isMediaReady()) return;
+      if (liveRafId) { cancelAnimationFrame(liveRafId); liveRafId = null; }
+      const t = I18N[lang];
+      renderBtn.disabled = true; previewBtn.disabled = true;
+      resultVideo.style.display = 'none'; resultActions.style.display = 'none'; canvas.style.display = 'block';
+      frameRing.length = 0;
+
+      updateCanvasSize();
+      const fps = parseInt(fpsMode.value, 10) || 12;
+      const totalFrames = Math.max(1, Math.round(parseFloat(durationRange.value) * fps));
+      const activeKeys = slots.filter(s => Boolean(mediaItems[s]));
+      const knivesSeq = currentTool === 'knives' ? buildKnivesSeq(activeKeys, totalFrames) : [];
+
+      const stream = canvas.captureStream(fps);
+      let mimeType = 'video/webm';
+      for (const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus']) {
+        if (MediaRecorder.isTypeSupported(m)) { mimeType = m; break; }
+      }
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3000000 });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      const donePromise = new Promise(res => { recorder.onstop = () => res(new Blob(chunks, { type: mimeType })); });
+      recorder.start(100);
+
+      const frameMs = 1000 / fps;
+      for (let f = 0; f < totalFrames; f++) {
+        const start = performance.now();
+        await renderFrameForTool(f, totalFrames, fps, knivesSeq);
+        statusText.textContent = t.rendering(f + 1, totalFrames, Math.round(((f + 1) / totalFrames) * 100));
+        const elapsed = performance.now() - start;
+        if (elapsed < frameMs) await new Promise(r => setTimeout(r, frameMs - elapsed));
+      }
+      recorder.stop();
+
+      const blob = await donePromise;
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      lastRenderedExt = ext.toUpperCase();
+      lastRenderedBlob = blob;
+      lastRenderedFilename = `chaos_${currentTool}.${ext}`;
+
+      canvas.style.display = 'none';
+      resultVideo.src = URL.createObjectURL(blob);
+      resultVideo.style.display = 'block';
+      downloadLink.href = resultVideo.src;
+      downloadLink.download = lastRenderedFilename;
+      downloadLink.textContent = t.dl(lastRenderedExt);
+      resultActions.style.display = 'flex';
+      updateShareButtonVisibility();
+      statusText.textContent = t.done(lastRenderedExt);
+      updateToolUI();
+    });
+
+    initSelects();
+    applyLanguage(lang);
+  </script>
+</body>
+</html>
+
+```
