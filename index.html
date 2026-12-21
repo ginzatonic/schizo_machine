@@ -11,11 +11,11 @@
   <style>
     :root {
       --bg: #0a0a0d;
-      --surface: rgba(19, 19, 24, 0.92);
-      --surface-2: rgba(30, 30, 39, 0.96);
+      --surface: rgba(18, 18, 23, 0.9);
+      --surface-2: rgba(29, 29, 38, 0.95);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f5f5f9;
-      --muted: #a0a0b2;
+      --muted: #a2a2b4;
       --accent: #00f59b;
       --pink: #ff2a6d;
       --amber: #ffb020;
@@ -29,17 +29,21 @@
       font-family: var(--sans); overflow: hidden; overscroll-behavior: none; position: relative;
     }
 
-    /* ミックスジュース背景 */
+    /* 背景：りんご・みかん・レモン・ぶどう・ピーチ・メロンのミックスジュース */
     .juice-bg { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
     .juice-bg canvas {
       width: 100%; height: 100%; display: block;
       image-rendering: pixelated; image-rendering: crisp-edges;
-      filter: blur(10px) contrast(1.15) saturate(1.3);
-      opacity: 0.34; transform: scale(1.06);
+      filter: blur(18px) saturate(1.35) contrast(1.1);
+      opacity: 0.48; transform: scale(1.1);
     }
     .juice-veil {
       position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, rgba(10,10,13,0.45), rgba(10,10,13,0.88) 75%);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 65, 85, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(255, 190, 0, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(120, 60, 200, 0.18), transparent 50%),
+        linear-gradient(180deg, rgba(10,10,13,0.42), rgba(10,10,13,0.82));
     }
 
     .app {
@@ -64,19 +68,19 @@
     .btn-exp:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .stage {
-      position: relative; background: rgba(5,5,7,0.88); display: flex; align-items: center; justify-content: center;
+      position: relative; background: rgba(5,5,7,0.84); display: flex; align-items: center; justify-content: center;
       padding: 10px; overflow: hidden; border-bottom: 1px solid var(--border);
     }
     canvas#workCanvas, video#resultVideo { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
     video#resultVideo { display: none; }
     .hud { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; pointer-events: none; flex-wrap: wrap; }
     .pill {
-      font-family: var(--mono), var(--sans); font-size: 10px; background: rgba(10,10,13,0.82);
+      font-family: var(--mono), var(--sans); font-size: 10px; background: rgba(10,10,13,0.84);
       border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
     }
     .msg {
       position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-      font-size: 10px; background: rgba(10,10,13,0.86); border: 1px solid var(--border); border-radius: 999px;
+      font-size: 10px; background: rgba(10,10,13,0.88); border: 1px solid var(--border); border-radius: 999px;
       padding: 4px 12px; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
     }
     .export-modal {
@@ -138,7 +142,6 @@
     input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); cursor: pointer; }
     select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 11px; }
 
-    /* リール一括選択トレイ */
     .reel-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .reel-tile {
       position: relative; flex: 0 0 92px; border: 2px solid var(--border); border-radius: 10px;
@@ -178,7 +181,7 @@
   </style>
 </head>
 <body>
-  <div class="juice-bg" aria-hidden="true"><canvas id="juiceCanvas" width="96" height="64"></canvas></div>
+  <div class="juice-bg" aria-hidden="true"><canvas id="juiceCanvas" width="128" height="80"></canvas></div>
   <div class="juice-veil" aria-hidden="true"></div>
 
   <div class="app">
@@ -210,7 +213,6 @@
         <span class="pill" id="hudRoute">未設定</span>
         <span class="pill" id="hudFrame">0 / 0コマ</span>
         <span class="pill" id="hudTime">0.0s / 2.0s</span>
-        <span class="pill" id="hudRev" style="color:var(--accent);">#1</span>
       </div>
       <div class="msg" id="msgPill"></div>
 
@@ -242,14 +244,13 @@
           <div class="card-hd">
             <span id="rideTitle">A · 1000 Knives</span>
             <div class="io-bar">
-              <label class="file-lbl"><span id="lblDrop">素材を投下</span><input id="rideFile" type="file" accept="video/*,image/*" multiple style="display:none;" /></label>
-              <select id="stashSourceSel" class="sel" style="max-width:155px;"></select>
+              <label class="file-lbl"><span id="lblDrop">リールから複数追加</span><input id="rideFile" type="file" accept="video/*,image/*" multiple style="display:none;" /></label>
+              <select id="stashSourceSel" class="sel" style="max-width:150px;"></select>
               <button id="throwStashBtn" class="btn" disabled>一時保存を投下</button>
               <button id="stashBtn" class="btn accent" disabled>一時保存</button>
             </div>
           </div>
 
-          <!-- リール（複数一括選択 → 投下） -->
           <div id="reelBox" style="display:none;flex-direction:column;gap:6px;border-top:1px dashed var(--border);padding-top:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="reelTitle" style="font-size:11px;color:var(--muted);"></span>
@@ -287,7 +288,7 @@
 
       <div id="pane-info" style="display:none;">
         <div class="card">
-          <div class="card-hd"><span>schizo machine</span><span id="infoBadge" style="color:var(--accent);">ミックスジュース版</span></div>
+          <div class="card-hd"><span>schizo machine</span><span id="infoBadge" style="color:var(--accent);">A〜F 完全版</span></div>
           <div id="infoText" style="font-size:11px;color:var(--muted);line-height:1.65;"></div>
           <div class="footer-note" id="footerCredit">制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
         </div>
@@ -302,54 +303,82 @@
   </div>
 
   <script>
-    // ミックスジュース背景
+    // ミックスジュース背景（6果物のグラデーション＋果肉モザイク）
     (function drawJuiceBg() {
       const c = document.getElementById('juiceCanvas');
       const g = c.getContext('2d');
       const w = c.width, h = c.height;
-      g.fillStyle = '#14110f'; g.fillRect(0, 0, w, h);
-      const fruits = [
-        ['#d92b3a', '#ff7b89'], ['#ff7a00', '#ffb84d'], ['#f5d800', '#fff275'],
-        ['#6a2c91', '#b47aea'], ['#ff9eb5', '#ffd6e0'], ['#43c96e', '#a3f0b8']
+
+      const bgGrad = g.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0.0, '#c81d32'); // りんご
+      bgGrad.addColorStop(0.2, '#ff7b00'); // みかん
+      bgGrad.addColorStop(0.4, '#f2d600'); // レモン
+      bgGrad.addColorStop(0.6, '#48c774'); // メロン
+      bgGrad.addColorStop(0.8, '#ff99b8'); // ピーチ
+      bgGrad.addColorStop(1.0, '#6b2fa0'); // ぶどう
+      g.fillStyle = bgGrad;
+      g.fillRect(0, 0, w, h);
+
+      const blobs = [
+        [w * 0.16, h * 0.25, 22, '#ff334b'], // りんご
+        [w * 0.42, h * 0.18, 20, '#ff941a'], // みかん
+        [w * 0.72, h * 0.24, 19, '#ffe838'], // レモン
+        [w * 0.85, h * 0.66, 24, '#7c3aed'], // ぶどう
+        [w * 0.52, h * 0.74, 22, '#ff8fb1'], // ピーチ
+        [w * 0.20, h * 0.78, 21, '#36d17c']  // メロン
       ];
-      let seed = 20261222;
-      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-      for (let i = 0; i < 42; i++) {
-        const [c1, c2] = fruits[i % fruits.length];
-        const x = rnd() * w, y = rnd() * h, r = 6 + rnd() * 11;
-        g.fillStyle = c1; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-        g.fillStyle = c2; g.beginPath(); g.arc(x - r * 0.28, y - r * 0.28, r * 0.35, 0, Math.PI * 2); g.fill();
+      for (const [x, y, r, color] of blobs) {
+        const rg = g.createRadialGradient(x, y, 2, x, y, r);
+        rg.addColorStop(0, color);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rg;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
       }
     })();
 
     const RIDES = [
-      { key: 'A', id: 'knives', en: '1000 Knives', ja: '1000 Knives', params: { step: 2, pattern: 'sequential', dur: 2.0 } },
-      { key: 'B', id: 'rubik',  en: 'Rubik',        ja: 'ルービック',    params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
-      { key: 'F', id: 'baum',   en: 'Baumkuchen',   ja: 'バウムクーヘン', params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
+      { key: 'A', id: 'knives', en: '1000 Knives',    ja: '1000 Knives',     params: { step: 2, pattern: 'sequential', dur: 2.0 } },
+      { key: 'B', id: 'rubik',  en: 'Rubik',           ja: 'ルービック',        params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
+      { key: 'C', id: 'ghost',  en: 'Ghost Shift',     ja: 'ゴーストシフト',    params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
+      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',    ja: 'ピクセルストロボ',  params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
+      { key: 'E', id: 'radial', en: 'Radial 360',      ja: '放射360',           params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
+      { key: 'F', id: 'baum',   en: 'Baumkuchen',      ja: 'バウムクーヘン',    params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
     ];
 
     const PARAM_LABELS = {
       ja: {
         step: '切替間隔（コマ）', pattern: '並びパターン', dur: '長さ（秒）',
         grid: 'グリッド分割', hold: '砂嵐の維持率（%）', curve: '収束カーブ', seed: '乱数シード',
-        rings: '同心円リング数', spin: '回転量（度）', stretch: '伸縮の強さ', core: '中心コア固定数'
+        layers: '残像レイヤー数', jitter: '微振動（px）', decay: '残像の減衰', tint: '色味シフト',
+        maxBlock: '最大モザイク幅', levels: '減色階調', dir: '変化の向き',
+        sectors: '放射分割数', rings: '同心円リング数', spin: '回転量（度）', stretch: '伸縮の強さ', core: '中心コア固定数'
       },
       en: {
         step: 'Step (frames)', pattern: 'Pattern', dur: 'Duration (s)',
         grid: 'Grid Size', hold: 'Chaos Hold (%)', curve: 'Snap Curve', seed: 'Seed',
-        rings: 'Rings', spin: 'Spin (deg)', stretch: 'Stretch', core: 'Core Lock'
+        layers: 'Layers', jitter: 'Jitter (px)', decay: 'Decay', tint: 'Color Shift',
+        maxBlock: 'Max Block', levels: 'Color Steps', dir: 'Direction',
+        sectors: 'Sectors', rings: 'Rings', spin: 'Spin (deg)', stretch: 'Stretch', core: 'Core Lock'
       }
     };
 
     const OPTION_LABELS = {
-      ja: { sequential: '順番に切替', anchor: '先頭を挟む', random: 'ランダム' },
-      en: { sequential: 'Sequential', anchor: 'Anchor', random: 'Random' }
+      ja: {
+        sequential: '順番に切替', anchor: '先頭を挟む', random: 'ランダム',
+        dreamcore: 'ドリームコア', none: 'なし',
+        strobe: 'ストロボ点滅', converge: '粗い→鮮明', collapse: '鮮明→粗い'
+      },
+      en: {
+        sequential: 'Sequential', anchor: 'Anchor', random: 'Random',
+        dreamcore: 'Dreamcore', none: 'None',
+        strobe: 'Strobe', converge: 'Mosaic → Sharp', collapse: 'Sharp → Mosaic'
+      }
     };
 
     const TXT = {
       ja: {
         exportBtn: '書き出し', hudRide: k => `施設 ${k}`, empty: '未設定', raw: '原素材',
-        drop: '素材を投下', dropMulti: 'リールから複数追加', throwStash: '一時保存を投下',
+        dropMulti: 'リールから複数追加', throwStash: '一時保存を投下',
         play: '再生', pause: '一時停止', stop: '停止', saveStash: '一時保存',
         reelTitle: n => `リール選択中: ${n}枚（タップで選択/解除）`,
         reelThrow: n => `選択した${n}枚を投下`, reelClear: '選択解除',
@@ -365,16 +394,16 @@
         msgSaved: r => `一時保存しました (${r})`,
         msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
         msgDone: ext => `書き出し完了 (${ext})`,
-        msgReloaded: rev => `再描画完了 (#${rev})`,
+        msgReloaded: '再描画しました',
         dl: ext => `動画を保存 (.${ext.toUpperCase()})`,
-        tabPark: '遊園地 (A,B,F)', tabStash: n => `一時保存 (${n})`, tabInfo: '説明',
-        infoBadge: 'A・B・F 特化',
-        info: 'A（1000 Knives・2枚以上必須）、B（Rubik）、F（Baumkuchen）の3施設に絞った構成。リールから複数枚を一括選択して投下できます。',
+        tabPark: '遊園地 (A-F)', tabStash: n => `一時保存 (${n})`, tabInfo: '説明',
+        infoBadge: 'A〜F 完全版',
+        info: 'A（1000 Knives・2枚以上必須）、B（ルービック）、C（ゴーストシフト）、D（ピクセルストロボ）、E（放射360）、F（バウムクーヘン）の6施設をすべて収録しています。',
         credit: '制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       },
       en: {
         exportBtn: 'EXPORT', hudRide: k => `RIDE ${k}`, empty: 'EMPTY', raw: 'RAW',
-        drop: 'Drop Media', dropMulti: 'Pick From Reel', throwStash: 'Throw Stash',
+        dropMulti: 'Pick From Reel', throwStash: 'Throw Stash',
         play: 'Play', pause: 'Pause', stop: 'Stop', saveStash: 'Save to Stash',
         reelTitle: n => `Reel selected: ${n} (tap to toggle)`,
         reelThrow: n => `Throw ${n} selected`, reelClear: 'Clear',
@@ -390,11 +419,11 @@
         msgSaved: r => `Stashed (${r})`,
         msgExporting: (f, t) => `Exporting ${f}/${t}`,
         msgDone: ext => `Done (${ext})`,
-        msgReloaded: rev => `Reloaded (#${rev})`,
+        msgReloaded: 'Reloaded',
         dl: ext => `Download (.${ext.toUpperCase()})`,
-        tabPark: 'PARK (A,B,F)', tabStash: n => `STASH (${n})`, tabInfo: 'INFO',
-        infoBadge: 'A · B · F SUITE',
-        info: 'Focused on A (1000 Knives, 2+ items), B (Rubik), and F (Baumkuchen). Select multiple items from the reel and throw them in at once.',
+        tabPark: 'PARK (A-F)', tabStash: n => `STASH (${n})`, tabInfo: 'INFO',
+        infoBadge: 'FULL A–F',
+        info: 'Includes all 6 rides: A (1000 Knives, 2+ items), B (Rubik), C (Ghost Shift), D (Pixel Strobe), E (Radial 360), and F (Baumkuchen).',
         credit: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       }
     };
@@ -404,13 +433,12 @@
 
     let currentRideKey = 'A';
     let routeTargetKey = 'B';
-    let reelPool = []; // { id, type, el, name, thumb, picked }
+    let reelPool = [];
     let knivesItems = [];
-    const rideInputs = { B: null, F: null };
+    const rideInputs = { B: null, C: null, D: null, E: null, F: null };
     let stash = [];
     let activeStashId = null;
 
-    let revCount = 1;
     let playState = 'stopped';
     let rafId = null, lastTick = 0, frame = 0;
     let lastBlob = null, lastName = 'schizo_ride.mp4';
@@ -422,6 +450,8 @@
     const canvas = document.getElementById('workCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const srcC = document.createElement('canvas'); const srcX = srcC.getContext('2d', { alpha: false });
+    const smC = document.createElement('canvas');  const smX  = smC.getContext('2d', { alpha: false, willReadFrequently: true });
+    const ghostRing = [];
 
     const getRide = () => RIDES.find(r => r.key === currentRideKey);
     const getFps = () => parseInt(document.getElementById('fpsSel').value, 10) || 24;
@@ -446,7 +476,7 @@
       tCtx.drawImage(item.el, (w - vw * sc) / 2, (h - vh * sc) / 2, vw * sc, vh * sc);
     }
 
-    function seekVid(vid, t, fps) {
+    function seekVid(vid, t) {
       return new Promise(res => {
         const c = Math.min(t, Math.max(0, (vid.duration || 1) - 0.04));
         if (Math.abs(vid.currentTime - c) < 0.03 && vid.readyState >= 2) { res(); return; }
@@ -501,6 +531,7 @@
     async function renderRideFrame(ride, f, tot, fps, fastExport = false) {
       const p = ride.params;
       const w = canvas.width, h = canvas.height;
+      const tNorm = tot <= 1 ? 0 : f / (tot - 1);
 
       if (ride.id === 'knives') {
         if (knivesItems.length < 2) return;
@@ -509,15 +540,15 @@
         const chosen = p.pattern === 'random'
           ? knivesItems[Math.floor(rng32(777 + idx * 7919)() * knivesItems.length)]
           : (p.pattern === 'anchor' && idx % 2 === 0 ? knivesItems[0] : knivesItems[idx % knivesItems.length]);
-        if (chosen.type === 'video' && !fastExport) await seekVid(chosen.el, f / fps, fps);
+        if (chosen.type === 'video' && !fastExport) await seekVid(chosen.el, f / fps);
         drawCover(ctx, chosen, w, h);
       } else {
         const item = rideInputs[currentRideKey];
         if (!item) return;
-        if (item.type === 'video' && !fastExport) await seekVid(item.el, f / fps, fps);
-        drawCover(srcX, item, w, h);
+        if (item.type === 'video' && !fastExport) await seekVid(item.el, f / fps);
 
         if (ride.id === 'rubik') {
+          drawCover(srcX, item, w, h);
           const n = p.grid, n2 = n * n;
           const holdF = Math.max(1, Math.floor(tot * (p.hold / 100)));
           const conv = f >= holdF ? Math.pow((f - holdF + 1) / Math.max(1, tot - holdF), p.curve) : 0;
@@ -532,7 +563,55 @@
             if (!locked) ctx.rotate((Math.floor(rng() * 4) * Math.PI) / 2);
             ctx.drawImage(srcC, (sIdx % n) * tw, Math.floor(sIdx / n) * th, tw, th, -tw / 2, -th / 2, tw, th); ctx.restore();
           }
+        } else if (ride.id === 'ghost') {
+          const snap = document.createElement('canvas'); snap.width = w; snap.height = h; drawCover(snap.getContext('2d'), item, w, h);
+          ghostRing.unshift(snap); if (ghostRing.length > 14) ghostRing.pop();
+          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+          for (let l = p.layers - 1; l >= 0; l--) {
+            const img = ghostRing[Math.min(ghostRing.length - 1, l)];
+            const jx = Math.sin(f * 0.5 + l * 1.7) * p.jitter * (0.3 + l * 0.08);
+            const jy = Math.cos(f * 0.7 - l) * p.jitter * (0.3 + l * 0.08);
+            ctx.save(); ctx.globalCompositeOperation = l === 0 ? 'source-over' : 'lighter';
+            ctx.globalAlpha = l === 0 ? 0.92 : Math.min(0.7, Math.pow(p.decay, l) * 0.55);
+            if (p.tint === 'dreamcore') ctx.filter = l % 2 === 0 ? 'hue-rotate(-18deg)' : 'hue-rotate(155deg)';
+            ctx.drawImage(img, jx, jy, w, h); ctx.restore();
+          }
+          ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
+        } else if (ride.id === 'pixel') {
+          const maxB = p.maxBlock;
+          let bs = maxB;
+          if (p.dir === 'converge') bs = Math.max(1, Math.round(1 + (maxB - 1) * (1 - Math.pow(tNorm, 1.8))));
+          else if (p.dir === 'collapse') bs = Math.max(1, Math.round(1 + (maxB - 1) * Math.pow(tNorm, 1.8)));
+          else { const r = Math.abs((Math.sin(f * 12.9898 + 78.233) * 43758.5453) % 1); bs = r > 0.7 ? 1 : r > 0.45 ? Math.max(2, Math.round(maxB * 0.4)) : maxB; }
+          const sw = Math.max(2, Math.round(w / bs)), sh = Math.max(2, Math.round(h / bs));
+          smC.width = sw; smC.height = sh; smX.imageSmoothingEnabled = false; drawCover(smX, item, sw, sh);
+          if (p.levels < 16) {
+            const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / (p.levels - 1);
+            for (let i = 0; i < d.length; i += 4) {
+              d[i] = Math.round(Math.round(d[i] / st) * st);
+              d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st);
+              d[i + 2] = Math.round(Math.round(d[i + 2] / st) * st);
+            }
+            smX.putImageData(id, 0, 0);
+          }
+          ctx.imageSmoothingEnabled = false; ctx.drawImage(smC, 0, 0, sw, sh, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
+        } else if (ride.id === 'radial') {
+          drawCover(srcX, item, w, h);
+          const sec = p.sectors, rings = p.rings, sp = (p.spin * Math.PI) / 180;
+          const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.15, sl = (Math.PI * 2) / sec;
+          const rng = rng32(360 + f * 104729);
+          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+          for (let r = rings - 1; r >= 0; r--) {
+            const inR = (r / rings) * maxR, outR = ((r + 1) / rings) * maxR, dir = r % 2 === 0 ? 1 : -1;
+            for (let s = 0; s < sec; s++) {
+              const a0 = s * sl, a1 = a0 + sl + 0.015;
+              ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, outR, a0, a1); ctx.arc(cx, cy, inR, a1, a0, true); ctx.closePath(); ctx.clip();
+              ctx.translate(cx, cy); ctx.rotate(dir * (f * 0.22 + (rng() - 0.5) * sp));
+              ctx.drawImage(srcC, -cx, -cy, w, h); ctx.restore();
+            }
+          }
         } else if (ride.id === 'baum') {
+          drawCover(srcX, item, w, h);
           const rings = p.rings, sp = (p.spin * Math.PI) / 180;
           const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.12, stepR = maxR / rings;
           ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
@@ -593,7 +672,6 @@
       document.getElementById('infoBadge').textContent = t.infoBadge;
       document.getElementById('infoText').textContent = t.info;
       document.getElementById('footerCredit').innerHTML = t.credit;
-      document.getElementById('hudRev').textContent = `#${revCount}`;
 
       const parkMap = document.getElementById('parkMap'); parkMap.innerHTML = '';
       RIDES.forEach(r => {
@@ -603,7 +681,7 @@
         b.className = `ride-btn ${r.key === currentRideKey ? 'active' : ''}`;
         b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path" style="color:${ready ? 'var(--accent)' : 'var(--muted)'};">${pathTxt}</span>`;
         b.addEventListener('click', () => {
-          playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0;
+          playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0;
           currentRideKey = r.key; renderUI();
           if (isRideReady(r.key)) {
             updateSize(r.key === 'A' ? knivesItems[0] : rideInputs[r.key]);
@@ -626,7 +704,6 @@
       document.getElementById('exportBtn').disabled = !ready;
       if (!ready) document.getElementById('msgPill').textContent = currentRideKey === 'A' ? t.msgNeedTwo : t.msgNoInput;
 
-      // リール一括選択UI
       const reelBox = document.getElementById('reelBox');
       const picked = reelPool.filter(x => x.picked);
       reelBox.style.display = reelPool.length ? 'flex' : 'none';
@@ -671,12 +748,12 @@
       Object.entries(ride.params).forEach(([k, v]) => {
         const row = document.createElement('div'); row.className = 'row';
         if (typeof v === 'number') {
-          const max = k === 'dur' ? 8 : k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : 24;
-          const step = k === 'dur' || k === 'curve' ? 0.5 : k === 'stretch' ? 0.02 : 1;
+          const max = k === 'dur' ? 8 : k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : k === 'maxBlock' ? 64 : k === 'stretch' ? 0.5 : 24;
+          const step = k === 'dur' || k === 'curve' ? 0.5 : (k === 'decay' || k === 'stretch') ? 0.02 : 1;
           row.innerHTML = `<div class="row-top"><span>${PARAM_LABELS[lang][k] || k}</span><strong>${v}</strong></div><input type="range" min="0.5" max="${max}" step="${step}" value="${v}" />`;
           row.querySelector('input').addEventListener('input', e => { ride.params[k] = parseFloat(e.target.value); row.querySelector('strong').textContent = e.target.value; });
         } else {
-          const opts = ['sequential', 'anchor', 'random'];
+          const opts = k === 'tint' ? ['dreamcore', 'none'] : ['sequential', 'anchor', 'random', 'strobe', 'converge', 'collapse'];
           row.innerHTML = `<div class="row-top"><span>${PARAM_LABELS[lang][k] || k}</span></div><select class="ctrl">${opts.map(o => `<option value="${o}" ${o === v ? 'selected' : ''}>${OPTION_LABELS[lang][o] || o}</option>`).join('')}</select>`;
           row.querySelector('select').addEventListener('change', e => { ride.params[k] = e.target.value; });
         }
@@ -733,11 +810,8 @@
     document.getElementById('reelThrowBtn').addEventListener('click', () => {
       const picked = reelPool.filter(x => x.picked);
       if (!picked.length) return;
-      if (currentRideKey === 'A') {
-        knivesItems.push(...picked.map(x => ({ ...x })));
-      } else {
-        rideInputs[currentRideKey] = { ...picked[0] };
-      }
+      if (currentRideKey === 'A') knivesItems.push(...picked.map(x => ({ ...x })));
+      else rideInputs[currentRideKey] = { ...picked[0] };
       updateSize(picked[0]);
       renderUI();
       if (isRideReady(currentRideKey)) {
@@ -787,7 +861,7 @@
     });
     document.getElementById('pauseBtn').addEventListener('click', () => { playState = 'paused'; cancelAnimationFrame(rafId); renderUI(); });
     document.getElementById('stopBtn').addEventListener('click', () => {
-      playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0; renderUI();
+      playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0; ghostRing.length = 0; renderUI();
       if (isRideReady(currentRideKey)) renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * getFps())), getFps());
     });
     document.getElementById('scrubSlider').addEventListener('input', e => {
@@ -805,7 +879,7 @@
     });
 
     document.getElementById('reloadBtn').addEventListener('click', async () => {
-      playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0; revCount++;
+      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0;
       document.getElementById('resultVideo').pause(); document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
       renderUI();
       if (isRideReady(currentRideKey)) {
@@ -813,7 +887,7 @@
         updateSize(currentRideKey === 'A' ? knivesItems[0] : rideInputs[currentRideKey]);
         await renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * fps)), fps);
       }
-      document.getElementById('msgPill').textContent = TXT[lang].msgReloaded(revCount);
+      document.getElementById('msgPill').textContent = TXT[lang].msgReloaded;
     });
 
     document.getElementById('stashBtn').addEventListener('click', () => {
@@ -833,7 +907,7 @@
     document.getElementById('exportBtn').addEventListener('click', async () => {
       if (!isRideReady(currentRideKey)) return;
       const ride = getRide(), fps = getFps();
-      playState = 'stopped'; cancelAnimationFrame(rafId);
+      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0;
       document.getElementById('exportBtn').disabled = true;
       document.getElementById('exportModal').classList.remove('show');
       document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
@@ -853,7 +927,7 @@
 
       const baseVid = (currentRideKey !== 'A' && rideInputs[currentRideKey]?.type === 'video') ? rideInputs[currentRideKey].el : null;
       for (let f = 0; f < tot; f++) {
-        if (baseVid) await seekVid(baseVid, f / fps, fps);
+        if (baseVid) await seekVid(baseVid, f / fps);
         await renderRideFrame(ride, f, tot, fps, true);
         if (track && typeof track.requestFrame === 'function') track.requestFrame();
         document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
@@ -891,3 +965,4 @@
   </script>
 </body>
 </html>
+
