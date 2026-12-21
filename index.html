@@ -57,12 +57,12 @@
     video#resultVideo { display: none; }
     .hud { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; pointer-events: none; }
     .pill {
-      font-family: var(--mono); font-size: 10px; background: rgba(10,10,13,0.78); backdrop-filter: blur(8px);
+      font-family: var(--mono), var(--sans); font-size: 10px; background: rgba(10,10,13,0.78); backdrop-filter: blur(8px);
       border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
     }
     .msg {
       position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      font-family: var(--mono); font-size: 10px; background: rgba(10,10,13,0.82);
+      font-size: 10px; background: rgba(10,10,13,0.82);
       border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
       max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
     }
@@ -71,8 +71,8 @@
       border-radius: 12px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; z-index: 25;
     }
     .export-modal.show { display: flex; }
-    .dl-btn { background: var(--accent); color: #050706; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 999px; }
-    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .dl-btn { background: var(--accent); color: #050706; text-decoration: none; font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 999px; }
+    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .btn.accent { background: var(--accent); color: #050706; border: none; font-weight: 700; }
     .btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -86,22 +86,22 @@
     }
     .ride-btn.active { border-color: var(--accent); background: rgba(0,245,155,0.08); }
     .ride-key { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
-    .ride-name { font-family: var(--mono); font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ride-name { font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ride-path { font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
     .io-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .file-lbl {
       background: var(--surface-2); border: 1px dashed rgba(255,255,255,0.28); border-radius: 999px;
-      padding: 7px 12px; font-family: var(--mono); font-size: 11px; cursor: pointer;
+      padding: 7px 12px; font-size: 11px; cursor: pointer;
     }
 
     .row { display: flex; flex-direction: column; gap: 4px; }
-    .row-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    .row-top strong { color: var(--accent); }
+    .row-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .row-top strong { color: var(--accent); font-family: var(--mono); }
     input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); cursor: pointer; }
-    select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-family: var(--mono); font-size: 11px; }
+    select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 11px; }
 
     .stash-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-height: 98px; align-items: center; }
     .stash-item {
@@ -112,10 +112,10 @@
     .stash-thumb { width: 100%; height: 56px; object-fit: cover; border-radius: 6px; background: #000; }
     .stash-route { font-family: var(--mono); font-size: 9px; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stash-acts { display: flex; gap: 4px; }
-    .stash-mini { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; font-family: var(--mono); font-size: 9px; cursor: pointer; }
+    .stash-mini { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; font-size: 9px; cursor: pointer; }
 
     .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--border); }
-    .tab-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { color: var(--accent); }
     .footer-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; padding-bottom: 4px; }
     .footer-note a { color: var(--text); text-decoration: none; }
@@ -138,7 +138,7 @@
           <option value="24" selected>24fps</option>
           <option value="12">12fps</option>
         </select>
-        <button id="exportBtn" class="btn-exp" disabled>EXPORT</button>
+        <button id="exportBtn" class="btn-exp" disabled>書き出し</button>
       </div>
     </header>
 
@@ -146,18 +146,18 @@
       <canvas id="workCanvas" width="360" height="640"></canvas>
       <video id="resultVideo" controls playsinline></video>
       <div class="hud">
-        <span class="pill" id="hudRide">RIDE A</span>
-        <span class="pill" id="hudRoute">EMPTY</span>
+        <span class="pill" id="hudRide">施設 A</span>
+        <span class="pill" id="hudRoute">未設定</span>
       </div>
       <div class="msg" id="msgPill"></div>
 
       <div id="exportModal" class="export-modal">
-        <div id="exportLabel" style="font-family:var(--mono);font-size:12px;color:var(--accent);">DONE</div>
-        <a id="dlLink" class="dl-btn" download="schizo_ride.mp4">Download</a>
+        <div id="exportLabel" style="font-size:12px;color:var(--accent);font-weight:700;">書き出し完了</div>
+        <a id="dlLink" class="dl-btn" download="schizo_ride.mp4">保存</a>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-          <button id="shareBtn" class="btn" style="display:none;">Share</button>
-          <button id="copyBtn" class="btn">Copy</button>
-          <button id="backBtn" class="btn">Back</button>
+          <button id="shareBtn" class="btn" style="display:none;">共有</button>
+          <button id="copyBtn" class="btn">コピー</button>
+          <button id="backBtn" class="btn">戻る</button>
         </div>
       </div>
     </section>
@@ -182,18 +182,18 @@
         <div class="card">
           <div class="card-hd">
             <span id="stashTitle">一時保存トレイ</span>
-            <button id="clearStashBtn" class="btn">Clear</button>
+            <button id="clearStashBtn" class="btn">全消去</button>
           </div>
           <div id="stashList" class="stash-list"></div>
-          <div id="stashHint" style="font-family:var(--mono);font-size:10px;color:var(--muted);"></div>
+          <div id="stashHint" style="font-size:10px;color:var(--muted);"></div>
         </div>
       </div>
 
       <div id="pane-info" style="display:none;">
         <div class="card">
-          <div class="card-hd"><span>schizo machine</span><span style="color:var(--accent);">PARK ROUTER</span></div>
+          <div class="card-hd"><span>schizo machine</span><span id="infoBadge" style="color:var(--accent);">ローカル動作</span></div>
           <div id="infoText" style="font-size:11px;color:var(--muted);line-height:1.65;"></div>
-          <div class="footer-note">By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
+          <div class="footer-note" id="footerCredit">制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
         </div>
       </div>
     </main>
@@ -208,40 +208,130 @@
   <script>
     const RIDES = [
       { key: 'A', id: 'knives', en: '1000 Knives',  ja: '1000 Knives',  params: { step: 2, pattern: 'sequential', dur: 2.0 } },
-      { key: 'B', id: 'rubik',  en: 'Rubik',         ja: 'Rubik',         params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
-      { key: 'C', id: 'ghost',  en: 'Ghost Shift',   ja: 'Ghost Shift',   params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
-      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',  ja: 'Pixel Strobe',  params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
-      { key: 'E', id: 'radial', en: 'Radial 360',    ja: 'Radial 360',    params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
-      { key: 'F', id: 'baum',   en: 'Baumkuchen',    ja: 'Baumkuchen',    params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
+      { key: 'B', id: 'rubik',  en: 'Rubik',         ja: 'ルービック',    params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
+      { key: 'C', id: 'ghost',  en: 'Ghost Shift',   ja: 'ゴーストシフト', params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
+      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',  ja: 'ピクセルストロボ', params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
+      { key: 'E', id: 'radial', en: 'Radial 360',    ja: '放射360',       params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
+      { key: 'F', id: 'baum',   en: 'Baumkuchen',    ja: 'バウムクーヘン', params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
     ];
+
+    const PARAM_LABELS = {
+      ja: {
+        step: '切替間隔（コマ）',
+        pattern: '並びパターン',
+        dur: '長さ（秒）',
+        grid: 'グリッド分割',
+        hold: '砂嵐の維持率（%）',
+        curve: '収束カーブ',
+        seed: '乱数シード',
+        layers: '残像レイヤー数',
+        jitter: '微振動（px）',
+        decay: '残像の減衰',
+        tint: '色味シフト',
+        maxBlock: '最大モザイク幅',
+        levels: '減色階調',
+        dir: '変化の向き',
+        sectors: '放射分割数',
+        rings: '同心円リング数',
+        spin: '回転量（度）',
+        stretch: '伸縮の強さ',
+        core: '中心コア固定数'
+      },
+      en: {
+        step: 'Step (frames)',
+        pattern: 'Pattern',
+        dur: 'Duration (s)',
+        grid: 'Grid Size',
+        hold: 'Chaos Hold (%)',
+        curve: 'Snap Curve',
+        seed: 'Seed',
+        layers: 'Layers',
+        jitter: 'Jitter (px)',
+        decay: 'Decay',
+        tint: 'Color Shift',
+        maxBlock: 'Max Block',
+        levels: 'Color Steps',
+        dir: 'Direction',
+        sectors: 'Sectors',
+        rings: 'Rings',
+        spin: 'Spin (deg)',
+        stretch: 'Stretch',
+        core: 'Core Lock'
+      }
+    };
+
+    const OPTION_LABELS = {
+      ja: {
+        sequential: '順番に切替',
+        anchor: '元画像を挟む',
+        random: 'ランダム',
+        dreamcore: 'ドリームコア',
+        none: 'なし',
+        strobe: 'ストロボ点滅',
+        converge: '粗い→鮮明',
+        collapse: '鮮明→粗い'
+      },
+      en: {
+        sequential: 'Sequential',
+        anchor: 'Anchor',
+        random: 'Random',
+        dreamcore: 'Dreamcore',
+        none: 'None',
+        strobe: 'Strobe',
+        converge: 'Mosaic → Sharp',
+        collapse: 'Sharp → Mosaic'
+      }
+    };
 
     const TXT = {
       ja: {
+        exportBtn: '書き出し',
+        hudRide: (k) => `施設 ${k}`,
+        empty: '未設定',
+        raw: '原素材',
         drop: '素材を投下',
         preview: '再生',
         stop: '停止',
         saveStash: '一時保存',
-        stashTitle: '一時保存トレイ（別のアトラクションへ再投入）',
-        stashEmpty: 'まだ一時保存がありません。各アトラクションで「一時保存」を押すとここに溜まります。',
-        stashHint: '「→A〜F」で現在のアトラクションへ再投入、「BASE」で書き出し元に指定。',
-        msgNoInput: '真っさらな素材を投下するか、一時保存から選んでね',
+        stashTitle: '一時保存トレイ（別の施設へ再投入）',
+        clearAll: '全消去',
+        stashEmpty: 'まだ一時保存がありません。各施設で「一時保存」を押すとここに溜まります。',
+        stashHint: '「→A〜F」で現在の施設へ再投入、「出力元」で書き出し元に指定できます。',
+        setBase: '出力元',
+        share: '共有',
+        copy: 'コピー',
+        copied: 'コピーしました',
+        back: '戻る',
+        msgNoInput: '真っさらな素材を投下するか、一時保存から選んでください',
         msgSaved: (r) => `一時保存しました (${r})`,
         msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
-        msgDone: (ext) => `完了 (${ext})`,
-        dl: (ext) => `保存 (.${ext.toUpperCase()})`,
+        msgDone: (ext) => `書き出し完了 (${ext})`,
+        dl: (ext) => `動画を保存 (.${ext.toUpperCase()})`,
         tabPark: '遊園地 (A-F)',
         tabStash: (n) => `一時保存 (${n})`,
         tabInfo: '説明',
-        info: 'A〜Fは独立した6つのアトラクション。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。処理はすべてブラウザ内で完結します。'
+        infoBadge: 'ローカル動作',
+        info: 'A〜Fは独立した6つの施設です。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。処理はすべてお使いのブラウザ内で完結します。',
+        credit: '制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       },
       en: {
+        exportBtn: 'EXPORT',
+        hudRide: (k) => `RIDE ${k}`,
+        empty: 'EMPTY',
+        raw: 'RAW',
         drop: 'Drop Media',
         preview: 'Preview',
         stop: 'Stop',
         saveStash: 'Save to Stash',
         stashTitle: 'Stash (Temporary Saves)',
+        clearAll: 'Clear',
         stashEmpty: 'No stashed items yet. Tap Save to Stash on any ride.',
         stashHint: 'Send routes an item into the active ride; Base sets it as export source.',
+        setBase: 'BASE',
+        share: 'Share',
+        copy: 'Copy',
+        copied: 'Copied',
+        back: 'Back',
         msgNoInput: 'Drop raw media or pick from Stash',
         msgSaved: (r) => `Stashed (${r})`,
         msgExporting: (f, t) => `Exporting ${f}/${t}`,
@@ -250,7 +340,9 @@
         tabPark: 'PARK (A-F)',
         tabStash: (n) => `STASH (${n})`,
         tabInfo: 'INFO',
-        info: 'A–F are standalone rides. Drop raw media straight into F, or route A → C → Stash → F freely. Everything runs locally in your browser.'
+        infoBadge: 'LOCAL ENGINE',
+        info: 'A–F are standalone rides. Drop raw media straight into F, or route A → C → Stash → F freely. Everything runs locally in your browser.',
+        credit: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       }
     };
 
@@ -440,22 +532,30 @@
       document.documentElement.lang = lang;
       document.getElementById('langEn').classList.toggle('active', lang === 'en');
       document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      document.getElementById('exportBtn').textContent = t.exportBtn;
       document.getElementById('lblDrop').textContent = t.drop;
       document.getElementById('stashBtn').textContent = t.saveStash;
       document.getElementById('stashTitle').textContent = t.stashTitle;
+      document.getElementById('clearStashBtn').textContent = t.clearAll;
       document.getElementById('stashHint').textContent = t.stashHint;
+      document.getElementById('shareBtn').textContent = t.share;
+      document.getElementById('copyBtn').textContent = t.copy;
+      document.getElementById('backBtn').textContent = t.back;
       document.getElementById('tabPark').textContent = t.tabPark;
       document.getElementById('tabStash').textContent = t.tabStash(stash.length);
       document.getElementById('tabInfo').textContent = t.tabInfo;
+      document.getElementById('infoBadge').textContent = t.infoBadge;
       document.getElementById('infoText').textContent = t.info;
+      document.getElementById('footerCredit').innerHTML = t.credit;
 
       const parkMap = document.getElementById('parkMap');
       parkMap.innerHTML = '';
       RIDES.forEach(r => {
         const inp = rideInputs[r.key];
+        const routeTxt = inp ? (inp.route === 'RAW' ? t.raw : inp.route) : t.empty;
         const b = document.createElement('button');
         b.className = `ride-btn ${r.key === currentRideKey ? 'active' : ''}`;
-        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path">${inp ? inp.route : 'EMPTY'}</span>`;
+        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path">${routeTxt}</span>`;
         b.addEventListener('click', () => {
           playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
           currentRideKey = r.key;
@@ -473,8 +573,8 @@
       const ride = getRide();
       const inp = rideInputs[currentRideKey];
       document.getElementById('rideTitle').textContent = `${ride.key} · ${ride[lang]}`;
-      document.getElementById('hudRide').textContent = `RIDE ${ride.key}`;
-      document.getElementById('hudRoute').textContent = inp ? inp.route : 'EMPTY';
+      document.getElementById('hudRide').textContent = t.hudRide(ride.key);
+      document.getElementById('hudRoute').textContent = inp ? (inp.route === 'RAW' ? t.raw : inp.route) : t.empty;
       document.getElementById('playBtn').disabled = !inp;
       document.getElementById('playBtn').textContent = playing ? t.stop : t.preview;
       document.getElementById('stashBtn').disabled = !inp;
@@ -484,18 +584,19 @@
       const ctrls = document.getElementById('rideControls');
       ctrls.innerHTML = '';
       Object.entries(ride.params).forEach(([k, v]) => {
+        const label = PARAM_LABELS[lang][k] || k;
         const row = document.createElement('div'); row.className = 'row';
         if (typeof v === 'number') {
           const max = k === 'dur' ? 8 : k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : k === 'maxBlock' ? 64 : k === 'stretch' ? 0.5 : 24;
           const step = k === 'dur' || k === 'curve' ? 0.5 : (k === 'decay' || k === 'stretch') ? 0.02 : 1;
-          row.innerHTML = `<div class="row-top"><span>${k}</span><strong>${v}</strong></div><input type="range" min="0.5" max="${max}" step="${step}" value="${v}" />`;
+          row.innerHTML = `<div class="row-top"><span>${label}</span><strong>${v}</strong></div><input type="range" min="0.5" max="${max}" step="${step}" value="${v}" />`;
           row.querySelector('input').addEventListener('input', e => {
             ride.params[k] = parseFloat(e.target.value);
             row.querySelector('strong').textContent = e.target.value;
           });
         } else {
           const opts = k === 'tint' ? ['dreamcore', 'none'] : ['sequential', 'anchor', 'random', 'strobe', 'converge', 'collapse'];
-          row.innerHTML = `<div class="row-top"><span>${k}</span></div><select class="ctrl">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+          row.innerHTML = `<div class="row-top"><span>${label}</span></div><select class="ctrl">${opts.map(o => `<option value="${o}" ${o === v ? 'selected' : ''}>${OPTION_LABELS[lang][o] || o}</option>`).join('')}</select>`;
           row.querySelector('select').addEventListener('change', e => { ride.params[k] = e.target.value; });
         }
         ctrls.appendChild(row);
@@ -504,7 +605,7 @@
       const sList = document.getElementById('stashList');
       sList.innerHTML = '';
       if (!stash.length) {
-        sList.innerHTML = `<div style="font-family:var(--mono);font-size:10px;color:var(--muted);">${t.stashEmpty}</div>`;
+        sList.innerHTML = `<div style="font-size:10px;color:var(--muted);">${t.stashEmpty}</div>`;
       } else {
         stash.forEach(entry => {
           const el = document.createElement('div');
@@ -514,7 +615,7 @@
             <div class="stash-route">${entry.route}</div>
             <div class="stash-acts">
               <button class="stash-mini" data-send="${entry.id}">→${currentRideKey}</button>
-              <button class="stash-mini" data-base="${entry.id}">BASE</button>
+              <button class="stash-mini" data-base="${entry.id}">${t.setBase}</button>
             </div>
           `;
           el.querySelector(`[data-send="${entry.id}"]`).addEventListener('click', () => {
@@ -652,7 +753,10 @@
       try { await navigator.share({ files: [file], title: 'schizo machine', text: 'schizo machine' }); } catch (_) {}
     });
     document.getElementById('copyBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(`schizo machine\n${location.href}`); document.getElementById('msgPill').textContent = 'Copied'; } catch (_) {}
+      try {
+        await navigator.clipboard.writeText(`schizo machine\n${location.href}`);
+        document.getElementById('msgPill').textContent = TXT[lang].copied;
+      } catch (_) {}
     });
     document.getElementById('backBtn').addEventListener('click', () => {
       document.getElementById('exportModal').classList.remove('show');
