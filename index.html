@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>schizo machine</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0b0e'/><circle cx='16' cy='16' r='10' fill='none' stroke='%2300f59b' stroke-width='2'/><circle cx='16' cy='16' r='3' fill='%23ff2a6d'/></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0d'/><circle cx='16' cy='16' r='10' fill='none' stroke='%2300f59b' stroke-width='2'/><circle cx='16' cy='16' r='3' fill='%23ff2a6d'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0b0e;
-      --surface: #141419;
-      --surface-2: #1e1e26;
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #0a0a0d;
+      --surface: #131318;
+      --surface-2: #1c1c24;
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f4f4f8;
-      --muted: #8b8b9b;
+      --muted: #8f8fa0;
       --accent: #00f59b;
       --pink: #ff2a6d;
       --amber: #ffb020;
@@ -24,550 +24,269 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     html, body {
-      width: 100%;
-      height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      overflow: hidden;
-      overscroll-behavior: none;
+      width: 100%; height: 100dvh; background: var(--bg); color: var(--text);
+      font-family: var(--sans); overflow: hidden; overscroll-behavior: none;
     }
 
     .app {
-      display: grid;
-      height: 100dvh;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      grid-template-rows: 48px 1fr 78px minmax(180px, 34dvh) 52px;
-    }
-    body[data-view="pc"] .app {
-      grid-template-rows: 48px 1fr 86px 52px;
+      display: grid; height: 100dvh;
+      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+      grid-template-rows: 48px minmax(180px, 34dvh) 1fr 50px;
     }
 
-    /* Top Bar (CapCut-clean) */
+    /* Top */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--border); gap: 8px;
     }
-    .brand {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .chip-sel {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 9px;
-      font-family: var(--mono);
-      font-size: 11px;
-      outline: none;
-    }
-    .btn-mode {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-family: var(--mono);
-      font-size: 10px;
-      cursor: pointer;
-    }
-    .btn-mode.active {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: rgba(255,255,255,0.3);
-    }
-    .btn-export {
-      background: var(--accent);
-      color: #050706;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-export:disabled { opacity: 0.3; cursor: not-allowed; }
+    .brand { font-family: var(--mono); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .top-ctrl { display: flex; align-items: center; gap: 6px; }
+    .lang-box { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--bg); }
+    .lang-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 4px 8px; cursor: pointer; }
+    .lang-btn.active { background: var(--text); color: var(--bg); }
+    .sel { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; font-family: var(--mono); font-size: 10px; }
+    .btn-exp { background: var(--accent); color: #050706; border: none; border-radius: 999px; padding: 6px 12px; font-family: var(--mono); font-size: 10px; font-weight: 700; cursor: pointer; }
+    .btn-exp:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Monitor (Wide & Calm) */
+    /* Monitor */
     .stage {
-      position: relative;
-      background: #060608;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow: hidden;
+      position: relative; background: #050507; display: flex; align-items: center; justify-content: center;
+      padding: 10px; overflow: hidden; border-bottom: 1px solid var(--border);
     }
-    canvas#workCanvas, video#resultVideo {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 8px;
-      background: #000;
-    }
+    canvas#workCanvas, video#resultVideo { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
     video#resultVideo { display: none; }
-    .safe-box {
-      position: absolute;
-      inset: 12px;
-      border: 1px dashed rgba(0, 245, 155, 0.35);
-      border-radius: 8px;
-      pointer-events: none;
-      display: none;
+    .hud {
+      position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; pointer-events: none;
     }
-    .safe-box.on { display: block; }
-    .tc-pill {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
-      background: rgba(11, 11, 14, 0.72);
-      backdrop-filter: blur(8px);
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      pointer-events: none;
+    .pill {
+      font-family: var(--mono); font-size: 10px; background: rgba(10,10,13,0.78); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
     }
-    .msg-pill {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text);
-      background: rgba(11, 11, 14, 0.78);
-      backdrop-filter: blur(8px);
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      max-width: calc(100% - 32px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
+    .msg {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      font-family: var(--mono); font-size: 10px; background: rgba(10,10,13,0.82);
+      border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+      max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
     }
-
     .export-modal {
-      position: absolute;
-      inset: 12px;
-      background: rgba(12, 14, 16, 0.96);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 16px;
-      z-index: 25;
+      position: absolute; inset: 10px; background: rgba(10,14,15,0.96); border: 1px solid var(--accent);
+      border-radius: 12px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; z-index: 25;
     }
     .export-modal.show { display: flex; }
-    .dl-cta {
-      background: var(--accent);
-      color: #050706;
-      text-decoration: none;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 11px 22px;
-      border-radius: 999px;
+    .dl-btn { background: var(--accent); color: #050706; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 999px; }
+    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .btn.accent { background: var(--accent); color: #050706; border: none; font-weight: 700; }
+    .btn.pink { background: var(--pink); color: #fff; border: none; }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Main Park Area */
+    .park { overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* Park Map (A-F) */
+    .park-map {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
     }
-    .ghost-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-family: var(--mono);
-      font-size: 11px;
-      cursor: pointer;
+    @media (max-width: 640px) { .park-map { grid-template-columns: repeat(3, 1fr); } }
+    .ride-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ride-btn.active { border-color: var(--accent); background: rgba(0,245,155,0.08); }
+    .ride-key { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
+    .ride-name { font-family: var(--mono); font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ride-path { font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+
+    .io-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .file-lbl {
+      background: var(--surface-2); border: 1px dashed rgba(255,255,255,0.28); border-radius: 999px;
+      padding: 7px 12px; font-family: var(--mono); font-size: 11px; cursor: pointer;
     }
 
-    /* Single-Track Timeline */
-    .timeline {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .tl-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tl-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      height: 30px;
-      padding: 0 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tl-btn.play {
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      min-width: 84px;
-      font-weight: 700;
-    }
-    .tl-btn:disabled { opacity: 0.35; }
-    .track {
-      position: relative;
-      height: 34px;
-      background: #0d0d11;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      touch-action: none;
-      cursor: ew-resize;
-    }
-    .track-fill {
-      position: absolute;
-      inset: 4px;
-      border-radius: 5px;
-      background: linear-gradient(90deg, rgba(0, 245, 155, 0.18), rgba(255, 42, 109, 0.18));
-      display: flex;
-      align-items: center;
-      padding: 0 10px;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    .kf-mark {
-      position: absolute;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      background: var(--amber);
-      border: 2px solid var(--bg);
-      transform: translate(-50%, -50%) rotate(45deg);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .needle {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--text);
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* Drawer / Dock (Simple & Spacious) */
-    .drawer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      overflow-y: auto;
-      padding: 12px 14px;
-    }
-    body[data-view="pc"] .drawer {
-      position: fixed;
-      right: 14px;
-      bottom: 66px;
-      width: 340px;
-      max-height: 62dvh;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(20, 20, 25, 0.96);
-      backdrop-filter: blur(12px);
-      z-index: 20;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.55);
-    }
-    .drawer.collapsed { display: none; }
-
-    .pane { display: none; }
-    .pane.active { display: block; }
-
-    /* FX Pills */
-    .fx-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .fx-strip::-webkit-scrollbar { display: none; }
-    .fx-pill {
-      flex: 0 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .fx-pill.selected { border-color: var(--text); color: var(--text); background: var(--surface-2); }
-    .fx-pill .led { width: 6px; height: 6px; border-radius: 50%; background: #444; }
-    .fx-pill.on .led { background: var(--accent); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-    }
     .row { display: flex; flex-direction: column; gap: 4px; }
     .row-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    .row-top strong { color: var(--accent); font-weight: 600; }
-    input[type="range"] { width: 100%; height: 26px; accent-color: var(--accent); cursor: pointer; }
-    select.ctrl-sel {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-    }
+    .row-top strong { color: var(--accent); }
+    input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); cursor: pointer; }
+    select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-family: var(--mono); font-size: 11px; }
 
-    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .slot {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* Stash Tray */
+    .stash-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-height: 92px; align-items: center; }
+    .stash-item {
+      flex: 0 0 132px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; display: flex; flex-direction: column; gap: 5px;
     }
-    .slot-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
-    .slot-key { padding: 2px 7px; border-radius: 999px; font-weight: 700; background: var(--accent); color: #050706; }
-    .slot-key.B { background: var(--pink); color: #fff; }
-    .slot-key.C { background: var(--amber); color: #050706; }
-    .slot-key.D { background: #b5a642; color: #050706; }
-    .slot-file { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .slot-pick {
-      display: block;
-      text-align: center;
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stash-item.current { border-color: var(--pink); }
+    .stash-thumb { width: 100%; height: 56px; object-fit: cover; border-radius: 6px; background: #000; }
+    .stash-route { font-family: var(--mono); font-size: 9px; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stash-acts { display: flex; gap: 4px; }
+    .stash-mini { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; font-family: var(--mono); font-size: 9px; cursor: pointer; }
 
     /* Bottom Tabs */
-    .tabbar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--border); }
+    .tab-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { color: var(--accent); }
-    .credit { font-size: 9px; color: var(--muted); text-align: center; }
-    .credit a { color: var(--text); text-decoration: none; }
+    .footer-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; padding-bottom: 4px; }
+    .footer-note a { color: var(--text); text-decoration: none; }
   </style>
 </head>
-<body data-view="mobile">
+<body>
   <div class="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-dot"></span>schizo machine</div>
-      <div class="top-right">
-        <select id="resSel" class="chip-sel">
+      <div class="brand"><span class="dot"></span>schizo machine</div>
+      <div class="top-ctrl">
+        <div class="lang-box">
+          <button type="button" class="lang-btn" id="langEn">EN</button>
+          <button type="button" class="lang-btn" id="langJa">日本語</button>
+        </div>
+        <select id="resSel" class="sel">
           <option value="480" selected>480p</option>
           <option value="720">720p</option>
         </select>
-        <select id="fpsSel" class="chip-sel">
-          <option value="12" selected>12fps</option>
-          <option value="24">24fps</option>
-        </select>
-        <button class="btn-mode active" data-view="auto">AUTO</button>
-        <button class="btn-mode" data-view="mobile">MOB</button>
-        <button class="btn-mode" data-view="pc">PC</button>
-        <button id="exportBtn" class="btn-export" disabled>EXPORT</button>
+        <button id="exportBtn" class="btn-exp" disabled>EXPORT</button>
       </div>
     </header>
 
     <section class="stage">
       <canvas id="workCanvas" width="360" height="640"></canvas>
-      <div id="safeBox" class="safe-box"></div>
       <video id="resultVideo" controls playsinline></video>
-      <div id="tcPill" class="tc-pill">00:00:00:00</div>
-      <div id="msgPill" class="msg-pill">BINから素材を選んでね</div>
+      <div class="hud">
+        <span class="pill" id="hudRide">RIDE A</span>
+        <span class="pill" id="hudRoute">RAW</span>
+      </div>
+      <div class="msg" id="msgPill"></div>
 
       <div id="exportModal" class="export-modal">
         <div id="exportLabel" style="font-family:var(--mono);font-size:12px;color:var(--accent);">DONE</div>
-        <a id="dlLink" class="dl-cta" download="schizo_machine.mp4">Download</a>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-          <button id="shareBtn" class="ghost-btn" style="display:none;">Share</button>
-          <button id="copyBtn" class="ghost-btn">Copy Text</button>
-          <button id="backBtn" class="ghost-btn">Back</button>
+        <a id="dlLink" class="dl-btn" download="schizo_ride.mp4">Download</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+          <button id="shareBtn" class="btn" style="display:none;">Share</button>
+          <button id="copyBtn" class="btn">Copy</button>
+          <button id="backBtn" class="btn">Back</button>
         </div>
       </div>
     </section>
 
-    <section class="timeline">
-      <div class="tl-bar">
-        <div style="display:flex;gap:6px;">
-          <button id="startBtn" class="tl-btn">|&lt;</button>
-          <button id="stepBtn" class="tl-btn">+1F</button>
-          <button id="safeBtn" class="tl-btn">SAFE</button>
-        </div>
-        <button id="playBtn" class="tl-btn play" disabled>PLAY</button>
-        <span id="durPill" style="font-family:var(--mono);font-size:11px;color:var(--muted);">3.0s</span>
-      </div>
-      <div id="track" class="track">
-        <div id="trackFill" class="track-fill">FX STACK · 1 ACTIVE</div>
-        <div id="needle" class="needle" style="left:0%;"></div>
-      </div>
-    </section>
-
-    <main id="drawer" class="drawer">
-      <!-- FX -->
-      <div id="pane-fx" class="pane active">
-        <div id="fxStrip" class="fx-strip"></div>
-        <div id="fxCard" class="card"></div>
-      </div>
-
-      <!-- BIN -->
-      <div id="pane-bin" class="pane">
-        <div id="slotsGrid" class="slots"></div>
-      </div>
-
-      <!-- KEY -->
-      <div id="pane-key" class="pane">
-        <div class="card">
-          <div class="card-head"><span>KEYFRAME &amp; LENGTH</span><span id="kfPct" style="color:var(--amber);">100%</span></div>
-          <div class="btn-grid">
-            <button id="kfAddBtn" class="ghost-btn">◆ Set/Toggle</button>
-            <button id="kfDelBtn" class="ghost-btn">Remove</button>
-            <button id="kfResetBtn" class="ghost-btn">Reset</button>
+    <main class="park">
+      <div id="pane-park">
+        <div class="park-map" id="parkMap"></div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-hd">
+            <span id="rideTitle">A · 1000 Knives</span>
+            <div class="io-bar">
+              <label class="file-lbl"><span id="lblDrop">Drop Media</span><input id="rideFile" type="file" accept="video/*,image/*" style="display:none;" /></label>
+              <button id="playBtn" class="btn" disabled>PREVIEW</button>
+              <button id="stashBtn" class="btn accent" disabled>SAVE TO STASH</button>
+            </div>
           </div>
-          <div class="row">
-            <div class="row-top"><span>Duration</span><strong id="durVal">3.0s</strong></div>
-            <input id="durSlider" type="range" min="1" max="8" step="0.5" value="3" />
-          </div>
+          <div id="rideControls"></div>
         </div>
       </div>
 
-      <!-- MORE -->
-      <div id="pane-more" class="pane">
+      <div id="pane-stash" style="display:none;">
         <div class="card">
-          <div class="card-head"><span>schizo machine</span><span style="color:var(--muted);">LOCAL NLE</span></div>
-          <div style="font-size:11px;color:var(--muted);line-height:1.6;">
-            6エフェクトは重ねがけ＆上下入替に対応。Slots A–Dは1000 Knivesの切替に連動。すべてブラウザ内で完結します。
+          <div class="card-hd">
+            <span id="stashTitle">STASH (Temporary Saves)</span>
+            <button id="clearStashBtn" class="btn">Clear</button>
           </div>
-          <div class="credit">By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
+          <div id="stashList" class="stash-list"></div>
+          <div id="stashHint" style="font-family:var(--mono);font-size:10px;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <div id="pane-info" style="display:none;">
+        <div class="card">
+          <div class="card-hd"><span>schizo machine</span><span style="color:var(--accent);">PARK ROUTER</span></div>
+          <div id="infoText" style="font-size:11px;color:var(--muted);line-height:1.65;"></div>
+          <div class="footer-note">By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
         </div>
       </div>
     </main>
 
     <nav class="tabbar">
-      <button class="tab-btn active" data-pane="fx">FX</button>
-      <button class="tab-btn" data-pane="bin">BIN</button>
-      <button class="tab-btn" data-pane="key">KEY</button>
-      <button class="tab-btn" data-pane="more">INFO</button>
+      <button class="tab-btn active" data-tab="park" id="tabPark">PARK (A-F)</button>
+      <button class="tab-btn" data-tab="stash" id="tabStash">STASH (0)</button>
+      <button class="tab-btn" data-tab="info" id="tabInfo">INFO</button>
     </nav>
   </div>
 
   <script>
-    const SLOTS = ['A', 'B', 'C', 'D'];
-    const media = { A: null, B: null, C: null, D: null };
+    const RIDES = [
+      { key: 'A', id: 'knives', en: '1000 Knives',  ja: '1000 Knives',  params: { step: 2, pattern: 'sequential', dur: 2.0 } },
+      { key: 'B', id: 'rubik',  en: 'Rubik',         ja: 'Rubik',         params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
+      { key: 'C', id: 'ghost',  en: 'Ghost Shift',   ja: 'Ghost Shift',   params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
+      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',  ja: 'Pixel Strobe',  params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
+      { key: 'E', id: 'radial', en: 'Radial 360',    ja: 'Radial 360',    params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
+      { key: 'F', id: 'baum',   en: 'Baumkuchen',    ja: 'Baumkuchen',    params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
+    ];
+
+    const TXT = {
+      ja: {
+        drop: '素材を投下',
+        preview: '再生',
+        stop: '停止',
+        saveStash: '一時保存',
+        stashTitle: '一時保存トレイ（別のアトラクションへ再投入）',
+        stashEmpty: 'まだ一時保存がありません。アトラクションで「一時保存」を押すとここに溜まります。',
+        stashHint: '「送る」で現在のアトラクションへ再投入、「BASE」でそのまま書き出し元になります。',
+        msgNoInput: '真っさらな素材を投下するか、一時保存から選んでね',
+        msgSaved: (r) => `一時保存しました (${r})`,
+        msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
+        msgDone: (ext) => `完了 (${ext})`,
+        dl: (ext) => `保存 (.${ext.toUpperCase()})`,
+        tabPark: '遊園地 (A-F)',
+        tabStash: (n) => `一時保存 (${n})`,
+        tabInfo: '説明',
+        info: 'A〜Fは独立したアトラクション。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。'
+      },
+      en: {
+        drop: 'Drop Media',
+        preview: 'Preview',
+        stop: 'Stop',
+        saveStash: 'Save to Stash',
+        stashTitle: 'Stash (Temporary Saves)',
+        stashEmpty: 'No stashed items yet. Hit Save to Stash on any ride.',
+        stashHint: 'Send routes an item into the active ride; Base sets it as export source.',
+        msgNoInput: 'Drop raw media or pick from Stash',
+        msgSaved: (r) => `Stashed (${r})`,
+        msgExporting: (f, t) => `Exporting ${f}/${t}`,
+        msgDone: (ext) => `Done (${ext})`,
+        dl: (ext) => `Download (.${ext.toUpperCase()})`,
+        tabPark: 'PARK (A-F)',
+        tabStash: (n) => `STASH (${n})`,
+        tabInfo: 'INFO',
+        info: 'A–F are standalone rides. Drop raw media into F directly, or route A → C → Stash → F freely.'
+      }
+    };
+
+    const savedLang = localStorage.getItem('schizo_park_lang');
+    let lang = (savedLang === 'en' || savedLang === 'ja') ? savedLang : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+
+    let currentRideKey = 'A';
+    // Each ride can hold its own current input item: { type, el, name, route, thumb }
+    const rideInputs = { A: null, B: null, C: null, D: null, E: null, F: null };
+    let stash = []; // array of saved items
+    let activeStashId = null;
+
+    let playing = false, rafId = null, lastTick = 0, frame = 0;
+    let lastBlob = null, lastName = 'schizo_ride.mp4';
+
     const hiddenVids = document.createElement('div');
     hiddenVids.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none;';
     document.body.appendChild(hiddenVids);
 
-    let viewPref = 'auto';
-    let fps = 12;
-    let duration = 3.0;
-    let frame = 0;
-    let playing = false;
-    let rafId = null;
-    let lastTick = 0;
-    let selectedFx = 'rubik';
-    let lastBlob = null;
-    let lastName = 'schizo_machine.mp4';
-
-    let keyframes = [{ t: 0, v: 1 }, { t: 1, v: 1 }];
-    const fxStack = [
-      { id: 'knives', name: '1000 Knives', enabled: false, params: { step: 2, pattern: 'sequential' } },
-      { id: 'rubik',  name: 'Rubik',        enabled: true,  params: { grid: 6, hold: 55, curve: 5, seed: 1000 } },
-      { id: 'ghost',  name: 'Ghost Shift',  enabled: false, params: { layers: 7, jitter: 8, decay: 0.72, tint: 'dreamcore' } },
-      { id: 'pixel',  name: 'Pixel Strobe', enabled: false, params: { maxBlock: 24, levels: 5, dir: 'strobe' } },
-      { id: 'radial', name: 'Radial 360',   enabled: false, params: { sectors: 12, rings: 3, spin: 65 } },
-      { id: 'baum',   name: 'Baumkuchen',   enabled: false, params: { rings: 9, spin: 24, stretch: 0.16, core: 1 } }
-    ];
-
     const canvas = document.getElementById('workCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const srcC = document.createElement('canvas'); const srcX = srcC.getContext('2d', { alpha: false });
-    const tmpC = document.createElement('canvas'); const tmpX = tmpC.getContext('2d', { alpha: false });
     const smC = document.createElement('canvas');  const smX  = smC.getContext('2d', { alpha: false, willReadFrequently: true });
     const ghostRing = [];
 
-    const totalFrames = () => Math.max(1, Math.round(duration * fps));
-    const tc = f => {
-      const ff = f % fps, s = Math.floor(f / fps) % 60, m = Math.floor(f / (fps * 60)) % 60, p = n => String(n).padStart(2, '0');
-      return `00:${p(m)}:${p(s)}:${p(ff)}`;
-    };
+    const getRide = () => RIDES.find(r => r.key === currentRideKey);
+    const fps = 12;
+
     const rng32 = seed => {
       let a = seed >>> 0;
       return () => {
@@ -577,27 +296,6 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     };
-
-    function applyView() {
-      const eff = viewPref === 'auto' ? (window.innerWidth < 820 ? 'mobile' : 'pc') : viewPref;
-      document.body.dataset.view = eff;
-      document.querySelectorAll('.btn-mode').forEach(b => b.classList.toggle('active', b.dataset.view === viewPref));
-    }
-    window.addEventListener('resize', () => { if (viewPref === 'auto') applyView(); });
-    document.querySelectorAll('.btn-mode').forEach(b => b.addEventListener('click', () => { viewPref = b.dataset.view; applyView(); }));
-
-    function getIntensity(tNorm) {
-      const s = [...keyframes].sort((a, b) => a.t - b.t);
-      if (!s.length) return 1;
-      if (tNorm <= s[0].t) return s[0].v;
-      if (tNorm >= s[s.length - 1].t) return s[s.length - 1].v;
-      for (let i = 0; i < s.length - 1; i++) {
-        if (tNorm >= s[i].t && tNorm <= s[i + 1].t) {
-          return s[i].v + (s[i + 1].v - s[i].v) * ((tNorm - s[i].t) / Math.max(0.0001, s[i + 1].t - s[i].t));
-        }
-      }
-      return 1;
-    }
 
     function drawCover(tCtx, item, w, h) {
       if (!item) { tCtx.fillStyle = '#000'; tCtx.fillRect(0, 0, w, h); return; }
@@ -614,347 +312,334 @@
         if (Math.abs(vid.currentTime - c) < 0.02 && vid.readyState >= 2) { res(); return; }
         let done = false;
         const fin = () => { if (!done) { done = true; clearTimeout(tm); vid.removeEventListener('seeked', fin); res(); } };
-        const tm = setTimeout(fin, 240);
+        const tm = setTimeout(fin, 220);
         vid.addEventListener('seeked', fin, { once: true });
         vid.currentTime = c;
       });
     }
 
-    function updateSize() {
-      if (!media.A) return;
+    function updateSize(item) {
+      if (!item) return;
       const maxDim = parseInt(document.getElementById('resSel').value, 10) || 480;
-      const vw = media.A.type === 'video' ? (media.A.el.videoWidth || 360) : (media.A.el.naturalWidth || 360);
-      const vh = media.A.type === 'video' ? (media.A.el.videoHeight || 640) : (media.A.el.naturalHeight || 640);
+      const vw = item.type === 'video' ? (item.el.videoWidth || 360) : (item.el.naturalWidth || 360);
+      const vh = item.type === 'video' ? (item.el.videoHeight || 640) : (item.el.naturalHeight || 640);
       const sc = Math.min(1, maxDim / Math.max(vw, vh));
       canvas.width = Math.max(2, Math.round((vw * sc) / 2) * 2);
       canvas.height = Math.max(2, Math.round((vh * sc) / 2) * 2);
-      srcC.width = tmpC.width = canvas.width;
-      srcC.height = tmpC.height = canvas.height;
+      srcC.width = canvas.width; srcC.height = canvas.height;
     }
 
-    async function render(f) {
-      if (!media.A) return;
-      const tot = totalFrames();
-      const tNorm = tot <= 1 ? 0 : f / (tot - 1);
-      const inten = getIntensity(tNorm);
-      const active = SLOTS.filter(s => media[s]);
-      for (const s of active) { if (media[s].type === 'video') await seekVid(media[s].el, f / fps); }
+    async function loadFile(file) {
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('image/')) {
+        const img = new Image(); img.src = url; await new Promise(r => { img.onload = r; img.onerror = r; });
+        return { type: 'image', el: img, name: file.name, route: 'RAW' };
+      }
+      const vid = document.createElement('video'); vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+      hiddenVids.appendChild(vid);
+      await new Promise(r => { vid.addEventListener('loadeddata', r, { once: true }); vid.addEventListener('error', r, { once: true }); vid.load(); });
+      try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (_) {}
+      return { type: 'video', el: vid, name: file.name, route: 'RAW' };
+    }
 
+    async function renderRideFrame(ride, item, f, tot) {
+      if (!item) return;
+      if (item.type === 'video') await seekVid(item.el, f / fps);
       const w = canvas.width, h = canvas.height;
-      drawCover(ctx, media.A, w, h);
+      const p = ride.params;
+      const tNorm = tot <= 1 ? 0 : f / (tot - 1);
 
-      for (const fx of fxStack) {
-        if (!fx.enabled) continue;
-        srcX.drawImage(canvas, 0, 0);
-
-        if (fx.id === 'knives') {
-          const idx = Math.floor(f / Math.max(1, fx.params.step));
-          const key = active.length > 1 ? active[idx % active.length] : 'A';
-          drawCover(ctx, media[key], w, h);
-        } else if (fx.id === 'rubik') {
-          const n = fx.params.grid, n2 = n * n;
-          const holdF = Math.max(1, Math.floor(tot * (fx.params.hold / 100)));
-          const conv = f >= holdF ? Math.pow((f - holdF + 1) / Math.max(1, tot - holdF), fx.params.curve) : 0;
-          const rng = rng32(fx.params.seed + f * 7919);
-          const lRng = rng32(fx.params.seed * 131 + 17);
-          const ths = Array.from({ length: n2 }, () => lRng());
-          const tw = w / n, th = h / n;
-          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
-          for (let i = 0; i < n2; i++) {
-            const locked = f >= tot - 1 || conv >= 0.999 || conv > ths[i];
-            const sIdx = locked ? i : Math.floor(rng() * n2);
-            ctx.save();
-            ctx.translate((i % n) * tw + tw / 2, Math.floor(i / n) * th + th / 2);
-            if (!locked) ctx.rotate((Math.floor(rng() * 4) * Math.PI) / 2);
-            ctx.drawImage(srcC, (sIdx % n) * tw, Math.floor(sIdx / n) * th, tw, th, -tw / 2, -th / 2, tw, th);
-            ctx.restore();
-          }
-        } else if (fx.id === 'ghost') {
-          const snap = document.createElement('canvas'); snap.width = w; snap.height = h; snap.getContext('2d').drawImage(srcC, 0, 0);
-          ghostRing.unshift(snap); if (ghostRing.length > 16) ghostRing.pop();
-          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
-          for (let l = fx.params.layers - 1; l >= 0; l--) {
-            const img = ghostRing[Math.min(ghostRing.length - 1, l)];
-            const jx = Math.sin(f * 0.5 + l * 1.7) * fx.params.jitter * (0.3 + l * 0.08);
-            const jy = Math.cos(f * 0.7 - l) * fx.params.jitter * (0.3 + l * 0.08);
-            ctx.save();
-            ctx.globalCompositeOperation = l === 0 ? 'source-over' : 'lighter';
-            ctx.globalAlpha = l === 0 ? 0.92 : Math.min(0.7, Math.pow(fx.params.decay, l) * 0.55);
-            if (fx.params.tint === 'dreamcore') ctx.filter = l % 2 === 0 ? 'hue-rotate(-18deg)' : 'hue-rotate(155deg)';
-            ctx.drawImage(img, jx, jy, w, h); ctx.restore();
-          }
-          ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
-        } else if (fx.id === 'pixel') {
-          const maxB = fx.params.maxBlock;
-          let bs = maxB;
-          if (fx.params.dir === 'converge') bs = Math.max(1, Math.round(1 + (maxB - 1) * (1 - Math.pow(tNorm, 1.8))));
-          else if (fx.params.dir === 'collapse') bs = Math.max(1, Math.round(1 + (maxB - 1) * Math.pow(tNorm, 1.8)));
-          else { const r = Math.abs((Math.sin(f * 12.9898 + 78.233) * 43758.5453) % 1); bs = r > 0.7 ? 1 : r > 0.45 ? Math.max(2, Math.round(maxB * 0.4)) : maxB; }
-          const sw = Math.max(2, Math.round(w / bs)), sh = Math.max(2, Math.round(h / bs));
-          smC.width = sw; smC.height = sh; smX.imageSmoothingEnabled = false; smX.drawImage(srcC, 0, 0, sw, sh);
-          if (fx.params.levels < 16) {
-            const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / (fx.params.levels - 1);
-            for (let i = 0; i < d.length; i += 4) { d[i] = Math.round(Math.round(d[i] / st) * st); d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st); d[i + 2] = Math.round(Math.round(d[i + 2] / st) * st); }
-            smX.putImageData(id, 0, 0);
-          }
-          ctx.imageSmoothingEnabled = false; ctx.drawImage(smC, 0, 0, sw, sh, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
-        } else if (fx.id === 'radial') {
-          const sec = fx.params.sectors, rings = fx.params.rings, sp = (fx.params.spin * Math.PI) / 180;
-          const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.15, sl = (Math.PI * 2) / sec;
-          const rng = rng32(360 + f * 104729);
-          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
-          for (let r = rings - 1; r >= 0; r--) {
-            const inR = (r / rings) * maxR, outR = ((r + 1) / rings) * maxR, dir = r % 2 === 0 ? 1 : -1;
-            for (let s = 0; s < sec; s++) {
-              const a0 = s * sl, a1 = a0 + sl + 0.015;
-              ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, outR, a0, a1); ctx.arc(cx, cy, inR, a1, a0, true); ctx.closePath(); ctx.clip();
-              ctx.translate(cx, cy); ctx.rotate(dir * (f * 0.22 + (rng() - 0.5) * sp));
-              ctx.drawImage(srcC, -cx, -cy, w, h); ctx.restore();
-            }
-          }
-        } else if (fx.id === 'baum') {
-          const rings = fx.params.rings, sp = (fx.params.spin * Math.PI) / 180;
-          const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.12, stepR = maxR / rings;
-          ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
-          for (let r = rings - 1; r >= 0; r--) {
-            const inR = r * stepR, outR = (r + 1) * stepR, isCore = r < fx.params.core, dir = r % 2 === 0 ? 1 : -1;
-            const sc = isCore ? 1 : Math.max(0.65, 1 + Math.sin(f * 0.55 + r * 0.9) * fx.params.stretch * (r / rings));
-            ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, outR, 0, Math.PI * 2); if (inR > 0) ctx.arc(cx, cy, inR, 0, Math.PI * 2, true); ctx.clip();
-            ctx.translate(cx, cy); ctx.rotate(isCore ? 0 : dir * f * sp); ctx.scale(sc, sc);
+      if (ride.id === 'knives') {
+        const step = Math.max(1, p.step);
+        const pool = stash.length ? stash.map(s => s.item) : [item];
+        const idx = Math.floor(f / step);
+        const chosen = p.pattern === 'random'
+          ? pool[Math.floor(rng32(777 + idx * 7919)() * pool.length)]
+          : (p.pattern === 'anchor' && idx % 2 === 0 ? item : pool[idx % pool.length]);
+        if (chosen.type === 'video') await seekVid(chosen.el, f / fps);
+        drawCover(ctx, chosen, w, h);
+      } else if (ride.id === 'rubik') {
+        drawCover(srcX, item, w, h);
+        const n = p.grid, n2 = n * n;
+        const holdF = Math.max(1, Math.floor(tot * (p.hold / 100)));
+        const conv = f >= holdF ? Math.pow((f - holdF + 1) / Math.max(1, tot - holdF), p.curve) : 0;
+        const rng = rng32(p.seed + f * 7919), lRng = rng32(p.seed * 131 + 17);
+        const ths = Array.from({ length: n2 }, () => lRng());
+        const tw = w / n, th = h / n;
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < n2; i++) {
+          const locked = f >= tot - 1 || conv >= 0.999 || conv > ths[i];
+          const sIdx = locked ? i : Math.floor(rng() * n2);
+          ctx.save(); ctx.translate((i % n) * tw + tw / 2, Math.floor(i / n) * th + th / 2);
+          if (!locked) ctx.rotate((Math.floor(rng() * 4) * Math.PI) / 2);
+          ctx.drawImage(srcC, (sIdx % n) * tw, Math.floor(sIdx / n) * th, tw, th, -tw / 2, -th / 2, tw, th); ctx.restore();
+        }
+      } else if (ride.id === 'ghost') {
+        const snap = document.createElement('canvas'); snap.width = w; snap.height = h; drawCover(snap.getContext('2d'), item, w, h);
+        ghostRing.unshift(snap); if (ghostRing.length > 16) ghostRing.pop();
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+        for (let l = p.layers - 1; l >= 0; l--) {
+          const img = ghostRing[Math.min(ghostRing.length - 1, l)];
+          const jx = Math.sin(f * 0.5 + l * 1.7) * p.jitter * (0.3 + l * 0.08);
+          const jy = Math.cos(f * 0.7 - l) * p.jitter * (0.3 + l * 0.08);
+          ctx.save(); ctx.globalCompositeOperation = l === 0 ? 'source-over' : 'lighter';
+          ctx.globalAlpha = l === 0 ? 0.92 : Math.min(0.7, Math.pow(p.decay, l) * 0.55);
+          if (p.tint === 'dreamcore') ctx.filter = l % 2 === 0 ? 'hue-rotate(-18deg)' : 'hue-rotate(155deg)';
+          ctx.drawImage(img, jx, jy, w, h); ctx.restore();
+        }
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
+      } else if (ride.id === 'pixel') {
+        const maxB = p.maxBlock;
+        let bs = maxB;
+        if (p.dir === 'converge') bs = Math.max(1, Math.round(1 + (maxB - 1) * (1 - Math.pow(tNorm, 1.8))));
+        else if (p.dir === 'collapse') bs = Math.max(1, Math.round(1 + (maxB - 1) * Math.pow(tNorm, 1.8)));
+        else { const r = Math.abs((Math.sin(f * 12.9898 + 78.233) * 43758.5453) % 1); bs = r > 0.7 ? 1 : r > 0.45 ? Math.max(2, Math.round(maxB * 0.4)) : maxB; }
+        const sw = Math.max(2, Math.round(w / bs)), sh = Math.max(2, Math.round(h / bs));
+        smC.width = sw; smC.height = sh; smX.imageSmoothingEnabled = false; drawCover(smX, item, sw, sh);
+        if (p.levels < 16) {
+          const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / (p.levels - 1);
+          for (let i = 0; i < d.length; i += 4) { d[i] = Math.round(Math.round(d[i] / st) * st); d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st); d[i + 2] = Math.round(Math.round(d[i + 2] / st) * st); }
+          smX.putImageData(id, 0, 0);
+        }
+        ctx.imageSmoothingEnabled = false; ctx.drawImage(smC, 0, 0, sw, sh, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
+      } else if (ride.id === 'radial') {
+        drawCover(srcX, item, w, h);
+        const sec = p.sectors, rings = p.rings, sp = (p.spin * Math.PI) / 180;
+        const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.15, sl = (Math.PI * 2) / sec;
+        const rng = rng32(360 + f * 104729);
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+        for (let r = rings - 1; r >= 0; r--) {
+          const inR = (r / rings) * maxR, outR = ((r + 1) / rings) * maxR, dir = r % 2 === 0 ? 1 : -1;
+          for (let s = 0; s < sec; s++) {
+            const a0 = s * sl, a1 = a0 + sl + 0.015;
+            ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, outR, a0, a1); ctx.arc(cx, cy, inR, a1, a0, true); ctx.closePath(); ctx.clip();
+            ctx.translate(cx, cy); ctx.rotate(dir * (f * 0.22 + (rng() - 0.5) * sp));
             ctx.drawImage(srcC, -cx, -cy, w, h); ctx.restore();
           }
         }
-
-        if (inten < 0.999) {
-          tmpX.drawImage(canvas, 0, 0); ctx.drawImage(srcC, 0, 0);
-          ctx.save(); ctx.globalAlpha = inten; ctx.drawImage(tmpC, 0, 0); ctx.restore();
+      } else if (ride.id === 'baum') {
+        drawCover(srcX, item, w, h);
+        const rings = p.rings, sp = (p.spin * Math.PI) / 180;
+        const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy) * 1.12, stepR = maxR / rings;
+        ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
+        for (let r = rings - 1; r >= 0; r--) {
+          const inR = r * stepR, outR = (r + 1) * stepR, isCore = r < p.core, dir = r % 2 === 0 ? 1 : -1;
+          const sc = isCore ? 1 : Math.max(0.65, 1 + Math.sin(f * 0.55 + r * 0.9) * p.stretch * (r / rings));
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, outR, 0, Math.PI * 2); if (inR > 0) ctx.arc(cx, cy, inR, 0, Math.PI * 2, true); ctx.clip();
+          ctx.translate(cx, cy); ctx.rotate(isCore ? 0 : dir * f * sp); ctx.scale(sc, sc);
+          ctx.drawImage(srcC, -cx, -cy, w, h); ctx.restore();
         }
       }
-
-      document.getElementById('tcPill').textContent = tc(f);
-      document.getElementById('needle').style.left = `${(tNorm * 100).toFixed(2)}%`;
-      document.getElementById('kfPct').textContent = `${Math.round(inten * 100)}%`;
-      renderMarks();
     }
 
-    function renderMarks() {
-      const tr = document.getElementById('track');
-      tr.querySelectorAll('.kf-mark').forEach(n => n.remove());
-      keyframes.forEach(kf => {
-        const m = document.createElement('div');
-        m.className = 'kf-mark';
-        m.style.left = `${kf.t * 100}%`;
-        tr.appendChild(m);
-      });
-      const act = fxStack.filter(f => f.enabled).length;
-      document.getElementById('trackFill').textContent = `FX STACK · ${act} ACTIVE${media.A ? ' · ' + media.A.name : ''}`;
-    }
+    function renderUI() {
+      const t = TXT[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      document.getElementById('lblDrop').textContent = t.drop;
+      document.getElementById('stashBtn').textContent = t.saveStash;
+      document.getElementById('stashTitle').textContent = t.stashTitle;
+      document.getElementById('stashHint').textContent = t.stashHint;
+      document.getElementById('tabPark').textContent = t.tabPark;
+      document.getElementById('tabStash').textContent = t.tabStash(stash.length);
+      document.getElementById('tabInfo').textContent = t.tabInfo;
+      document.getElementById('infoText').textContent = t.info;
 
-    function renderFx() {
-      const strip = document.getElementById('fxStrip');
-      strip.innerHTML = '';
-      fxStack.forEach(fx => {
+      const parkMap = document.getElementById('parkMap');
+      parkMap.innerHTML = '';
+      RIDES.forEach(r => {
+        const inp = rideInputs[r.key];
         const b = document.createElement('button');
-        b.className = `fx-pill ${fx.id === selectedFx ? 'selected' : ''} ${fx.enabled ? 'on' : ''}`;
-        b.innerHTML = `<span class="led"></span>${fx.name}`;
-        b.addEventListener('click', () => { selectedFx = fx.id; renderFx(); });
-        strip.appendChild(b);
+        b.className = `ride-btn ${r.key === currentRideKey ? 'active' : ''}`;
+        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path">${inp ? inp.route : 'EMPTY'}</span>`;
+        b.addEventListener('click', () => {
+          playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
+          currentRideKey = r.key;
+          renderUI();
+          const cur = rideInputs[r.key];
+          if (cur) { updateSize(cur); renderRideFrame(r, cur, 0, Math.round(r.params.dur * fps)); }
+        });
+        parkMap.appendChild(b);
       });
 
-      const idx = fxStack.findIndex(f => f.id === selectedFx);
-      const fx = fxStack[idx];
-      const card = document.getElementById('fxCard');
-      card.innerHTML = `
-        <div class="card-head">
-          <span>${fx.name}</span>
-          <div style="display:flex;gap:5px;">
-            <button id="fxOn" class="ghost-btn" style="padding:4px 10px;${fx.enabled ? 'background:var(--accent);color:#050706;border:none;font-weight:700;' : ''}">${fx.enabled ? 'ON' : 'OFF'}</button>
-            <button id="fxUp" class="ghost-btn" style="padding:4px 8px;" ${idx === 0 ? 'disabled' : ''}>↑</button>
-            <button id="fxDn" class="ghost-btn" style="padding:4px 8px;" ${idx === fxStack.length - 1 ? 'disabled' : ''}>↓</button>
-          </div>
-        </div>
-        <div id="fxRows"></div>
-      `;
-      card.querySelector('#fxOn').addEventListener('click', () => { fx.enabled = !fx.enabled; renderFx(); renderMarks(); render(frame); });
-      card.querySelector('#fxUp').addEventListener('click', () => { [fxStack[idx - 1], fxStack[idx]] = [fxStack[idx], fxStack[idx - 1]]; renderFx(); render(frame); });
-      card.querySelector('#fxDn').addEventListener('click', () => { [fxStack[idx + 1], fxStack[idx]] = [fxStack[idx], fxStack[idx + 1]]; renderFx(); render(frame); });
+      const ride = getRide();
+      const inp = rideInputs[currentRideKey];
+      document.getElementById('rideTitle').textContent = `${ride.key} · ${ride[lang]}`;
+      document.getElementById('hudRide').textContent = `RIDE ${ride.key}`;
+      document.getElementById('hudRoute').textContent = inp ? inp.route : 'EMPTY';
+      document.getElementById('playBtn').disabled = !inp;
+      document.getElementById('playBtn').textContent = playing ? t.stop : t.preview;
+      document.getElementById('stashBtn').disabled = !inp;
+      document.getElementById('exportBtn').disabled = !(inp || activeStashId || stash.length);
+      if (!inp) document.getElementById('msgPill').textContent = t.msgNoInput;
 
-      const rows = card.querySelector('#fxRows');
-      Object.entries(fx.params).forEach(([k, v]) => {
-        const r = document.createElement('div'); r.className = 'row';
+      const ctrls = document.getElementById('rideControls');
+      ctrls.innerHTML = '';
+      Object.entries(ride.params).forEach(([k, v]) => {
+        const row = document.createElement('div'); row.className = 'row';
         if (typeof v === 'number') {
-          const max = k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : k === 'maxBlock' ? 64 : k === 'stretch' ? 0.5 : 24;
-          const step = k === 'decay' || k === 'stretch' ? 0.02 : k === 'curve' ? 0.5 : 1;
-          r.innerHTML = `<div class="row-top"><span>${k}</span><strong>${v}</strong></div><input type="range" min="0" max="${max}" step="${step}" value="${v}" />`;
-          r.querySelector('input').addEventListener('input', e => { fx.params[k] = parseFloat(e.target.value); r.querySelector('strong').textContent = e.target.value; render(frame); });
+          const max = k === 'dur' ? 8 : k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : k === 'maxBlock' ? 64 : k === 'stretch' ? 0.5 : 24;
+          const step = k === 'dur' || k === 'curve' ? 0.5 : (k === 'decay' || k === 'stretch') ? 0.02 : 1;
+          row.innerHTML = `<div class="row-top"><span>${k}</span><strong>${v}</strong></div><input type="range" min="0.5" max="${max}" step="${step}" value="${v}" />`;
+          row.querySelector('input').addEventListener('input', e => {
+            ride.params[k] = parseFloat(e.target.value);
+            row.querySelector('strong').textContent = e.target.value;
+          });
         } else {
           const opts = k === 'tint' ? ['dreamcore', 'none'] : ['sequential', 'anchor', 'random', 'strobe', 'converge', 'collapse'];
-          r.innerHTML = `<div class="row-top"><span>${k}</span></div><select class="ctrl-sel">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
-          r.querySelector('select').addEventListener('change', e => { fx.params[k] = e.target.value; render(frame); });
+          row.innerHTML = `<div class="row-top"><span>${k}</span></div><select class="ctrl">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+          row.querySelector('select').addEventListener('change', e => { ride.params[k] = e.target.value; });
         }
-        rows.appendChild(r);
+        ctrls.appendChild(row);
       });
-    }
 
-    function renderSlots() {
-      const grid = document.getElementById('slotsGrid');
-      grid.innerHTML = '';
-      SLOTS.forEach(s => {
-        const it = media[s];
-        const box = document.createElement('div'); box.className = 'slot';
-        box.innerHTML = `
-          <div class="slot-top"><span class="slot-key ${s}">SLOT ${s}</span><span>${it ? it.type.toUpperCase() : (s === 'A' ? 'BASE' : 'OPT')}</span></div>
-          <div class="slot-file">${it ? it.name : '未選択'}</div>
-          <label class="slot-pick">${it ? '変更' : '選ぶ'}<input type="file" accept="video/*,image/*" style="display:none;" /></label>
-        `;
-        box.querySelector('input').addEventListener('change', async e => {
-          const file = e.target.files[0]; if (!file) return;
-          if (media[s]?.type === 'video') hiddenVids.removeChild(media[s].el);
-          const url = URL.createObjectURL(file);
-          if (file.type.startsWith('image/')) {
-            const img = new Image(); img.src = url; await new Promise(r => { img.onload = r; img.onerror = r; });
-            media[s] = { type: 'image', el: img, name: file.name };
-          } else {
-            const vid = document.createElement('video'); vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
-            hiddenVids.appendChild(vid);
-            await new Promise(r => { vid.addEventListener('loadeddata', r, { once: true }); vid.addEventListener('error', r, { once: true }); vid.load(); });
-            try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (_) {}
-            media[s] = { type: 'video', el: vid, name: file.name };
-          }
-          updateSize(); renderSlots(); renderMarks();
-          const ok = Boolean(media.A);
-          document.getElementById('playBtn').disabled = !ok;
-          document.getElementById('exportBtn').disabled = !ok;
-          if (ok) { document.getElementById('msgPill').textContent = 'Ready'; render(frame); }
+      const sList = document.getElementById('stashList');
+      sList.innerHTML = '';
+      if (!stash.length) {
+        sList.innerHTML = `<div style="font-family:var(--mono);font-size:10px;color:var(--muted);">${t.stashEmpty}</div>`;
+      } else {
+        stash.forEach(entry => {
+          const el = document.createElement('div');
+          el.className = `stash-item ${entry.id === activeStashId ? 'current' : ''}`;
+          el.innerHTML = `
+            <img class="stash-thumb" src="${entry.thumb}" alt="" />
+            <div class="stash-route">${entry.route}</div>
+            <div class="stash-acts">
+              <button class="stash-mini" data-send="${entry.id}">→${currentRideKey}</button>
+              <button class="stash-mini" data-base="${entry.id}">BASE</button>
+            </div>
+          `;
+          el.querySelector(`[data-send="${entry.id}"]`).addEventListener('click', () => {
+            const img = new Image(); img.src = entry.thumb;
+            img.onload = () => {
+              const nextRoute = `${entry.route}→${currentRideKey}`;
+              rideInputs[currentRideKey] = { type: 'image', el: img, name: `${currentRideKey}.jpg`, route: nextRoute };
+              updateSize(rideInputs[currentRideKey]);
+              renderUI();
+              renderRideFrame(ride, rideInputs[currentRideKey], 0, Math.round(ride.params.dur * fps));
+              document.getElementById('msgPill').textContent = nextRoute;
+            };
+          });
+          el.querySelector(`[data-base="${entry.id}"]`).addEventListener('click', () => {
+            activeStashId = entry.id;
+            renderUI();
+          });
+          sList.appendChild(el);
         });
-        grid.appendChild(box);
-      });
+      }
     }
 
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`pane-${btn.dataset.pane}`).classList.add('active');
-      });
+    document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; localStorage.setItem('schizo_park_lang', 'en'); renderUI(); });
+    document.getElementById('langJa').addEventListener('click', () => { lang = 'ja'; localStorage.setItem('schizo_park_lang', 'ja'); renderUI(); });
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      ['park', 'stash', 'info'].forEach(p => { document.getElementById(`pane-${p}`).style.display = p === b.dataset.tab ? 'block' : 'none'; });
+    }));
+
+    document.getElementById('rideFile').addEventListener('change', async e => {
+      const file = e.target.files[0]; if (!file) return;
+      const item = await loadFile(file);
+      rideInputs[currentRideKey] = item;
+      updateSize(item);
+      renderUI();
+      const ride = getRide();
+      await renderRideFrame(ride, item, 0, Math.round(ride.params.dur * fps));
+      e.target.value = '';
     });
 
-    // Scrub & Transport
-    let scrubbing = false;
-    const track = document.getElementById('track');
-    const scrub = e => {
-      const r = track.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      playing = false; document.getElementById('playBtn').textContent = 'PLAY';
-      frame = Math.round(pct * (totalFrames() - 1));
-      render(frame);
-    };
-    track.addEventListener('pointerdown', e => { scrubbing = true; scrub(e); });
-    window.addEventListener('pointermove', e => { if (scrubbing) scrub(e); });
-    window.addEventListener('pointerup', () => { scrubbing = false; });
-
-    document.getElementById('startBtn').addEventListener('click', () => { playing = false; frame = 0; render(0); });
-    document.getElementById('stepBtn').addEventListener('click', () => { playing = false; frame = (frame + 1) % totalFrames(); render(frame); });
-    document.getElementById('safeBtn').addEventListener('click', () => document.getElementById('safeBox').classList.toggle('on'));
-
     document.getElementById('playBtn').addEventListener('click', () => {
-      if (!media.A) return;
-      const b = document.getElementById('playBtn');
-      if (playing) { playing = false; cancelAnimationFrame(rafId); b.textContent = 'PLAY'; return; }
-      playing = true; b.textContent = 'PAUSE'; lastTick = performance.now();
+      const ride = getRide(), item = rideInputs[currentRideKey];
+      if (!item) return;
+      if (playing) { playing = false; cancelAnimationFrame(rafId); renderUI(); return; }
+      playing = true; ghostRing.length = 0; frame = 0; lastTick = performance.now();
+      const tot = Math.max(1, Math.round(ride.params.dur * fps));
+      renderUI();
       const loop = async now => {
         if (!playing) return;
-        if (now - lastTick >= 1000 / fps) { lastTick = now; await render(frame); frame = (frame + 1) % totalFrames(); }
+        if (now - lastTick >= 1000 / fps) { lastTick = now; await renderRideFrame(ride, item, frame, tot); frame = (frame + 1) % tot; }
         rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
     });
 
-    document.getElementById('resSel').addEventListener('change', () => { updateSize(); render(frame); });
-    document.getElementById('fpsSel').addEventListener('change', () => { fps = parseInt(document.getElementById('fpsSel').value, 10); updateSize(); });
-    document.getElementById('durSlider').addEventListener('input', e => {
-      duration = parseFloat(e.target.value);
-      document.getElementById('durVal').textContent = `${duration.toFixed(1)}s`;
-      document.getElementById('durPill').textContent = `${duration.toFixed(1)}s`;
+    document.getElementById('stashBtn').addEventListener('click', () => {
+      const ride = getRide(), item = rideInputs[currentRideKey];
+      if (!item) return;
+      const thumb = canvas.toDataURL('image/jpeg', 0.85);
+      const route = item.route === 'RAW' ? ride.key : item.route;
+      const entry = { id: crypto.randomUUID(), route, thumb, item };
+      stash.unshift(entry);
+      activeStashId = entry.id;
+      document.getElementById('msgPill').textContent = TXT[lang].msgSaved(route);
+      renderUI();
     });
 
-    // Keyframes
-    document.getElementById('kfAddBtn').addEventListener('click', () => {
-      const t = Number((frame / Math.max(1, totalFrames() - 1)).toFixed(3));
-      const ex = keyframes.find(k => Math.abs(k.t - t) < 0.04);
-      if (ex) ex.v = ex.v > 0.5 ? 0 : 1; else keyframes.push({ t, v: 1 });
-      renderMarks(); render(frame);
-    });
-    document.getElementById('kfDelBtn').addEventListener('click', () => {
-      if (keyframes.length <= 1) return;
-      const t = frame / Math.max(1, totalFrames() - 1);
-      keyframes.sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t)); keyframes.shift();
-      renderMarks(); render(frame);
-    });
-    document.getElementById('kfResetBtn').addEventListener('click', () => { keyframes = [{ t: 0, v: 1 }, { t: 1, v: 1 }]; renderMarks(); render(frame); });
+    document.getElementById('clearStashBtn').addEventListener('click', () => { stash = []; activeStashId = null; renderUI(); });
 
-    // Export
     document.getElementById('exportBtn').addEventListener('click', async () => {
-      if (!media.A) return;
-      playing = false; document.getElementById('playBtn').textContent = 'PLAY';
-      document.getElementById('exportBtn').disabled = true; document.getElementById('playBtn').disabled = true;
+      const ride = getRide();
+      let item = rideInputs[currentRideKey];
+      if (!item && activeStashId) {
+        const st = stash.find(s => s.id === activeStashId);
+        if (st) { const img = new Image(); img.src = st.thumb; await new Promise(r => { img.onload = r; }); item = { type: 'image', el: img, name: 'stash.jpg', route: st.route }; }
+      }
+      if (!item) return;
+      playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
+      document.getElementById('exportBtn').disabled = true;
       document.getElementById('exportModal').classList.remove('show');
       document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
-      ghostRing.length = 0;
+      updateSize(item);
 
-      const tot = totalFrames();
+      const tot = Math.max(1, Math.round(ride.params.dur * fps));
       const stream = canvas.captureStream(fps);
       let mime = 'video/webm';
       for (const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8', 'video/webm']) {
         if (MediaRecorder.isTypeSupported(m)) { mime = m; break; }
       }
       const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3000000 });
-      const chunks = [];
-      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      const chunks = []; rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
       const done = new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: mime })); });
       rec.start(100);
 
       for (let f = 0; f < tot; f++) {
-        const s = performance.now(); frame = f; await render(f);
-        document.getElementById('msgPill').textContent = `Rendering ${f + 1}/${tot}`;
+        const s = performance.now();
+        await renderRideFrame(ride, item, f, tot);
+        document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
         const el = performance.now() - s;
         if (el < 1000 / fps) await new Promise(r => setTimeout(r, 1000 / fps - el));
       }
       rec.stop();
       const blob = await done;
       const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-      lastBlob = blob; lastName = `schizo_machine.${ext}`;
+      lastBlob = blob; lastName = `schizo_${ride.key.toLowerCase()}.${ext}`;
       const url = URL.createObjectURL(blob);
       canvas.style.display = 'none';
       const vid = document.getElementById('resultVideo'); vid.src = url; vid.style.display = 'block';
-      const dl = document.getElementById('dlLink'); dl.href = url; dl.download = lastName; dl.textContent = `Download .${ext.toUpperCase()}`;
+      const dl = document.getElementById('dlLink'); dl.href = url; dl.download = lastName; dl.textContent = TXT[lang].dl(ext);
       const file = new File([blob], lastName, { type: blob.type });
       document.getElementById('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [file] })) ? 'inline-flex' : 'none';
-      document.getElementById('exportLabel').textContent = `DONE (${ext.toUpperCase()})`;
+      document.getElementById('exportLabel').textContent = TXT[lang].msgDone(ext);
       document.getElementById('exportModal').classList.add('show');
-      document.getElementById('msgPill').textContent = 'Done';
-      document.getElementById('exportBtn').disabled = false; document.getElementById('playBtn').disabled = false;
+      document.getElementById('exportBtn').disabled = false;
     });
 
     document.getElementById('shareBtn').addEventListener('click', async () => {
       if (!lastBlob) return;
       const file = new File([lastBlob], lastName, { type: lastBlob.type });
-      try { await navigator.share({ files: [file], title: 'schizo machine', text: 'Made with schizo machine' }); } catch (_) {}
+      try { await navigator.share({ files: [file], title: 'schizo machine', text: 'schizo machine' }); } catch (_) {}
     });
     document.getElementById('copyBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(`Made with schizo machine\n${location.href}`); document.getElementById('msgPill').textContent = 'Copied'; } catch (_) {}
+      try { await navigator.clipboard.writeText(`schizo machine\n${location.href}`); document.getElementById('msgPill').textContent = 'Copied'; } catch (_) {}
     });
     document.getElementById('backBtn').addEventListener('click', () => {
       document.getElementById('exportModal').classList.remove('show');
       document.getElementById('resultVideo').pause(); document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
     });
 
-    applyView();
-    renderFx();
-    renderSlots();
-    renderMarks();
+    renderUI();
   </script>
 </body>
 </html>
