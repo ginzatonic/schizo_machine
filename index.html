@@ -97,6 +97,17 @@
       padding: 7px 12px; font-size: 11px; cursor: pointer;
     }
 
+    .knives-deck {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; align-items: center;
+    }
+    .knife-card {
+      flex: 0 0 112px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .knife-thumb { width: 100%; height: 52px; object-fit: cover; border-radius: 6px; background: #000; }
+    .knife-name { font-family: var(--mono); font-size: 9px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .knife-rm { background: var(--bg); color: var(--pink); border: 1px solid var(--border); border-radius: 6px; padding: 3px 0; font-size: 9px; cursor: pointer; }
+
     .row { display: flex; flex-direction: column; gap: 4px; }
     .row-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .row-top strong { color: var(--accent); font-family: var(--mono); }
@@ -174,6 +185,13 @@
               <button id="stashBtn" class="btn accent" disabled>一時保存</button>
             </div>
           </div>
+          <div id="knivesSection" style="display:none;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="knivesReqLabel" style="font-size:11px;color:var(--amber);"></span>
+              <button id="importStashToKnivesBtn" class="btn" style="padding:4px 10px;font-size:10px;"></button>
+            </div>
+            <div id="knivesDeck" class="knives-deck"></div>
+          </div>
           <div id="rideControls"></div>
         </div>
       </div>
@@ -207,79 +225,41 @@
 
   <script>
     const RIDES = [
-      { key: 'A', id: 'knives', en: '1000 Knives',  ja: '1000 Knives',  params: { step: 2, pattern: 'sequential', dur: 2.0 } },
-      { key: 'B', id: 'rubik',  en: 'Rubik',         ja: 'ルービック',    params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
-      { key: 'C', id: 'ghost',  en: 'Ghost Shift',   ja: 'ゴーストシフト', params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
-      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',  ja: 'ピクセルストロボ', params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
-      { key: 'E', id: 'radial', en: 'Radial 360',    ja: '放射360',       params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
-      { key: 'F', id: 'baum',   en: 'Baumkuchen',    ja: 'バウムクーヘン', params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
+      { key: 'A', id: 'knives', en: '1000 Knives',     ja: '1000 Knives',     params: { step: 2, pattern: 'sequential', dur: 2.0 } },
+      { key: 'B', id: 'rubik',  en: 'Rubik',            ja: 'ルービック',        params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
+      { key: 'C', id: 'ghost',  en: 'Ghost Shift',      ja: 'ゴーストシフト',    params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
+      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',     ja: 'ピクセルストロボ',  params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
+      { key: 'E', id: 'radial', en: 'Radial 360',       ja: '放射360',           params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
+      { key: 'F', id: 'baum',   en: 'Baumkuchen',       ja: 'バウムクーヘン',    params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
     ];
 
     const PARAM_LABELS = {
       ja: {
-        step: '切替間隔（コマ）',
-        pattern: '並びパターン',
-        dur: '長さ（秒）',
-        grid: 'グリッド分割',
-        hold: '砂嵐の維持率（%）',
-        curve: '収束カーブ',
-        seed: '乱数シード',
-        layers: '残像レイヤー数',
-        jitter: '微振動（px）',
-        decay: '残像の減衰',
-        tint: '色味シフト',
-        maxBlock: '最大モザイク幅',
-        levels: '減色階調',
-        dir: '変化の向き',
-        sectors: '放射分割数',
-        rings: '同心円リング数',
-        spin: '回転量（度）',
-        stretch: '伸縮の強さ',
-        core: '中心コア固定数'
+        step: '切替間隔（コマ）', pattern: '並びパターン', dur: '長さ（秒）',
+        grid: 'グリッド分割', hold: '砂嵐の維持率（%）', curve: '収束カーブ', seed: '乱数シード',
+        layers: '残像レイヤー数', jitter: '微振動（px）', decay: '残像の減衰', tint: '色味シフト',
+        maxBlock: '最大モザイク幅', levels: '減色階調', dir: '変化の向き',
+        sectors: '放射分割数', rings: '同心円リング数', spin: '回転量（度）', stretch: '伸縮の強さ', core: '中心コア固定数'
       },
       en: {
-        step: 'Step (frames)',
-        pattern: 'Pattern',
-        dur: 'Duration (s)',
-        grid: 'Grid Size',
-        hold: 'Chaos Hold (%)',
-        curve: 'Snap Curve',
-        seed: 'Seed',
-        layers: 'Layers',
-        jitter: 'Jitter (px)',
-        decay: 'Decay',
-        tint: 'Color Shift',
-        maxBlock: 'Max Block',
-        levels: 'Color Steps',
-        dir: 'Direction',
-        sectors: 'Sectors',
-        rings: 'Rings',
-        spin: 'Spin (deg)',
-        stretch: 'Stretch',
-        core: 'Core Lock'
+        step: 'Step (frames)', pattern: 'Pattern', dur: 'Duration (s)',
+        grid: 'Grid Size', hold: 'Chaos Hold (%)', curve: 'Snap Curve', seed: 'Seed',
+        layers: 'Layers', jitter: 'Jitter (px)', decay: 'Decay', tint: 'Color Shift',
+        maxBlock: 'Max Block', levels: 'Color Steps', dir: 'Direction',
+        sectors: 'Sectors', rings: 'Rings', spin: 'Spin (deg)', stretch: 'Stretch', core: 'Core Lock'
       }
     };
 
     const OPTION_LABELS = {
       ja: {
-        sequential: '順番に切替',
-        anchor: '元画像を挟む',
-        random: 'ランダム',
-        dreamcore: 'ドリームコア',
-        none: 'なし',
-        strobe: 'ストロボ点滅',
-        converge: '粗い→鮮明',
-        collapse: '鮮明→粗い'
+        sequential: '順番に切替', anchor: '先頭を挟む', random: 'ランダム',
+        dreamcore: 'ドリームコア', none: 'なし',
+        strobe: 'ストロボ点滅', converge: '粗い→鮮明', collapse: '鮮明→粗い'
       },
       en: {
-        sequential: 'Sequential',
-        anchor: 'Anchor',
-        random: 'Random',
-        dreamcore: 'Dreamcore',
-        none: 'None',
-        strobe: 'Strobe',
-        converge: 'Mosaic → Sharp',
-        collapse: 'Sharp → Mosaic'
+        sequential: 'Sequential', anchor: 'Anchor', random: 'Random',
+        dreamcore: 'Dreamcore', none: 'None',
+        strobe: 'Strobe', converge: 'Mosaic → Sharp', collapse: 'Sharp → Mosaic'
       }
     };
 
@@ -290,9 +270,13 @@
         empty: '未設定',
         raw: '原素材',
         drop: '素材を投下',
+        dropMulti: '素材を追加（複数可）',
         preview: '再生',
         stop: '停止',
         saveStash: '一時保存',
+        knivesReq: (n) => `A（1000 Knives）は2枚以上が必須です（現在 ${n} 枚）`,
+        importStash: '一時保存から一括取込',
+        remove: '削除',
         stashTitle: '一時保存トレイ（別の施設へ再投入）',
         clearAll: '全消去',
         stashEmpty: 'まだ一時保存がありません。各施設で「一時保存」を押すとここに溜まります。',
@@ -302,7 +286,8 @@
         copy: 'コピー',
         copied: 'コピーしました',
         back: '戻る',
-        msgNoInput: '真っさらな素材を投下するか、一時保存から選んでください',
+        msgNoInput: '素材を投下するか、一時保存から選んでください',
+        msgNeedTwo: 'Aは2枚以上必要です（素材を追加するか一時保存から取り込んでください）',
         msgSaved: (r) => `一時保存しました (${r})`,
         msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
         msgDone: (ext) => `書き出し完了 (${ext})`,
@@ -311,7 +296,7 @@
         tabStash: (n) => `一時保存 (${n})`,
         tabInfo: '説明',
         infoBadge: 'ローカル動作',
-        info: 'A〜Fは独立した6つの施設です。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。処理はすべてお使いのブラウザ内で完結します。',
+        info: 'A（1000 Knives）は複数素材（2枚以上）前提の切断装置です。B〜Fは単一素材でも動作し、一時保存トレイを介してA〜Fを自由に行き来できます。',
         credit: '制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       },
       en: {
@@ -320,9 +305,13 @@
         empty: 'EMPTY',
         raw: 'RAW',
         drop: 'Drop Media',
+        dropMulti: 'Add Media (Multi)',
         preview: 'Preview',
         stop: 'Stop',
         saveStash: 'Save to Stash',
+        knivesReq: (n) => `A (1000 Knives) requires 2+ items (${n} loaded)`,
+        importStash: 'Import from Stash',
+        remove: 'Remove',
         stashTitle: 'Stash (Temporary Saves)',
         clearAll: 'Clear',
         stashEmpty: 'No stashed items yet. Tap Save to Stash on any ride.',
@@ -332,7 +321,8 @@
         copy: 'Copy',
         copied: 'Copied',
         back: 'Back',
-        msgNoInput: 'Drop raw media or pick from Stash',
+        msgNoInput: 'Drop media or pick from Stash',
+        msgNeedTwo: 'Ride A requires 2+ items (add more or import from Stash)',
         msgSaved: (r) => `Stashed (${r})`,
         msgExporting: (f, t) => `Exporting ${f}/${t}`,
         msgDone: (ext) => `Done (${ext})`,
@@ -341,7 +331,7 @@
         tabStash: (n) => `STASH (${n})`,
         tabInfo: 'INFO',
         infoBadge: 'LOCAL ENGINE',
-        info: 'A–F are standalone rides. Drop raw media straight into F, or route A → C → Stash → F freely. Everything runs locally in your browser.',
+        info: 'Ride A (1000 Knives) strictly requires 2+ sources. Rides B–F work with a single source, and Stash lets you route freely across A–F.',
         credit: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       }
     };
@@ -352,7 +342,8 @@
       : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
 
     let currentRideKey = 'A';
-    const rideInputs = { A: null, B: null, C: null, D: null, E: null, F: null };
+    let knivesItems = []; // A requires >= 2 items
+    const rideInputs = { B: null, C: null, D: null, E: null, F: null };
     let stash = [];
     let activeStashId = null;
 
@@ -381,6 +372,11 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     };
+
+    function isRideReady(key) {
+      if (key === 'A') return knivesItems.length >= 2;
+      return Boolean(rideInputs[key]);
+    }
 
     function drawCover(tCtx, item, w, h) {
       if (!item) { tCtx.fillStyle = '#000'; tCtx.fillRect(0, 0, w, h); return; }
@@ -414,42 +410,62 @@
       srcC.width = canvas.width; srcC.height = canvas.height;
     }
 
+    async function makeThumb(item) {
+      const tc = document.createElement('canvas'); tc.width = 112; tc.height = 64;
+      drawCover(tc.getContext('2d'), item, 112, 64);
+      return tc.toDataURL('image/jpeg', 0.72);
+    }
+
     async function loadFile(file) {
       const url = URL.createObjectURL(file);
+      let item;
       if (file.type.startsWith('image/')) {
         const img = new Image(); img.src = url;
         await new Promise(r => { img.onload = r; img.onerror = r; });
-        return { type: 'image', el: img, name: file.name, route: 'RAW' };
+        item = { type: 'image', el: img, name: file.name, route: 'RAW', thumb: '' };
+      } else {
+        const vid = document.createElement('video');
+        vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+        hiddenVids.appendChild(vid);
+        await new Promise(r => {
+          vid.addEventListener('loadeddata', r, { once: true });
+          vid.addEventListener('error', r, { once: true });
+          vid.load();
+        });
+        try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (_) {}
+        item = { type: 'video', el: vid, name: file.name, route: 'RAW', thumb: '' };
       }
-      const vid = document.createElement('video');
-      vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
-      hiddenVids.appendChild(vid);
-      await new Promise(r => {
-        vid.addEventListener('loadeddata', r, { once: true });
-        vid.addEventListener('error', r, { once: true });
-        vid.load();
-      });
-      try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (_) {}
-      return { type: 'video', el: vid, name: file.name, route: 'RAW' };
+      item.thumb = await makeThumb(item);
+      return item;
     }
 
-    async function renderRideFrame(ride, item, f, tot, fps) {
-      if (!item) return;
-      if (item.type === 'video') await seekVid(item.el, f / fps);
-      const w = canvas.width, h = canvas.height;
+    async function renderRideFrame(ride, f, tot, fps) {
       const p = ride.params;
+      const w = canvas.width, h = canvas.height;
       const tNorm = tot <= 1 ? 0 : f / (tot - 1);
 
       if (ride.id === 'knives') {
+        if (knivesItems.length < 2) return;
         const step = Math.max(1, p.step);
-        const pool = stash.length ? stash.map(s => s.item) : [item];
         const idx = Math.floor(f / step);
-        const chosen = p.pattern === 'random'
-          ? pool[Math.floor(rng32(777 + idx * 7919)() * pool.length)]
-          : (p.pattern === 'anchor' && idx % 2 === 0 ? item : pool[idx % pool.length]);
+        let chosen;
+        if (p.pattern === 'random') {
+          chosen = knivesItems[Math.floor(rng32(777 + idx * 7919)() * knivesItems.length)];
+        } else if (p.pattern === 'anchor') {
+          chosen = idx % 2 === 0 ? knivesItems[0] : knivesItems[1 + (Math.floor(idx / 2) % (knivesItems.length - 1))];
+        } else {
+          chosen = knivesItems[idx % knivesItems.length];
+        }
         if (chosen.type === 'video') await seekVid(chosen.el, f / fps);
         drawCover(ctx, chosen, w, h);
-      } else if (ride.id === 'rubik') {
+        return;
+      }
+
+      const item = rideInputs[currentRideKey];
+      if (!item) return;
+      if (item.type === 'video') await seekVid(item.el, f / fps);
+
+      if (ride.id === 'rubik') {
         drawCover(srcX, item, w, h);
         const n = p.grid, n2 = n * n;
         const holdF = Math.max(1, Math.floor(tot * (p.hold / 100)));
@@ -533,7 +549,6 @@
       document.getElementById('langEn').classList.toggle('active', lang === 'en');
       document.getElementById('langJa').classList.toggle('active', lang === 'ja');
       document.getElementById('exportBtn').textContent = t.exportBtn;
-      document.getElementById('lblDrop').textContent = t.drop;
       document.getElementById('stashBtn').textContent = t.saveStash;
       document.getElementById('stashTitle').textContent = t.stashTitle;
       document.getElementById('clearStashBtn').textContent = t.clearAll;
@@ -548,38 +563,76 @@
       document.getElementById('infoText').textContent = t.info;
       document.getElementById('footerCredit').innerHTML = t.credit;
 
+      const isKnives = currentRideKey === 'A';
+      const fileInp = document.getElementById('rideFile');
+      fileInp.multiple = isKnives;
+      document.getElementById('lblDrop').textContent = isKnives ? t.dropMulti : t.drop;
+
       const parkMap = document.getElementById('parkMap');
       parkMap.innerHTML = '';
       RIDES.forEach(r => {
-        const inp = rideInputs[r.key];
-        const routeTxt = inp ? (inp.route === 'RAW' ? t.raw : inp.route) : t.empty;
+        const ready = isRideReady(r.key);
+        const pathTxt = r.key === 'A'
+          ? `${knivesItems.length}/2+`
+          : (rideInputs[r.key] ? (rideInputs[r.key].route === 'RAW' ? t.raw : rideInputs[r.key].route) : t.empty);
         const b = document.createElement('button');
         b.className = `ride-btn ${r.key === currentRideKey ? 'active' : ''}`;
-        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path">${routeTxt}</span>`;
+        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path" style="color:${ready ? 'var(--accent)' : 'var(--muted)'};">${pathTxt}</span>`;
         b.addEventListener('click', () => {
           playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
           currentRideKey = r.key;
           renderUI();
-          const cur = rideInputs[r.key];
-          if (cur) {
-            updateSize(cur);
-            const fps = getFps();
-            renderRideFrame(r, cur, 0, Math.round(r.params.dur * fps), fps);
+          const fps = getFps();
+          if (r.key === 'A' && knivesItems.length >= 2) {
+            updateSize(knivesItems[0]);
+            renderRideFrame(r, 0, Math.round(r.params.dur * fps), fps);
+          } else if (r.key !== 'A' && rideInputs[r.key]) {
+            updateSize(rideInputs[r.key]);
+            renderRideFrame(r, 0, Math.round(r.params.dur * fps), fps);
           }
         });
         parkMap.appendChild(b);
       });
 
       const ride = getRide();
-      const inp = rideInputs[currentRideKey];
+      const ready = isRideReady(currentRideKey);
       document.getElementById('rideTitle').textContent = `${ride.key} · ${ride[lang]}`;
       document.getElementById('hudRide').textContent = t.hudRide(ride.key);
-      document.getElementById('hudRoute').textContent = inp ? (inp.route === 'RAW' ? t.raw : inp.route) : t.empty;
-      document.getElementById('playBtn').disabled = !inp;
+      document.getElementById('hudRoute').textContent = isKnives
+        ? `${knivesItems.length}枚`
+        : (rideInputs[currentRideKey] ? (rideInputs[currentRideKey].route === 'RAW' ? t.raw : rideInputs[currentRideKey].route) : t.empty);
+      document.getElementById('playBtn').disabled = !ready;
       document.getElementById('playBtn').textContent = playing ? t.stop : t.preview;
-      document.getElementById('stashBtn').disabled = !inp;
-      document.getElementById('exportBtn').disabled = !(inp || activeStashId || stash.length);
-      if (!inp) document.getElementById('msgPill').textContent = t.msgNoInput;
+      document.getElementById('stashBtn').disabled = !ready;
+      document.getElementById('exportBtn').disabled = !ready;
+      if (!ready) {
+        document.getElementById('msgPill').textContent = isKnives ? t.msgNeedTwo : t.msgNoInput;
+      }
+
+      const kSec = document.getElementById('knivesSection');
+      kSec.style.display = isKnives ? 'flex' : 'none';
+      if (isKnives) {
+        document.getElementById('knivesReqLabel').textContent = t.knivesReq(knivesItems.length);
+        const impBtn = document.getElementById('importStashToKnivesBtn');
+        impBtn.textContent = t.importStash;
+        impBtn.disabled = stash.length === 0;
+        const deck = document.getElementById('knivesDeck');
+        deck.innerHTML = '';
+        knivesItems.forEach((it, idx) => {
+          const card = document.createElement('div');
+          card.className = 'knife-card';
+          card.innerHTML = `
+            <img class="knife-thumb" src="${it.thumb}" alt="" />
+            <div class="knife-name">#${idx + 1} ${it.name}</div>
+            <button class="knife-rm">${t.remove}</button>
+          `;
+          card.querySelector('.knife-rm').addEventListener('click', () => {
+            knivesItems.splice(idx, 1);
+            renderUI();
+          });
+          deck.appendChild(card);
+        });
+      }
 
       const ctrls = document.getElementById('rideControls');
       ctrls.innerHTML = '';
@@ -622,11 +675,15 @@
             const img = new Image(); img.src = entry.thumb;
             img.onload = () => {
               const nextRoute = `${entry.route}→${currentRideKey}`;
-              rideInputs[currentRideKey] = { type: 'image', el: img, name: `${currentRideKey}.jpg`, route: nextRoute };
-              updateSize(rideInputs[currentRideKey]);
+              const item = { type: 'image', el: img, name: `${currentRideKey}.jpg`, route: nextRoute, thumb: entry.thumb };
+              if (currentRideKey === 'A') knivesItems.push(item);
+              else rideInputs[currentRideKey] = item;
+              updateSize(item);
               renderUI();
-              const fps = getFps();
-              renderRideFrame(ride, rideInputs[currentRideKey], 0, Math.round(ride.params.dur * fps), fps);
+              if (isRideReady(currentRideKey)) {
+                const fps = getFps();
+                renderRideFrame(ride, 0, Math.round(ride.params.dur * fps), fps);
+              }
               document.getElementById('msgPill').textContent = nextRoute;
             };
           });
@@ -639,6 +696,15 @@
       }
     }
 
+    document.getElementById('importStashToKnivesBtn').addEventListener('click', () => {
+      for (const s of stash) {
+        const img = new Image(); img.src = s.thumb;
+        knivesItems.push({ type: 'image', el: img, name: `stash_${s.route}.jpg`, route: s.route, thumb: s.thumb });
+      }
+      if (knivesItems.length) updateSize(knivesItems[0]);
+      renderUI();
+    });
+
     document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; localStorage.setItem('schizo_park_lang', 'en'); renderUI(); });
     document.getElementById('langJa').addEventListener('click', () => { lang = 'ja'; localStorage.setItem('schizo_park_lang', 'ja'); renderUI(); });
 
@@ -649,20 +715,28 @@
     }));
 
     document.getElementById('rideFile').addEventListener('change', async e => {
-      const file = e.target.files[0]; if (!file) return;
-      const item = await loadFile(file);
-      rideInputs[currentRideKey] = item;
-      updateSize(item);
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      if (currentRideKey === 'A') {
+        for (const f of files) knivesItems.push(await loadFile(f));
+        if (knivesItems.length) updateSize(knivesItems[0]);
+      } else {
+        const item = await loadFile(files[0]);
+        rideInputs[currentRideKey] = item;
+        updateSize(item);
+      }
       renderUI();
       const ride = getRide();
-      const fps = getFps();
-      await renderRideFrame(ride, item, 0, Math.round(ride.params.dur * fps), fps);
+      if (isRideReady(currentRideKey)) {
+        const fps = getFps();
+        await renderRideFrame(ride, 0, Math.round(ride.params.dur * fps), fps);
+      }
       e.target.value = '';
     });
 
     document.getElementById('playBtn').addEventListener('click', () => {
-      const ride = getRide(), item = rideInputs[currentRideKey];
-      if (!item) return;
+      if (!isRideReady(currentRideKey)) return;
+      const ride = getRide();
       if (playing) { playing = false; cancelAnimationFrame(rafId); renderUI(); return; }
       const fps = getFps();
       playing = true; ghostRing.length = 0; frame = 0; lastTick = performance.now();
@@ -672,7 +746,7 @@
         if (!playing) return;
         if (now - lastTick >= 1000 / fps) {
           lastTick = now;
-          await renderRideFrame(ride, item, frame, tot, fps);
+          await renderRideFrame(ride, frame, tot, fps);
           frame = (frame + 1) % tot;
         }
         rafId = requestAnimationFrame(loop);
@@ -681,10 +755,14 @@
     });
 
     document.getElementById('stashBtn').addEventListener('click', () => {
-      const ride = getRide(), item = rideInputs[currentRideKey];
-      if (!item) return;
+      if (!isRideReady(currentRideKey)) return;
+      const ride = getRide();
       const thumb = canvas.toDataURL('image/jpeg', 0.85);
-      const route = item.route === 'RAW' ? ride.key : item.route;
+      const route = currentRideKey === 'A'
+        ? `A(${knivesItems.length})`
+        : (rideInputs[currentRideKey].route === 'RAW' ? ride.key : rideInputs[currentRideKey].route);
+      const img = new Image(); img.src = thumb;
+      const item = { type: 'image', el: img, name: `${ride.key}.jpg`, route, thumb };
       const entry = { id: crypto.randomUUID(), route, thumb, item };
       stash.unshift(entry);
       activeStashId = entry.id;
@@ -695,23 +773,14 @@
     document.getElementById('clearStashBtn').addEventListener('click', () => { stash = []; activeStashId = null; renderUI(); });
 
     document.getElementById('exportBtn').addEventListener('click', async () => {
+      if (!isRideReady(currentRideKey)) return;
       const ride = getRide();
       const fps = getFps();
-      let item = rideInputs[currentRideKey];
-      if (!item && activeStashId) {
-        const st = stash.find(s => s.id === activeStashId);
-        if (st) {
-          const img = new Image(); img.src = st.thumb;
-          await new Promise(r => { img.onload = r; });
-          item = { type: 'image', el: img, name: 'stash.jpg', route: st.route };
-        }
-      }
-      if (!item) return;
       playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
       document.getElementById('exportBtn').disabled = true;
       document.getElementById('exportModal').classList.remove('show');
       document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
-      updateSize(item);
+      updateSize(currentRideKey === 'A' ? knivesItems[0] : rideInputs[currentRideKey]);
 
       const tot = Math.max(1, Math.round(ride.params.dur * fps));
       const stream = canvas.captureStream(fps);
@@ -727,7 +796,7 @@
 
       for (let f = 0; f < tot; f++) {
         const s = performance.now();
-        await renderRideFrame(ride, item, f, tot, fps);
+        await renderRideFrame(ride, f, tot, fps);
         document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
         const el = performance.now() - s;
         if (el < 1000 / fps) await new Promise(r => setTimeout(r, 1000 / fps - el));
