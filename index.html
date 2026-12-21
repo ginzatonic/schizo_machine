@@ -35,7 +35,6 @@
       grid-template-rows: 48px minmax(180px, 34dvh) 1fr 50px;
     }
 
-    /* Top */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--border); gap: 8px;
@@ -50,16 +49,13 @@
     .btn-exp { background: var(--accent); color: #050706; border: none; border-radius: 999px; padding: 6px 12px; font-family: var(--mono); font-size: 10px; font-weight: 700; cursor: pointer; }
     .btn-exp:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Monitor */
     .stage {
       position: relative; background: #050507; display: flex; align-items: center; justify-content: center;
       padding: 10px; overflow: hidden; border-bottom: 1px solid var(--border);
     }
     canvas#workCanvas, video#resultVideo { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
     video#resultVideo { display: none; }
-    .hud {
-      position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; pointer-events: none;
-    }
+    .hud { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; pointer-events: none; }
     .pill {
       font-family: var(--mono); font-size: 10px; background: rgba(10,10,13,0.78); backdrop-filter: blur(8px);
       border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
@@ -78,20 +74,15 @@
     .dl-btn { background: var(--accent); color: #050706; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 999px; }
     .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer; }
     .btn.accent { background: var(--accent); color: #050706; border: none; font-weight: 700; }
-    .btn.pink { background: var(--pink); color: #fff; border: none; }
     .btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Main Park Area */
     .park { overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
 
-    /* Park Map (A-F) */
-    .park-map {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
-    }
+    .park-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
     @media (max-width: 640px) { .park-map { grid-template-columns: repeat(3, 1fr); } }
     .ride-btn {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+      padding: 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
     }
     .ride-btn.active { border-color: var(--accent); background: rgba(0,245,155,0.08); }
     .ride-key { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
@@ -100,7 +91,6 @@
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; font-weight: 700; }
-
     .io-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .file-lbl {
       background: var(--surface-2); border: 1px dashed rgba(255,255,255,0.28); border-radius: 999px;
@@ -113,8 +103,7 @@
     input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); cursor: pointer; }
     select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-family: var(--mono); font-size: 11px; }
 
-    /* Stash Tray */
-    .stash-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-height: 92px; align-items: center; }
+    .stash-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-height: 98px; align-items: center; }
     .stash-item {
       flex: 0 0 132px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
       padding: 6px; display: flex; flex-direction: column; gap: 5px;
@@ -125,7 +114,6 @@
     .stash-acts { display: flex; gap: 4px; }
     .stash-mini { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; font-family: var(--mono); font-size: 9px; cursor: pointer; }
 
-    /* Bottom Tabs */
     .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--border); }
     .tab-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { color: var(--accent); }
@@ -146,6 +134,10 @@
           <option value="480" selected>480p</option>
           <option value="720">720p</option>
         </select>
+        <select id="fpsSel" class="sel">
+          <option value="24" selected>24fps</option>
+          <option value="12">12fps</option>
+        </select>
         <button id="exportBtn" class="btn-exp" disabled>EXPORT</button>
       </div>
     </header>
@@ -155,7 +147,7 @@
       <video id="resultVideo" controls playsinline></video>
       <div class="hud">
         <span class="pill" id="hudRide">RIDE A</span>
-        <span class="pill" id="hudRoute">RAW</span>
+        <span class="pill" id="hudRoute">EMPTY</span>
       </div>
       <div class="msg" id="msgPill"></div>
 
@@ -177,9 +169,9 @@
           <div class="card-hd">
             <span id="rideTitle">A · 1000 Knives</span>
             <div class="io-bar">
-              <label class="file-lbl"><span id="lblDrop">Drop Media</span><input id="rideFile" type="file" accept="video/*,image/*" style="display:none;" /></label>
-              <button id="playBtn" class="btn" disabled>PREVIEW</button>
-              <button id="stashBtn" class="btn accent" disabled>SAVE TO STASH</button>
+              <label class="file-lbl"><span id="lblDrop">素材を投下</span><input id="rideFile" type="file" accept="video/*,image/*" style="display:none;" /></label>
+              <button id="playBtn" class="btn" disabled>再生</button>
+              <button id="stashBtn" class="btn accent" disabled>一時保存</button>
             </div>
           </div>
           <div id="rideControls"></div>
@@ -189,7 +181,7 @@
       <div id="pane-stash" style="display:none;">
         <div class="card">
           <div class="card-hd">
-            <span id="stashTitle">STASH (Temporary Saves)</span>
+            <span id="stashTitle">一時保存トレイ</span>
             <button id="clearStashBtn" class="btn">Clear</button>
           </div>
           <div id="stashList" class="stash-list"></div>
@@ -207,9 +199,9 @@
     </main>
 
     <nav class="tabbar">
-      <button class="tab-btn active" data-tab="park" id="tabPark">PARK (A-F)</button>
-      <button class="tab-btn" data-tab="stash" id="tabStash">STASH (0)</button>
-      <button class="tab-btn" data-tab="info" id="tabInfo">INFO</button>
+      <button class="tab-btn active" data-tab="park" id="tabPark">遊園地 (A-F)</button>
+      <button class="tab-btn" data-tab="stash" id="tabStash">一時保存 (0)</button>
+      <button class="tab-btn" data-tab="info" id="tabInfo">説明</button>
     </nav>
   </div>
 
@@ -230,8 +222,8 @@
         stop: '停止',
         saveStash: '一時保存',
         stashTitle: '一時保存トレイ（別のアトラクションへ再投入）',
-        stashEmpty: 'まだ一時保存がありません。アトラクションで「一時保存」を押すとここに溜まります。',
-        stashHint: '「送る」で現在のアトラクションへ再投入、「BASE」でそのまま書き出し元になります。',
+        stashEmpty: 'まだ一時保存がありません。各アトラクションで「一時保存」を押すとここに溜まります。',
+        stashHint: '「→A〜F」で現在のアトラクションへ再投入、「BASE」で書き出し元に指定。',
         msgNoInput: '真っさらな素材を投下するか、一時保存から選んでね',
         msgSaved: (r) => `一時保存しました (${r})`,
         msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
@@ -240,7 +232,7 @@
         tabPark: '遊園地 (A-F)',
         tabStash: (n) => `一時保存 (${n})`,
         tabInfo: '説明',
-        info: 'A〜Fは独立したアトラクション。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。'
+        info: 'A〜Fは独立した6つのアトラクション。真っさらな素材をFに直接入れてもいいし、A→C→一時保存→Fのように自由に行き来して濾過できます。処理はすべてブラウザ内で完結します。'
       },
       en: {
         drop: 'Drop Media',
@@ -248,7 +240,7 @@
         stop: 'Stop',
         saveStash: 'Save to Stash',
         stashTitle: 'Stash (Temporary Saves)',
-        stashEmpty: 'No stashed items yet. Hit Save to Stash on any ride.',
+        stashEmpty: 'No stashed items yet. Tap Save to Stash on any ride.',
         stashHint: 'Send routes an item into the active ride; Base sets it as export source.',
         msgNoInput: 'Drop raw media or pick from Stash',
         msgSaved: (r) => `Stashed (${r})`,
@@ -258,17 +250,18 @@
         tabPark: 'PARK (A-F)',
         tabStash: (n) => `STASH (${n})`,
         tabInfo: 'INFO',
-        info: 'A–F are standalone rides. Drop raw media into F directly, or route A → C → Stash → F freely.'
+        info: 'A–F are standalone rides. Drop raw media straight into F, or route A → C → Stash → F freely. Everything runs locally in your browser.'
       }
     };
 
     const savedLang = localStorage.getItem('schizo_park_lang');
-    let lang = (savedLang === 'en' || savedLang === 'ja') ? savedLang : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+    let lang = (savedLang === 'en' || savedLang === 'ja')
+      ? savedLang
+      : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
 
     let currentRideKey = 'A';
-    // Each ride can hold its own current input item: { type, el, name, route, thumb }
     const rideInputs = { A: null, B: null, C: null, D: null, E: null, F: null };
-    let stash = []; // array of saved items
+    let stash = [];
     let activeStashId = null;
 
     let playing = false, rafId = null, lastTick = 0, frame = 0;
@@ -285,7 +278,7 @@
     const ghostRing = [];
 
     const getRide = () => RIDES.find(r => r.key === currentRideKey);
-    const fps = 12;
+    const getFps = () => parseInt(document.getElementById('fpsSel').value, 10) || 24;
 
     const rng32 = seed => {
       let a = seed >>> 0;
@@ -332,17 +325,23 @@
     async function loadFile(file) {
       const url = URL.createObjectURL(file);
       if (file.type.startsWith('image/')) {
-        const img = new Image(); img.src = url; await new Promise(r => { img.onload = r; img.onerror = r; });
+        const img = new Image(); img.src = url;
+        await new Promise(r => { img.onload = r; img.onerror = r; });
         return { type: 'image', el: img, name: file.name, route: 'RAW' };
       }
-      const vid = document.createElement('video'); vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+      const vid = document.createElement('video');
+      vid.src = url; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
       hiddenVids.appendChild(vid);
-      await new Promise(r => { vid.addEventListener('loadeddata', r, { once: true }); vid.addEventListener('error', r, { once: true }); vid.load(); });
+      await new Promise(r => {
+        vid.addEventListener('loadeddata', r, { once: true });
+        vid.addEventListener('error', r, { once: true });
+        vid.load();
+      });
       try { await vid.play(); vid.pause(); vid.currentTime = 0; } catch (_) {}
       return { type: 'video', el: vid, name: file.name, route: 'RAW' };
     }
 
-    async function renderRideFrame(ride, item, f, tot) {
+    async function renderRideFrame(ride, item, f, tot, fps) {
       if (!item) return;
       if (item.type === 'video') await seekVid(item.el, f / fps);
       const w = canvas.width, h = canvas.height;
@@ -398,7 +397,11 @@
         smC.width = sw; smC.height = sh; smX.imageSmoothingEnabled = false; drawCover(smX, item, sw, sh);
         if (p.levels < 16) {
           const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / (p.levels - 1);
-          for (let i = 0; i < d.length; i += 4) { d[i] = Math.round(Math.round(d[i] / st) * st); d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st); d[i + 2] = Math.round(Math.round(d[i + 2] / st) * st); }
+          for (let i = 0; i < d.length; i += 4) {
+            d[i] = Math.round(Math.round(d[i] / st) * st);
+            d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st);
+            d[i + 2] = Math.round(Math.round(d[i + 2] / st) * st);
+          }
           smX.putImageData(id, 0, 0);
         }
         ctx.imageSmoothingEnabled = false; ctx.drawImage(smC, 0, 0, sw, sh, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
@@ -458,7 +461,11 @@
           currentRideKey = r.key;
           renderUI();
           const cur = rideInputs[r.key];
-          if (cur) { updateSize(cur); renderRideFrame(r, cur, 0, Math.round(r.params.dur * fps)); }
+          if (cur) {
+            updateSize(cur);
+            const fps = getFps();
+            renderRideFrame(r, cur, 0, Math.round(r.params.dur * fps), fps);
+          }
         });
         parkMap.appendChild(b);
       });
@@ -517,7 +524,8 @@
               rideInputs[currentRideKey] = { type: 'image', el: img, name: `${currentRideKey}.jpg`, route: nextRoute };
               updateSize(rideInputs[currentRideKey]);
               renderUI();
-              renderRideFrame(ride, rideInputs[currentRideKey], 0, Math.round(ride.params.dur * fps));
+              const fps = getFps();
+              renderRideFrame(ride, rideInputs[currentRideKey], 0, Math.round(ride.params.dur * fps), fps);
               document.getElementById('msgPill').textContent = nextRoute;
             };
           });
@@ -546,7 +554,8 @@
       updateSize(item);
       renderUI();
       const ride = getRide();
-      await renderRideFrame(ride, item, 0, Math.round(ride.params.dur * fps));
+      const fps = getFps();
+      await renderRideFrame(ride, item, 0, Math.round(ride.params.dur * fps), fps);
       e.target.value = '';
     });
 
@@ -554,12 +563,17 @@
       const ride = getRide(), item = rideInputs[currentRideKey];
       if (!item) return;
       if (playing) { playing = false; cancelAnimationFrame(rafId); renderUI(); return; }
+      const fps = getFps();
       playing = true; ghostRing.length = 0; frame = 0; lastTick = performance.now();
       const tot = Math.max(1, Math.round(ride.params.dur * fps));
       renderUI();
       const loop = async now => {
         if (!playing) return;
-        if (now - lastTick >= 1000 / fps) { lastTick = now; await renderRideFrame(ride, item, frame, tot); frame = (frame + 1) % tot; }
+        if (now - lastTick >= 1000 / fps) {
+          lastTick = now;
+          await renderRideFrame(ride, item, frame, tot, fps);
+          frame = (frame + 1) % tot;
+        }
         rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
@@ -581,10 +595,15 @@
 
     document.getElementById('exportBtn').addEventListener('click', async () => {
       const ride = getRide();
+      const fps = getFps();
       let item = rideInputs[currentRideKey];
       if (!item && activeStashId) {
         const st = stash.find(s => s.id === activeStashId);
-        if (st) { const img = new Image(); img.src = st.thumb; await new Promise(r => { img.onload = r; }); item = { type: 'image', el: img, name: 'stash.jpg', route: st.route }; }
+        if (st) {
+          const img = new Image(); img.src = st.thumb;
+          await new Promise(r => { img.onload = r; });
+          item = { type: 'image', el: img, name: 'stash.jpg', route: st.route };
+        }
       }
       if (!item) return;
       playing = false; cancelAnimationFrame(rafId); ghostRing.length = 0;
@@ -600,13 +619,14 @@
         if (MediaRecorder.isTypeSupported(m)) { mime = m; break; }
       }
       const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3000000 });
-      const chunks = []; rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
       const done = new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: mime })); });
       rec.start(100);
 
       for (let f = 0; f < tot; f++) {
         const s = performance.now();
-        await renderRideFrame(ride, item, f, tot);
+        await renderRideFrame(ride, item, f, tot, fps);
         document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
         const el = performance.now() - s;
         if (el < 1000 / fps) await new Promise(r => setTimeout(r, 1000 / fps - el));
