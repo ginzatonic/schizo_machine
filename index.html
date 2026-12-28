@@ -19,6 +19,7 @@
       --accent: #00f59b;
       --pink: #ff2a6d;
       --amber: #ffb020;
+      --cyan: #00e5ff;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
       --sans: "Noto Sans JP", system-ui, sans-serif;
     }
@@ -49,7 +50,7 @@
     .app {
       display: grid; height: 100dvh;
       padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
-      grid-template-rows: 48px minmax(175px, 32dvh) auto 1fr 50px;
+      grid-template-rows: 48px minmax(185px, 33dvh) auto 1fr 50px;
     }
 
     .topbar {
@@ -64,7 +65,7 @@
     .lang-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 4px 7px; cursor: pointer; }
     .lang-btn.active { background: var(--text); color: var(--bg); }
     .sel { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 7px; font-family: var(--mono); font-size: 10px; }
-    .btn-exp { background: var(--accent); color: #050706; border: none; border-radius: 999px; padding: 6px 11px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .btn-exp { background: var(--accent); color: #050706; border: none; border-radius: 999px; padding: 6px 11px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-exp:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .stage {
@@ -73,13 +74,14 @@
     }
     canvas#workCanvas, video#resultVideo { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
     video#resultVideo { display: none; }
-    .hud { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; pointer-events: none; flex-wrap: wrap; }
+    .hud { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; pointer-events: none; flex-wrap: wrap; max-width: calc(100% - 20px); }
     .pill {
       font-family: var(--mono), var(--sans); font-size: 10px; background: rgba(10,10,13,0.84);
-      border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px;
     }
+    .pill.fx-on { border-color: var(--pink); color: var(--pink); }
     .msg {
-      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
       font-size: 10px; background: rgba(10,10,13,0.88); border: 1px solid var(--border); border-radius: 999px;
       padding: 4px 12px; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
     }
@@ -97,24 +99,28 @@
     .t-group { display: flex; align-items: center; gap: 5px; }
     .btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer;
+      border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .btn.accent { background: var(--accent); color: #050706; border: none; font-weight: 700; }
     .btn.warn { border-color: var(--amber); color: var(--amber); }
+    .btn.mini { padding: 4px 9px; font-size: 10px; }
     .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .scrub { flex: 1; min-width: 120px; accent-color: var(--accent); cursor: pointer; }
+    .scrub { flex: 1; min-width: 110px; accent-color: var(--accent); cursor: pointer; }
 
-    .park { overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .park-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-    @media (max-width: 640px) { .park-map { grid-template-columns: repeat(3, 1fr); } }
+    .park { overflow-y: auto; padding: 10px 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .park-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    @media (max-width: 640px) { .park-map { grid-template-columns: repeat(4, 1fr); } }
     .ride-btn {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 7px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 1px; min-width: 0;
     }
-    .ride-btn.active { border-color: var(--accent); background: rgba(0,245,155,0.1); }
-    .ride-key { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
-    .ride-name { font-size: 10px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ride-path { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ride-btn.active { border-color: var(--accent); background: rgba(0,245,155,0.11); }
+    .ride-btn.new-zone { border-color: rgba(0,229,255,0.3); }
+    .ride-btn.new-zone.active { border-color: var(--cyan); background: rgba(0,229,255,0.12); }
+    .ride-key { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--accent); }
+    .ride-btn.new-zone .ride-key { color: var(--cyan); }
+    .ride-name { font-size: 9.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ride-path { font-size: 8.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -124,8 +130,31 @@
     .io-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .file-lbl {
       background: var(--surface-2); border: 1px dashed rgba(255,255,255,0.3); border-radius: 999px;
-      padding: 7px 12px; font-size: 11px; cursor: pointer;
+      padding: 6px 11px; font-size: 11px; cursor: pointer; white-space: nowrap;
     }
+
+    details.master-fx {
+      background: rgba(24, 16, 28, 0.88); border: 1px solid rgba(255, 42, 109, 0.35);
+      border-radius: 14px; padding: 9px 12px; backdrop-filter: blur(8px);
+    }
+    details.master-fx summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--text); gap: 8px;
+    }
+    details.master-fx summary::-webkit-details-marker { display: none; }
+    .fx-badge {
+      font-size: 9px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border);
+      color: var(--muted); font-family: var(--mono);
+    }
+    .fx-badge.active { border-color: var(--pink); color: var(--pink); background: rgba(255,42,109,0.12); }
+    .fx-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.14); padding-top: 10px;
+    }
+    @media (max-width: 520px) { .fx-grid { grid-template-columns: 1fr; } }
+
+    .ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+    @media (max-width: 520px) { .ctrl-grid { grid-template-columns: 1fr; } }
 
     .knives-deck { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; align-items: center; }
     .knife-card {
@@ -137,10 +166,14 @@
     .knife-rm { background: var(--bg); color: var(--pink); border: 1px solid var(--border); border-radius: 6px; padding: 3px 0; font-size: 9px; cursor: pointer; }
 
     .row { display: flex; flex-direction: column; gap: 4px; }
-    .row-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .row.span2 { grid-column: 1 / -1; }
+    .row-top { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); gap: 6px; }
     .row-top strong { color: var(--accent); font-family: var(--mono); }
-    input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); cursor: pointer; }
-    select.ctrl { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 11px; }
+    input[type="range"] { width: 100%; height: 22px; accent-color: var(--accent); cursor: pointer; }
+    select.ctrl, input[type="text"].ctrl {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 11px; font-family: var(--mono), var(--sans);
+    }
 
     .reel-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .reel-tile {
@@ -151,10 +184,10 @@
     .reel-tile img { width: 100%; height: 50px; object-fit: cover; border-radius: 6px; background: #000; }
     .reel-badge { font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .route-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .route-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
     .route-tab {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; cursor: pointer; font-family: var(--mono);
     }
     .route-tab.active { background: var(--pink); border-color: var(--pink); color: #fff; }
 
@@ -172,6 +205,9 @@
       border-radius: 6px; padding: 4px 2px; font-size: 9px; text-align: center; text-decoration: none; cursor: pointer;
     }
     .stash-mini.dl { color: var(--accent); border-color: rgba(0,245,155,0.45); font-weight: 700; }
+
+    .info-list { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted); line-height: 1.55; }
+    .info-list strong { color: var(--text); font-family: var(--mono); }
 
     .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--border); backdrop-filter: blur(10px); }
     .tab-btn { background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -200,19 +236,20 @@
           <option value="24" selected>24fps</option>
           <option value="12">12fps</option>
         </select>
-        <button id="reloadBtn" class="btn warn" title="再描画">↻</button>
+        <button id="reloadBtn" class="btn warn mini" title="再描画">↻</button>
         <button id="exportBtn" class="btn-exp" disabled>書き出し</button>
       </div>
     </header>
 
     <section class="stage">
-      <canvas id="workCanvas" width="360" height="640"></canvas>
+      <canvas id="workCanvas" width="480" height="480"></canvas>
       <video id="resultVideo" controls playsinline></video>
       <div class="hud">
         <span class="pill" id="hudRide">施設 A</span>
         <span class="pill" id="hudRoute">未設定</span>
         <span class="pill" id="hudFrame">0 / 0コマ</span>
         <span class="pill" id="hudTime">0.0s / 2.0s</span>
+        <span class="pill fx-on" id="hudFx" style="display:none;">FX ON</span>
       </div>
       <div class="msg" id="msgPill"></div>
 
@@ -245,9 +282,9 @@
             <span id="rideTitle">A · 1000 Knives</span>
             <div class="io-bar">
               <label class="file-lbl"><span id="lblDrop">リールから複数追加</span><input id="rideFile" type="file" accept="video/*,image/*" multiple style="display:none;" /></label>
-              <select id="stashSourceSel" class="sel" style="max-width:150px;"></select>
-              <button id="throwStashBtn" class="btn" disabled>一時保存を投下</button>
-              <button id="stashBtn" class="btn accent" disabled>一時保存</button>
+              <select id="stashSourceSel" class="sel" style="max-width:140px;"></select>
+              <button id="throwStashBtn" class="btn mini" disabled>一時保存を投下</button>
+              <button id="stashBtn" class="btn accent mini" disabled>一時保存</button>
             </div>
           </div>
 
@@ -255,8 +292,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="reelTitle" style="font-size:11px;color:var(--muted);"></span>
               <div style="display:flex;gap:5px;">
-                <button id="reelThrowBtn" class="btn accent" style="padding:4px 10px;font-size:10px;" disabled></button>
-                <button id="reelClearBtn" class="btn" style="padding:4px 9px;font-size:10px;"></button>
+                <button id="reelThrowBtn" class="btn accent mini" disabled></button>
+                <button id="reelClearBtn" class="btn mini"></button>
               </div>
             </div>
             <div id="reelGrid" class="reel-grid"></div>
@@ -265,20 +302,40 @@
           <div id="knivesSection" style="display:none;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="knivesReqLabel" style="font-size:11px;color:var(--amber);"></span>
-              <button id="importStashToKnivesBtn" class="btn" style="padding:4px 10px;font-size:10px;"></button>
+              <button id="importStashToKnivesBtn" class="btn mini"></button>
             </div>
             <div id="knivesDeck" class="knives-deck"></div>
           </div>
 
-          <div id="rideControls"></div>
+          <div id="haloSection" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--border);padding-top:8px;">
+            <span id="haloLogoState" style="font-size:11px;color:var(--cyan);"></span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <label class="file-lbl" style="padding:4px 10px;font-size:10px;"><span id="lblHaloLogo">ロゴ画像（任意）</span><input id="haloLogoFile" type="file" accept="image/*" style="display:none;" /></label>
+              <button id="haloLogoStashBtn" class="btn mini"></button>
+              <button id="haloLogoClearBtn" class="btn mini"></button>
+            </div>
+          </div>
+
+          <div id="rideControls" class="ctrl-grid"></div>
         </div>
+
+        <details class="master-fx" id="masterFxDetails" style="margin-top:10px;">
+          <summary>
+            <span id="masterFxTitle">MASTER FX · 後段エフェクター</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="fx-badge" id="masterFxBadge">OFF</span>
+              <button type="button" class="btn mini" id="masterFxResetBtn">Reset</button>
+            </div>
+          </summary>
+          <div class="fx-grid" id="masterFxBody"></div>
+        </details>
       </div>
 
       <div id="pane-stash" style="display:none;">
         <div class="card">
           <div class="card-hd">
             <span id="stashTitle">一時保存トレイ</span>
-            <button id="clearStashBtn" class="btn">全消去</button>
+            <button id="clearStashBtn" class="btn mini">全消去</button>
           </div>
           <div class="route-tabs" id="routeTabs"></div>
           <div id="stashList" class="stash-list"></div>
@@ -288,15 +345,15 @@
 
       <div id="pane-info" style="display:none;">
         <div class="card">
-          <div class="card-hd"><span>schizo machine</span><span id="infoBadge" style="color:var(--accent);">A〜F 完全版</span></div>
-          <div id="infoText" style="font-size:11px;color:var(--muted);line-height:1.65;"></div>
+          <div class="card-hd"><span>schizo machine</span><span id="infoBadge" style="color:var(--cyan);">A〜L 拡張版</span></div>
+          <div id="infoText" class="info-list"></div>
           <div class="footer-note" id="footerCredit">制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>
         </div>
       </div>
     </main>
 
     <nav class="tabbar">
-      <button class="tab-btn active" data-tab="park" id="tabPark">遊園地 (A-F)</button>
+      <button class="tab-btn active" data-tab="park" id="tabPark">遊園地 (A-L)</button>
       <button class="tab-btn" data-tab="stash" id="tabStash">一時保存 (0)</button>
       <button class="tab-btn" data-tab="info" id="tabInfo">説明</button>
     </nav>
@@ -310,22 +367,22 @@
       const w = c.width, h = c.height;
 
       const bgGrad = g.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0.0, '#c81d32'); // りんご
-      bgGrad.addColorStop(0.2, '#ff7b00'); // みかん
-      bgGrad.addColorStop(0.4, '#f2d600'); // レモン
-      bgGrad.addColorStop(0.6, '#48c774'); // メロン
-      bgGrad.addColorStop(0.8, '#ff99b8'); // ピーチ
-      bgGrad.addColorStop(1.0, '#6b2fa0'); // ぶどう
+      bgGrad.addColorStop(0.0, '#c81d32');
+      bgGrad.addColorStop(0.2, '#ff7b00');
+      bgGrad.addColorStop(0.4, '#f2d600');
+      bgGrad.addColorStop(0.6, '#48c774');
+      bgGrad.addColorStop(0.8, '#ff99b8');
+      bgGrad.addColorStop(1.0, '#6b2fa0');
       g.fillStyle = bgGrad;
       g.fillRect(0, 0, w, h);
 
       const blobs = [
-        [w * 0.16, h * 0.25, 22, '#ff334b'], // りんご
-        [w * 0.42, h * 0.18, 20, '#ff941a'], // みかん
-        [w * 0.72, h * 0.24, 19, '#ffe838'], // レモン
-        [w * 0.85, h * 0.66, 24, '#7c3aed'], // ぶどう
-        [w * 0.52, h * 0.74, 22, '#ff8fb1'], // ピーチ
-        [w * 0.20, h * 0.78, 21, '#36d17c']  // メロン
+        [w * 0.16, h * 0.25, 22, '#ff334b'],
+        [w * 0.42, h * 0.18, 20, '#ff941a'],
+        [w * 0.72, h * 0.24, 19, '#ffe838'],
+        [w * 0.85, h * 0.66, 24, '#7c3aed'],
+        [w * 0.52, h * 0.74, 22, '#ff8fb1'],
+        [w * 0.20, h * 0.78, 21, '#36d17c']
       ];
       for (const [x, y, r, color] of blobs) {
         const rg = g.createRadialGradient(x, y, 2, x, y, r);
@@ -336,29 +393,131 @@
       }
     })();
 
+    const escHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
     const RIDES = [
-      { key: 'A', id: 'knives', en: '1000 Knives',    ja: '1000 Knives',     params: { step: 2, pattern: 'sequential', dur: 2.0 } },
-      { key: 'B', id: 'rubik',  en: 'Rubik',           ja: 'ルービック',        params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
-      { key: 'C', id: 'ghost',  en: 'Ghost Shift',     ja: 'ゴーストシフト',    params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
-      { key: 'D', id: 'pixel',  en: 'Pixel Strobe',    ja: 'ピクセルストロボ',  params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
-      { key: 'E', id: 'radial', en: 'Radial 360',      ja: '放射360',           params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
-      { key: 'F', id: 'baum',   en: 'Baumkuchen',      ja: 'バウムクーヘン',    params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } }
+      { key: 'A', id: 'knives', zone: 'core', en: '1000 Knives',  ja: '1000 Knives',     params: { step: 2, pattern: 'sequential', dur: 2.0 } },
+      { key: 'B', id: 'rubik',  zone: 'core', en: 'Rubik',        ja: 'ルービック',       params: { grid: 6, hold: 55, curve: 5, seed: 1000, dur: 2.5 } },
+      { key: 'C', id: 'ghost',  zone: 'core', en: 'Ghost Shift',  ja: 'ゴーストシフト',   params: { layers: 8, jitter: 8, decay: 0.72, tint: 'dreamcore', dur: 2.5 } },
+      { key: 'D', id: 'pixel',  zone: 'core', en: 'Pixel Strobe', ja: 'ピクセルストロボ', params: { maxBlock: 24, levels: 5, dir: 'strobe', dur: 2.0 } },
+      { key: 'E', id: 'radial', zone: 'core', en: 'Radial 360',   ja: '放射360',          params: { sectors: 12, rings: 3, spin: 65, dur: 2.5 } },
+      { key: 'F', id: 'baum',   zone: 'core', en: 'Baumkuchen',   ja: 'バウムクーヘン',   params: { rings: 9, spin: 24, stretch: 0.16, core: 1, dur: 2.5 } },
+      { key: 'G', id: 'edge',   zone: 'new',  en: 'Sensor Edge',  ja: 'センサーエッジ',   params: { thresh: 28, gain: 2.2, palette: 'nightvision', blend: 20, scanline: 35, dur: 2.5 } },
+      { key: 'H', id: 'halo',   zone: 'new',  en: 'Halo Forge',   ja: 'ヘイロー',         params: { bg: 'space', haloShape: 'star', hue: 192, glow: 75, spin: 40, mask: 'radial', dur: 3.0 } },
+      { key: 'I', id: 'whip',   zone: 'new',  en: 'BPM Whip',     ja: 'BPMウィップ',      params: { bpm: 145, mode: 'combo', blur: 60, punch: 0.18, invert: 'on', dur: 2.5 } },
+      { key: 'J', id: 'decay',  zone: 'new',  en: 'Signal Decay', ja: '信号劣化',         params: { preset: 'classified', rgb: 6, jitter: 12, scan: 45, vignette: 55, dur: 2.5 } },
+      { key: 'K', id: 'mosh',   zone: 'new',  en: 'Pseudo Mosh',  ja: '擬似モッシュ',     params: { flow: 'melt', drift: 10, decay: 0.86, block: 24, threshold: 52, dur: 2.5 } },
+      { key: 'L', id: 'chrome', zone: 'new',  en: 'Chrome 3D',    ja: 'クローム3D',       params: { text: 'AI|SUPREMACY', metal: 'chrome', extrude: 10, glow: 65, motion: 'slam', dur: 2.0 } }
     ];
+
+    const masterFX = {
+      aspect: 'orig',
+      duotone: 'off',
+      decay: 0,
+      bpm: 0,
+      strobeInv: 'off',
+      subText: '',
+      subPos: 'bottom'
+    };
+
+    const DECAY_PRESETS = {
+      classified: { rgb: 4, jitter: 8, scan: 50, vignette: 65 },
+      crt:        { rgb: 7, jitter: 5, scan: 70, vignette: 75 },
+      vhs:        { rgb: 12, jitter: 22, scan: 35, vignette: 40 },
+      overdrive:  { rgb: 20, jitter: 30, scan: 60, vignette: 80 }
+    };
+
+    const PARAM_META = {
+      default: {
+        step: { type: 'range', min: 1, max: 16, step: 1 },
+        pattern: { type: 'select', opts: ['sequential', 'anchor', 'random'] },
+        dur: { type: 'range', min: 0.5, max: 8, step: 0.5 },
+        grid: { type: 'range', min: 2, max: 16, step: 1 },
+        hold: { type: 'range', min: 0, max: 90, step: 5 },
+        curve: { type: 'range', min: 0.5, max: 10, step: 0.5 },
+        seed: { type: 'range', min: 1, max: 9999, step: 1 },
+        layers: { type: 'range', min: 2, max: 14, step: 1 },
+        jitter: { type: 'range', min: 0, max: 32, step: 1 },
+        decay: { type: 'range', min: 0.2, max: 0.95, step: 0.02 },
+        tint: { type: 'select', opts: ['dreamcore', 'none'] },
+        maxBlock: { type: 'range', min: 4, max: 64, step: 2 },
+        levels: { type: 'range', min: 2, max: 16, step: 1 },
+        dir: { type: 'select', opts: ['strobe', 'converge', 'collapse'] },
+        sectors: { type: 'range', min: 4, max: 24, step: 1 },
+        rings: { type: 'range', min: 1, max: 14, step: 1 },
+        spin: { type: 'range', min: 0, max: 180, step: 5 },
+        stretch: { type: 'range', min: 0, max: 0.5, step: 0.02 },
+        core: { type: 'range', min: 0, max: 6, step: 1 },
+        thresh: { type: 'range', min: 5, max: 140, step: 1 },
+        gain: { type: 'range', min: 0.6, max: 5.0, step: 0.2 },
+        palette: { type: 'select', opts: ['nightvision', 'cyan', 'magenta', 'amber', 'mono'] },
+        blend: { type: 'range', min: 0, max: 100, step: 5 },
+        scanline: { type: 'range', min: 0, max: 100, step: 5 },
+        bg: { type: 'select', opts: ['space', 'grid', 'horizon'] },
+        haloShape: { type: 'select', opts: ['star', 'poly', 'ring', 'cross'] },
+        hue: { type: 'range', min: 0, max: 360, step: 2 },
+        glow: { type: 'range', min: 0, max: 100, step: 5 },
+        mask: { type: 'select', opts: ['radial', 'darkkey', 'lumakey', 'full'] },
+        bpm: { type: 'range', min: 70, max: 200, step: 1 },
+        mode: { type: 'select', opts: ['combo', 'zoom', 'whipX', 'whipY'] },
+        blur: { type: 'range', min: 0, max: 100, step: 5 },
+        punch: { type: 'range', min: 0, max: 0.45, step: 0.02 },
+        invert: { type: 'select', opts: ['on', 'off'] },
+        preset: { type: 'select', opts: ['classified', 'crt', 'vhs', 'overdrive'] },
+        rgb: { type: 'range', min: 0, max: 28, step: 1 },
+        scan: { type: 'range', min: 0, max: 100, step: 5 },
+        vignette: { type: 'range', min: 0, max: 100, step: 5 },
+        flow: { type: 'select', opts: ['melt', 'windR', 'windL', 'swirl', 'zoomOut'] },
+        drift: { type: 'range', min: 2, max: 30, step: 1 },
+        block: { type: 'range', min: 8, max: 64, step: 4 },
+        threshold: { type: 'range', min: 0, max: 180, step: 4 },
+        text: { type: 'text', span2: true },
+        metal: { type: 'select', opts: ['chrome', 'gold', 'cyber', 'blood'] },
+        extrude: { type: 'range', min: 0, max: 22, step: 1 },
+        motion: { type: 'select', opts: ['slam', 'breathe', 'tilt', 'static'] }
+      },
+      halo: {
+        spin: { type: 'range', min: -180, max: 180, step: 5 }
+      },
+      decay: {
+        jitter: { type: 'range', min: 0, max: 40, step: 1 }
+      },
+      mosh: {
+        decay: { type: 'range', min: 0.3, max: 0.98, step: 0.02 }
+      }
+    };
+    const getParamMeta = (rideId, k) => (PARAM_META[rideId] && PARAM_META[rideId][k]) || PARAM_META.default[k] || { type: 'range', min: 0, max: 100, step: 1 };
 
     const PARAM_LABELS = {
       ja: {
         step: '切替間隔（コマ）', pattern: '並びパターン', dur: '長さ（秒）',
         grid: 'グリッド分割', hold: '砂嵐の維持率（%）', curve: '収束カーブ', seed: '乱数シード',
-        layers: '残像レイヤー数', jitter: '微振動（px）', decay: '残像の減衰', tint: '色味シフト',
+        layers: '残像レイヤー数', jitter: '微振動 / 水平ズレ', decay: '残像 / 残存率', tint: '色味シフト',
         maxBlock: '最大モザイク幅', levels: '減色階調', dir: '変化の向き',
-        sectors: '放射分割数', rings: '同心円リング数', spin: '回転量（度）', stretch: '伸縮の強さ', core: '中心コア固定数'
+        sectors: '放射分割数', rings: '同心円リング数', spin: '回転量（度/速度）', stretch: '伸縮の強さ', core: '中心コア固定数',
+        thresh: '輪郭しきい値', gain: 'エッジ強調', palette: 'センサー色', blend: '元映像ブレンド（%）', scanline: '走査線（%）',
+        bg: 'オービット背景', haloShape: '光背パターン', hue: '色相角度（192=青 / 315=桃）', glow: '発光・ブルーム', mask: '被写体マスク',
+        bpm: 'BPM（ビート同期）', mode: 'ウィップ種別', blur: 'ブラー強度', punch: 'キックズーム量', invert: '1Fネガ反転',
+        preset: '劣化プリセット', rgb: 'RGB色収差（px）', scan: '走査線強度（%）', vignette: '周辺減光（%）',
+        flow: '引きずり方向', drift: '移動量（px）', block: 'ブロック粒度', threshold: '更新しきい値',
+        text: 'タイトル文字（| で改行）', metal: '金属質感', extrude: '3D押し出し厚み', motion: '登場モーション',
+        aspect: 'アスペクト比（Crop）', duotone: 'デュオトーン', masterDecay: '信号劣化（RGB+走査線）',
+        masterBpm: 'BPMパルス（0=OFF）', strobeInv: 'キック時1Fネガ反転', subText: 'ブレイク字幕（*強調*）', subPos: '字幕位置'
       },
       en: {
         step: 'Step (frames)', pattern: 'Pattern', dur: 'Duration (s)',
         grid: 'Grid Size', hold: 'Chaos Hold (%)', curve: 'Snap Curve', seed: 'Seed',
-        layers: 'Layers', jitter: 'Jitter (px)', decay: 'Decay', tint: 'Color Shift',
+        layers: 'Layers', jitter: 'Jitter (px)', decay: 'Decay / Persist', tint: 'Color Shift',
         maxBlock: 'Max Block', levels: 'Color Steps', dir: 'Direction',
-        sectors: 'Sectors', rings: 'Rings', spin: 'Spin (deg)', stretch: 'Stretch', core: 'Core Lock'
+        sectors: 'Sectors', rings: 'Rings', spin: 'Spin (deg/spd)', stretch: 'Stretch', core: 'Core Lock',
+        thresh: 'Edge Threshold', gain: 'Edge Gain', palette: 'Sensor Palette', blend: 'Source Blend (%)', scanline: 'Scanlines (%)',
+        bg: 'Orbit BG', haloShape: 'Halo Shape', hue: 'Hue (192=Cyan / 315=Pink)', glow: 'Bloom Glow', mask: 'Subject Mask',
+        bpm: 'BPM (Beat Sync)', mode: 'Whip Mode', blur: 'Blur Strength', punch: 'Zoom Punch', invert: '1F Neg Flash',
+        preset: 'Decay Preset', rgb: 'RGB Split (px)', scan: 'Scanlines (%)', vignette: 'Vignette (%)',
+        flow: 'Flow Direction', drift: 'Drift (px)', block: 'Block Size', threshold: 'Update Thresh',
+        text: 'Title (| = line break)', metal: 'Metal Finish', extrude: '3D Extrude', motion: 'Motion',
+        aspect: 'Aspect Ratio (Crop)', duotone: 'Duotone Grade', masterDecay: 'Signal Decay',
+        masterBpm: 'BPM Pulse (0=OFF)', strobeInv: '1F Neg on Kick', subText: 'Subtitle (*accent*)', subPos: 'Sub Position'
       }
     };
 
@@ -366,27 +525,56 @@
       ja: {
         sequential: '順番に切替', anchor: '先頭を挟む', random: 'ランダム',
         dreamcore: 'ドリームコア', none: 'なし',
-        strobe: 'ストロボ点滅', converge: '粗い→鮮明', collapse: '鮮明→粗い'
+        strobe: 'ストロボ点滅', converge: '粗い→鮮明', collapse: '鮮明→粗い',
+        nightvision: '暗視グリーン', cyan: 'シアン (Palantir)', magenta: 'マゼンタ (OpenAI)', amber: 'アンバー', mono: 'モノクロ',
+        space: '宇宙＋地球ワイヤー', grid: 'サイバーグリッド', horizon: '雪山シルエット',
+        star: '放射スター', poly: '六角ポリゴン', ring: '多重リング', cross: 'クロス光背',
+        radial: '中央ソフト円', darkkey: '黒背景抜き', lumakey: '白背景抜き', full: 'そのまま全面',
+        combo: 'ズーム＋ウィップ', zoom: '放射ズーム', whipX: '水平ウィップ', whipY: '垂直ウィップ',
+        on: 'ON', off: 'OFF',
+        classified: '機密映像', crt: 'CRTブラウン管', vhs: 'VHS劣化', overdrive: '過負荷グリッチ',
+        melt: '下に溶ける', windR: '右に引きずる', windL: '左に引きずる', swirl: '渦状に引きずる', zoomOut: '放射状に滲む',
+        chrome: 'クローム銀', gold: 'ゴールド', cyber: 'サイバー青', blood: 'クリムゾン赤',
+        slam: '叩きつけ', breathe: '呼吸パルス', tilt: 'パース揺れ', static: '固定',
+        orig: '元比率', '1:1': '1:1 正方形イコン', '9:16': '9:16 縦リール', '16:9': '16:9 横シネマ',
+        lime: 'ライム (暗視)', bottom: '下部', center: '中央'
       },
       en: {
         sequential: 'Sequential', anchor: 'Anchor', random: 'Random',
         dreamcore: 'Dreamcore', none: 'None',
-        strobe: 'Strobe', converge: 'Mosaic → Sharp', collapse: 'Sharp → Mosaic'
+        strobe: 'Strobe', converge: 'Mosaic → Sharp', collapse: 'Sharp → Mosaic',
+        nightvision: 'Night Vision', cyan: 'Cyan (Palantir)', magenta: 'Magenta (OpenAI)', amber: 'Amber', mono: 'Mono',
+        space: 'Space + Wire Earth', grid: 'Cyber Grid', horizon: 'Alpine Horizon',
+        star: 'Radiant Star', poly: 'Hex Poly', ring: 'Orbit Rings', cross: 'Cross Halo',
+        radial: 'Soft Radial', darkkey: 'Dark Key', lumakey: 'Luma Key', full: 'Full Frame',
+        combo: 'Zoom + Whip', zoom: 'Radial Zoom', whipX: 'Whip X', whipY: 'Whip Y',
+        on: 'ON', off: 'OFF',
+        classified: 'Classified', crt: 'CRT Monitor', vhs: 'VHS Decay', overdrive: 'Overdrive',
+        melt: 'Melt Down', windR: 'Drag Right', windL: 'Drag Left', swirl: 'Swirl', zoomOut: 'Zoom Bleed',
+        chrome: 'Chrome', gold: 'Gold', cyber: 'Cyber Cyan', blood: 'Crimson',
+        slam: 'Slam In', breathe: 'Breathe', tilt: 'Tilt Sway', static: 'Static',
+        orig: 'Original', '1:1': '1:1 Icon Square', '9:16': '9:16 Vertical', '16:9': '16:9 Wide',
+        lime: 'Lime (NV)', bottom: 'Bottom', center: 'Center'
       }
     };
 
     const TXT = {
       ja: {
-        exportBtn: '書き出し', hudRide: k => `施設 ${k}`, empty: '未設定', raw: '原素材',
+        exportBtn: '書き出し', hudRide: k => `施設 ${k}`, empty: '未設定', raw: '原素材', auto: '生成モード',
+        frameUnit: (f, t) => `${f} / ${t}コマ`,
         dropMulti: 'リールから複数追加', throwStash: '一時保存を投下',
         play: '再生', pause: '一時停止', stop: '停止', saveStash: '一時保存',
         reelTitle: n => `リール選択中: ${n}枚（タップで選択/解除）`,
         reelThrow: n => `選択した${n}枚を投下`, reelClear: '選択解除',
         knivesReq: n => `A（1000 Knives）は2枚以上が必須です（現在 ${n} 枚）`,
         importStash: '一時保存から一括取込', remove: '削除',
+        haloLogoBtn: 'ロゴ画像（任意）', haloLogoStash: 'Stashからロゴ', haloLogoClear: 'ロゴ解除',
+        haloLogoSet: name => `ロゴ適用中: ${name}`, haloLogoNone: 'ロゴ未設定（幾何学光背を自動生成）',
+        masterFxTitle: 'MASTER FX · 後段エフェクター（全施設共通）',
+        pausedAtEnd: dur => `${dur.toFixed(1)}s で一旦停止`,
         stashTitle: '一時保存トレイ', clearAll: '全消去',
         stashEmpty: 'まだ一時保存がありません。',
-        stashHint: '行き先タブを選んで「投入」するか、「保存」で画像保存できます。',
+        stashHint: '行き先タブを選んで「投入」するか、「保存」で画像保存できます。Lの3DロゴをStashしてHのロゴやAの素材に回せます。',
         sendTo: k => `→${k} 投入`, saveImg: '保存',
         share: '共有', copy: 'コピー', copied: 'コピーしました', back: '戻る',
         msgNoInput: '素材を投下するか、一時保存を投下してください',
@@ -394,24 +582,40 @@
         msgSaved: r => `一時保存しました (${r})`,
         msgExporting: (f, t) => `書き出し中 ${f}/${t}`,
         msgDone: ext => `書き出し完了 (${ext})`,
+        msgExportErr: err => `書き出し失敗: ${err}`,
         msgReloaded: '再描画しました',
+        msgFxReset: 'MASTER FX をリセットしました',
         dl: ext => `動画を保存 (.${ext.toUpperCase()})`,
-        tabPark: '遊園地 (A-F)', tabStash: n => `一時保存 (${n})`, tabInfo: '説明',
-        infoBadge: 'A〜F 完全版',
-        info: 'A（1000 Knives・2枚以上必須）、B（ルービック）、C（ゴーストシフト）、D（ピクセルストロボ）、E（放射360）、F（バウムクーヘン）の6施設をすべて収録しています。',
+        tabPark: '遊園地 (A-L)', tabStash: n => `一時保存 (${n})`, tabInfo: '説明',
+        infoBadge: 'A〜L 拡張版',
+        infoItems: [
+          ['A–F', '1000 Knives（2枚以上必須）/ ルービック / ゴーストシフト / ピクセルストロボ / 放射360 / バウムクーヘン'],
+          ['G Sensor Edge', 'Sobel輪郭検出で背景を黒潰しし、暗視ゴーグル／戦術HUD質感へ変換'],
+          ['H Halo Forge', '宇宙・グリッド・雪山のオービット背景＋回転光背（ロゴ任意）＋疑似ブルーム＋切り抜きマスク'],
+          ['I BPM Whip', 'BPM同期のキックに放射ズームブラー／方向ウィップ／1Fネガ反転を打刻'],
+          ['J Signal Decay', 'RGB色収差・水平ジッター・走査線・ビネットで画質差を一括均質化'],
+          ['K Pseudo Mosh', 'バイナリ破壊なしの確定論的データモッシュ（前フレーム引きずり＋ブロック更新）'],
+          ['L Chrome 3D', '素材不要の擬似3Dメタリック立体タイトル生成器（| 区切りで複数行）'],
+          ['MASTER FX', '全施設に直列で掛けられる 1:1クロップ / デュオトーン / 信号劣化 / BPMパルス / ブレイク字幕（*強調*）']
+        ],
         credit: '制作: <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       },
       en: {
-        exportBtn: 'EXPORT', hudRide: k => `RIDE ${k}`, empty: 'EMPTY', raw: 'RAW',
+        exportBtn: 'EXPORT', hudRide: k => `RIDE ${k}`, empty: 'EMPTY', raw: 'RAW', auto: 'GEN',
+        frameUnit: (f, t) => `${f} / ${t}f`,
         dropMulti: 'Pick From Reel', throwStash: 'Throw Stash',
         play: 'Play', pause: 'Pause', stop: 'Stop', saveStash: 'Save to Stash',
         reelTitle: n => `Reel selected: ${n} (tap to toggle)`,
         reelThrow: n => `Throw ${n} selected`, reelClear: 'Clear',
         knivesReq: n => `A (1000 Knives) requires 2+ items (${n} loaded)`,
         importStash: 'Import Stash', remove: 'Remove',
+        haloLogoBtn: 'Logo (Optional)', haloLogoStash: 'Logo from Stash', haloLogoClear: 'Clear Logo',
+        haloLogoSet: name => `Logo: ${name}`, haloLogoNone: 'No logo (auto procedural halo)',
+        masterFxTitle: 'MASTER FX · Post Chain (All Rides)',
+        pausedAtEnd: dur => `Paused at ${dur.toFixed(1)}s`,
         stashTitle: 'Stash Tray', clearAll: 'Clear',
         stashEmpty: 'No stashed items yet.',
-        stashHint: 'Pick a target tab to route items, or Save directly as JPEG.',
+        stashHint: 'Route any stashed frame to another ride, or save JPEG. Stash Ride L chrome titles to reuse as H logos or A frames.',
         sendTo: k => `→${k} Send`, saveImg: 'Save',
         share: 'Share', copy: 'Copy', copied: 'Copied', back: 'Back',
         msgNoInput: 'Drop media or throw from Stash',
@@ -419,11 +623,22 @@
         msgSaved: r => `Stashed (${r})`,
         msgExporting: (f, t) => `Exporting ${f}/${t}`,
         msgDone: ext => `Done (${ext})`,
+        msgExportErr: err => `Export failed: ${err}`,
         msgReloaded: 'Reloaded',
+        msgFxReset: 'MASTER FX reset',
         dl: ext => `Download (.${ext.toUpperCase()})`,
-        tabPark: 'PARK (A-F)', tabStash: n => `STASH (${n})`, tabInfo: 'INFO',
-        infoBadge: 'FULL A–F',
-        info: 'Includes all 6 rides: A (1000 Knives, 2+ items), B (Rubik), C (Ghost Shift), D (Pixel Strobe), E (Radial 360), and F (Baumkuchen).',
+        tabPark: 'PARK (A-L)', tabStash: n => `STASH (${n})`, tabInfo: 'INFO',
+        infoBadge: 'EXTENDED A–L',
+        infoItems: [
+          ['A–F', '1000 Knives (2+ items) / Rubik / Ghost Shift / Pixel Strobe / Radial 360 / Baumkuchen'],
+          ['G Sensor Edge', 'Sobel edge detector crushing BG to black for night-vision / HUD look'],
+          ['H Halo Forge', 'Orbit BG (space wire earth, grid, alpine) + spinning halo (optional logo) + mipmap bloom + masks'],
+          ['I BPM Whip', 'BPM-locked kick envelope driving radial zoom blur, directional whip & 1F neg flash'],
+          ['J Signal Decay', 'RGB split, horizontal jitter, scanlines & vignette presets to unify mixed footage'],
+          ['K Pseudo Mosh', 'Deterministic faux-datamosh dragging previous frame pixels with block refreshes'],
+          ['L Chrome 3D', 'Zero-input 3D metallic title generator (use | for line breaks)'],
+          ['MASTER FX', 'Global post-chain: 1:1 Icon Crop, Duotone, Signal Decay, BPM Pulse & Subtitle (*accent*)']
+        ],
         credit: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.'
       }
     };
@@ -435,13 +650,15 @@
     let routeTargetKey = 'B';
     let reelPool = [];
     let knivesItems = [];
-    const rideInputs = { B: null, C: null, D: null, E: null, F: null };
+    const rideInputs = { B: null, C: null, D: null, E: null, F: null, G: null, H: null, I: null, J: null, K: null, L: null };
+    let haloLogoItem = null;
     let stash = [];
     let activeStashId = null;
 
     let playState = 'stopped';
     let rafId = null, lastTick = 0, frame = 0;
     let lastBlob = null, lastName = 'schizo_ride.mp4';
+    let lastMoshFrame = -999;
 
     const hiddenVids = document.createElement('div');
     hiddenVids.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none;';
@@ -450,12 +667,22 @@
     const canvas = document.getElementById('workCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const srcC = document.createElement('canvas'); const srcX = srcC.getContext('2d', { alpha: false });
-    const smC = document.createElement('canvas');  const smX  = smC.getContext('2d', { alpha: false, willReadFrequently: true });
+    const smC  = document.createElement('canvas'); const smX  = smC.getContext('2d', { alpha: false, willReadFrequently: true });
+    const fxC  = document.createElement('canvas'); const fxX  = fxC.getContext('2d', { alpha: false, willReadFrequently: true });
+    const tmpC = document.createElement('canvas'); const tmpX = tmpC.getContext('2d', { alpha: false });
+    const fgC  = document.createElement('canvas'); const fgX  = fgC.getContext('2d', { willReadFrequently: true });
+    const glowC = document.createElement('canvas'); const glowX = glowC.getContext('2d');
+    const moshC = document.createElement('canvas'); const moshX = moshC.getContext('2d', { alpha: false });
     const ghostRing = [];
 
     const getRide = () => RIDES.find(r => r.key === currentRideKey);
     const getFps = () => parseInt(document.getElementById('fpsSel').value, 10) || 24;
-    const isRideReady = key => key === 'A' ? knivesItems.length >= 2 : Boolean(rideInputs[key]);
+    const isRideReady = key => key === 'A' ? knivesItems.length >= 2 : (key === 'L' ? true : Boolean(rideInputs[key]));
+    const isMasterFxActive = () =>
+      masterFX.aspect !== 'orig' || masterFX.duotone !== 'off' || masterFX.decay > 0 ||
+      masterFX.bpm > 0 || Boolean(masterFX.subText.trim());
+
+    const ensureSize = (c, w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
 
     const rng32 = seed => {
       let a = seed >>> 0;
@@ -467,36 +694,78 @@
       };
     };
 
+    const getMediaDims = item => {
+      if (!item || !item.el) return [0, 0];
+      return item.type === 'video'
+        ? [item.el.videoWidth || 0, item.el.videoHeight || 0]
+        : [item.el.naturalWidth || 0, item.el.naturalHeight || 0];
+    };
+
     function drawCover(tCtx, item, w, h) {
-      if (!item) { tCtx.fillStyle = '#000'; tCtx.fillRect(0, 0, w, h); return; }
-      const vw = item.type === 'video' ? (item.el.videoWidth || w) : (item.el.naturalWidth || w);
-      const vh = item.type === 'video' ? (item.el.videoHeight || h) : (item.el.naturalHeight || h);
+      tCtx.fillStyle = '#000';
+      tCtx.fillRect(0, 0, w, h);
+      if (!item) return;
+      const [vw, vh] = getMediaDims(item);
+      if (!vw || !vh) return;
       const sc = Math.max(w / vw, h / vh);
-      tCtx.fillStyle = '#000'; tCtx.fillRect(0, 0, w, h);
+      tCtx.drawImage(item.el, (w - vw * sc) / 2, (h - vh * sc) / 2, vw * sc, vh * sc);
+    }
+
+    function drawContain(tCtx, item, w, h, maxFrac = 0.72) {
+      if (!item) return;
+      const [vw, vh] = getMediaDims(item);
+      if (!vw || !vh) return;
+      const sc = Math.min((w * maxFrac) / vw, (h * maxFrac) / vh);
       tCtx.drawImage(item.el, (w - vw * sc) / 2, (h - vh * sc) / 2, vw * sc, vh * sc);
     }
 
     function seekVid(vid, t) {
       return new Promise(res => {
-        const c = Math.min(t, Math.max(0, (vid.duration || 1) - 0.04));
-        if (Math.abs(vid.currentTime - c) < 0.03 && vid.readyState >= 2) { res(); return; }
+        const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration : 1;
+        const c = dur > 0.08 ? (t % dur) : 0;
+        if (Math.abs(vid.currentTime - c) < 0.025 && vid.readyState >= 2) { res(); return; }
         let done = false;
         const fin = () => { if (!done) { done = true; clearTimeout(tm); vid.removeEventListener('seeked', fin); res(); } };
-        const tm = setTimeout(fin, 90);
+        const tm = setTimeout(fin, 110);
         vid.addEventListener('seeked', fin, { once: true });
-        vid.currentTime = c;
+        vid.currentTime = Math.min(c, Math.max(0, dur - 0.04));
       });
     }
 
+    function showCanvasView() {
+      document.getElementById('exportModal').classList.remove('show');
+      const vid = document.getElementById('resultVideo');
+      vid.pause();
+      vid.style.display = 'none';
+      canvas.style.display = 'block';
+    }
+
+    function getActiveBaseItem() {
+      return currentRideKey === 'A' ? (knivesItems[0] || null) : (rideInputs[currentRideKey] || null);
+    }
+
     function updateSize(item) {
-      if (!item) return;
       const maxDim = parseInt(document.getElementById('resSel').value, 10) || 480;
-      const vw = item.type === 'video' ? (item.el.videoWidth || 360) : (item.el.naturalWidth || 360);
-      const vh = item.type === 'video' ? (item.el.videoHeight || 640) : (item.el.naturalHeight || 640);
-      const sc = Math.min(1, maxDim / Math.max(vw, vh));
-      canvas.width = Math.max(2, Math.round((vw * sc) / 2) * 2);
-      canvas.height = Math.max(2, Math.round((vh * sc) / 2) * 2);
-      srcC.width = canvas.width; srcC.height = canvas.height;
+      let w = maxDim, h = maxDim;
+      if (masterFX.aspect === '1:1') {
+        w = maxDim; h = maxDim;
+      } else if (masterFX.aspect === '9:16') {
+        h = maxDim; w = Math.round((maxDim * 9) / 16);
+      } else if (masterFX.aspect === '16:9') {
+        w = maxDim; h = Math.round((maxDim * 9) / 16);
+      } else if (item) {
+        const [vw, vh] = getMediaDims(item);
+        const rw = vw || 360, rh = vh || 640;
+        const sc = Math.min(1, maxDim / Math.max(rw, rh));
+        w = Math.round(rw * sc);
+        h = Math.round(rh * sc);
+      } else {
+        w = maxDim; h = maxDim;
+      }
+      w = Math.max(2, Math.round(w / 2) * 2);
+      h = Math.max(2, Math.round(h / 2) * 2);
+      ensureSize(canvas, w, h);
+      ensureSize(srcC, w, h);
     }
 
     async function makeThumb(item) {
@@ -528,7 +797,317 @@
       return item;
     }
 
-    async function renderRideFrame(ride, f, tot, fps, fastExport = false) {
+    function applyScanlines(tCtx, w, h, strength01) {
+      if (strength01 <= 0.01) return;
+      const alpha = Math.min(0.7, strength01 * 0.55);
+      tCtx.fillStyle = `rgba(0,0,0,${alpha.toFixed(3)})`;
+      for (let y = 0; y < h; y += 3) tCtx.fillRect(0, y, w, 1);
+    }
+
+    function applyVignette(tCtx, w, h, strength01) {
+      if (strength01 <= 0.01) return;
+      const rg = tCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.24, w / 2, h / 2, Math.hypot(w, h) * 0.58);
+      rg.addColorStop(0, 'rgba(0,0,0,0)');
+      rg.addColorStop(1, `rgba(0,0,0,${Math.min(0.92, strength01 * 0.85).toFixed(3)})`);
+      tCtx.fillStyle = rg;
+      tCtx.fillRect(0, 0, w, h);
+    }
+
+    function applySignalPass(tCtx, w, h, { rgb = 0, jitter = 0, scan = 0, vignette = 0, duotone = 'off', f = 0 }) {
+      const needPix = rgb > 0 || duotone !== 'off';
+      if (needPix) {
+        ensureSize(fxC, w, h);
+        fxX.drawImage(tCtx.canvas, 0, 0);
+        const srcImg = fxX.getImageData(0, 0, w, h);
+        const dstImg = fxX.createImageData(w, h);
+        const s = srcImg.data, d = dstImg.data;
+        const shift = Math.round(rgb);
+        const DUO = {
+          cyan:    [0, 232, 255],
+          magenta: [255, 42, 168],
+          lime:    [80, 255, 110],
+          amber:   [255, 180, 30],
+          mono:    [235, 240, 248]
+        };
+        const pal = DUO[duotone] || null;
+        for (let y = 0; y < h; y++) {
+          const rowBase = y * w * 4;
+          for (let x = 0; x < w; x++) {
+            const idx = rowBase + x * 4;
+            let r, g, b;
+            if (shift > 0) {
+              const rx = Math.min(w - 1, Math.max(0, x - shift));
+              const bx = Math.min(w - 1, Math.max(0, x + shift));
+              r = s[rowBase + rx * 4];
+              g = s[idx + 1];
+              b = s[rowBase + bx * 4 + 2];
+            } else {
+              r = s[idx]; g = s[idx + 1]; b = s[idx + 2];
+            }
+            if (pal) {
+              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              const hi = lum > 0.72 ? (lum - 0.72) / 0.28 : 0;
+              const mid = Math.min(1, lum * 1.25);
+              r = Math.min(255, pal[0] * mid + 255 * hi * 0.85);
+              g = Math.min(255, pal[1] * mid + 255 * hi * 0.85);
+              b = Math.min(255, pal[2] * mid + 255 * hi * 0.85);
+            }
+            d[idx] = r; d[idx + 1] = g; d[idx + 2] = b; d[idx + 3] = 255;
+          }
+        }
+        fxX.putImageData(dstImg, 0, 0);
+        tCtx.drawImage(fxC, 0, 0);
+      }
+      if (jitter > 0) {
+        ensureSize(fxC, w, h);
+        fxX.drawImage(tCtx.canvas, 0, 0);
+        const rng = rng32(9001 + f * 3571);
+        const bands = Math.min(14, 3 + Math.floor(jitter / 3));
+        for (let i = 0; i < bands; i++) {
+          if (rng() > 0.55) continue;
+          const sy = Math.floor(rng() * h);
+          const sh = Math.max(2, Math.floor(rng() * Math.max(6, h * 0.08)));
+          const dx = Math.round((rng() - 0.5) * jitter * 2.2);
+          tCtx.drawImage(fxC, 0, sy, w, Math.min(sh, h - sy), dx, sy, w, Math.min(sh, h - sy));
+        }
+      }
+      applyScanlines(tCtx, w, h, scan / 100);
+      applyVignette(tCtx, w, h, vignette / 100);
+    }
+
+    function drawOrbitBg(tCtx, bgType, w, h, f, hue) {
+      tCtx.fillStyle = bgType === 'horizon' ? '#070912' : '#03050a';
+      tCtx.fillRect(0, 0, w, h);
+      const rg = tCtx.createRadialGradient(w / 2, h / 2, w * 0.05, w / 2, h / 2, Math.hypot(w, h) * 0.65);
+      rg.addColorStop(0, `hsla(${hue}, 85%, 22%, 0.45)`);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      tCtx.fillStyle = rg; tCtx.fillRect(0, 0, w, h);
+
+      if (bgType === 'space') {
+        const rng = rng32(1337);
+        const cx = w / 2, cy = h / 2;
+        tCtx.fillStyle = '#fff';
+        for (let i = 0; i < 110; i++) {
+          const ang = rng() * Math.PI * 2;
+          const base = rng();
+          const d = ((base + f * 0.012) % 1);
+          const rad = d * d * Math.hypot(cx, cy) * 1.1;
+          const sx = cx + Math.cos(ang) * rad;
+          const sy = cy + Math.sin(ang) * rad;
+          const sz = 0.8 + d * 2.2;
+          tCtx.globalAlpha = 0.15 + d * 0.85;
+          tCtx.fillRect(sx, sy, sz, sz);
+        }
+        tCtx.globalAlpha = 1;
+
+        // ワイヤーフレーム地球（下部中央）
+        const er = Math.min(w, h) * 0.56, ecx = w / 2, ecy = h * 0.96;
+        tCtx.save();
+        tCtx.strokeStyle = `hsla(${hue}, 90%, 62%, 0.42)`;
+        tCtx.lineWidth = 1.2;
+        tCtx.beginPath(); tCtx.arc(ecx, ecy, er, 0, Math.PI * 2); tCtx.stroke();
+        for (let i = -3; i <= 3; i++) {
+          const rx = Math.abs(er * Math.sin(((f * 0.025) + i * 0.45)));
+          tCtx.beginPath();
+          tCtx.ellipse(ecx, ecy, Math.max(2, rx), er, 0, 0, Math.PI * 2);
+          tCtx.stroke();
+        }
+        for (let j = -2; j <= 2; j++) {
+          const yOff = j * (er * 0.3);
+          const lw = Math.sqrt(Math.max(0, er * er - yOff * yOff));
+          tCtx.beginPath(); tCtx.moveTo(ecx - lw, ecy + yOff); tCtx.lineTo(ecx + lw, ecy + yOff); tCtx.stroke();
+        }
+        tCtx.restore();
+      } else if (bgType === 'grid') {
+        const hy = h * 0.54;
+        tCtx.save();
+        tCtx.strokeStyle = `hsla(${hue}, 100%, 60%, 0.48)`;
+        tCtx.lineWidth = 1;
+        for (let i = -10; i <= 10; i++) {
+          tCtx.beginPath(); tCtx.moveTo(w / 2 + i * (w * 0.03), hy); tCtx.lineTo(w / 2 + i * (w * 0.22), h); tCtx.stroke();
+        }
+        for (let j = 0; j < 12; j++) {
+          const z = ((j + (f * 0.14)) % 12) / 12;
+          const y = hy + z * z * (h - hy);
+          tCtx.globalAlpha = 0.15 + z * 0.85;
+          tCtx.beginPath(); tCtx.moveTo(0, y); tCtx.lineTo(w, y); tCtx.stroke();
+        }
+        tCtx.restore();
+      } else {
+        const rng = rng32(420);
+        tCtx.fillStyle = '#fff';
+        for (let i = 0; i < 80; i++) {
+          tCtx.globalAlpha = 0.2 + 0.8 * Math.abs(Math.sin(f * 0.09 + i));
+          tCtx.fillRect(rng() * w, rng() * h * 0.65, 1.8, 1.8);
+        }
+        tCtx.globalAlpha = 1;
+        // 雪山シルエット
+        const layers = [
+          [0.62, 0.14, `hsla(${hue}, 38%, 18%, 0.9)`, 0.004],
+          [0.72, 0.11, `hsla(${hue}, 42%, 11%, 0.95)`, 0.008]
+        ];
+        layers.forEach(([base, amp, col, spd], li) => {
+          tCtx.fillStyle = col;
+          tCtx.beginPath(); tCtx.moveTo(0, h);
+          for (let x = 0; x <= w; x += Math.max(8, w / 36)) {
+            const p = x * 0.018 + f * spd * 15 + li * 3;
+            const y = h * base - Math.abs(Math.sin(p) * 0.6 + Math.sin(p * 2.3) * 0.4) * h * amp;
+            tCtx.lineTo(x, y);
+          }
+          tCtx.lineTo(w, h); tCtx.closePath(); tCtx.fill();
+        });
+      }
+    }
+
+    function drawHaloShape(tCtx, shape, cx, cy, rad, hue, angle) {
+      tCtx.save();
+      tCtx.translate(cx, cy);
+      tCtx.rotate(angle);
+      const stroke = `hsl(${hue}, 100%, 66%)`;
+      tCtx.strokeStyle = stroke;
+      tCtx.fillStyle = stroke;
+      tCtx.lineWidth = Math.max(2.5, rad * 0.04);
+
+      if (shape === 'star') {
+        tCtx.beginPath();
+        const pts = 12;
+        for (let i = 0; i < pts * 2; i++) {
+          const r = i % 2 === 0 ? rad : rad * 0.56;
+          const a = (i * Math.PI) / pts;
+          if (i === 0) tCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else tCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        tCtx.closePath(); tCtx.stroke();
+        tCtx.beginPath(); tCtx.arc(0, 0, rad * 0.44, 0, Math.PI * 2); tCtx.stroke();
+      } else if (shape === 'poly') {
+        for (let k = 0; k < 2; k++) {
+          tCtx.save(); tCtx.rotate((k * Math.PI) / 6);
+          tCtx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3;
+            const r = k === 0 ? rad * 0.94 : rad * 0.68;
+            if (i === 0) tCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else tCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          tCtx.closePath(); tCtx.stroke();
+          tCtx.restore();
+        }
+        tCtx.beginPath(); tCtx.arc(0, 0, rad * 0.34, 0, Math.PI * 2); tCtx.stroke();
+      } else if (shape === 'ring') {
+        [0.98, 0.78, 0.58].forEach((m, i) => {
+          tCtx.save();
+          if (i === 1) tCtx.setLineDash([rad * 0.14, rad * 0.08]);
+          tCtx.beginPath(); tCtx.arc(0, 0, rad * m, 0, Math.PI * 2); tCtx.stroke();
+          tCtx.restore();
+        });
+        tCtx.beginPath(); tCtx.arc(0, rad * 0.98, rad * 0.06, 0, Math.PI * 2); tCtx.fill();
+      } else {
+        for (let i = 0; i < 8; i++) {
+          tCtx.save(); tCtx.rotate((i * Math.PI) / 4);
+          tCtx.beginPath(); tCtx.moveTo(0, rad * 0.25); tCtx.lineTo(0, rad * (i % 2 === 0 ? 1.05 : 0.78)); tCtx.stroke();
+          tCtx.restore();
+        }
+        tCtx.beginPath(); tCtx.arc(0, 0, rad * 0.68, 0, Math.PI * 2); tCtx.stroke();
+      }
+      tCtx.restore();
+    }
+
+    function drawSubtitle(tCtx, w, h, text, pos, f, fps) {
+      if (!text || !text.trim()) return;
+      const tokens = text.trim().split(/\s+/).map(raw => {
+        const m = raw.match(/^\*(.+)\*(.*)$/);
+        if (m) return { word: m[1] + (m[2] || ''), accent: true };
+        return { word: raw.replace(/\*/g, ''), accent: false };
+      });
+      const fontSize = Math.max(18, Math.round(Math.min(w, h) * 0.072));
+      tCtx.save();
+      tCtx.font = `900 ${fontSize}px "Noto Sans JP", system-ui, sans-serif`;
+      tCtx.textBaseline = 'middle';
+      const spaceW = tCtx.measureText(' ').width;
+      const lines = [[]];
+      let lineW = 0;
+      const maxW = w * 0.88;
+      for (const tk of tokens) {
+        const tw = tCtx.measureText(tk.word).width;
+        if (lines[lines.length - 1].length > 0 && lineW + spaceW + tw > maxW) {
+          lines.push([]); lineW = 0;
+        }
+        lines[lines.length - 1].push({ ...tk, tw });
+        lineW += (lines[lines.length - 1].length > 1 ? spaceW : 0) + tw;
+      }
+      const lineH = fontSize * 1.24;
+      const baseY = pos === 'center'
+        ? h / 2 - ((lines.length - 1) * lineH) / 2
+        : h - h * 0.14 - (lines.length - 1) * lineH;
+      const pulse = 1 + Math.sin((f / fps) * 14) * 0.05;
+
+      lines.forEach((line, li) => {
+        const total = line.reduce((a, b, idx) => a + b.tw + (idx ? spaceW : 0), 0);
+        let curX = (w - total) / 2;
+        const y = baseY + li * lineH;
+        line.forEach(tk => {
+          tCtx.save();
+          tCtx.translate(curX + tk.tw / 2, y);
+          if (tk.accent) tCtx.scale(pulse, pulse);
+          tCtx.textAlign = 'center';
+          tCtx.lineJoin = 'round';
+          tCtx.lineWidth = Math.max(4, fontSize * 0.22);
+          tCtx.strokeStyle = '#000';
+          tCtx.strokeText(tk.word, 0, 0);
+          tCtx.fillStyle = tk.accent ? '#00f59b' : '#ffffff';
+          tCtx.fillText(tk.word, 0, 0);
+          tCtx.restore();
+          curX += tk.tw + spaceW;
+        });
+      });
+      tCtx.restore();
+    }
+
+    function applyMasterFX(f, fps) {
+      const w = canvas.width, h = canvas.height;
+      if (masterFX.bpm > 0) {
+        const phase = ((f / fps) * (masterFX.bpm / 60)) % 1;
+        const kick = Math.pow(1 - phase, 4);
+        if (kick > 0.02) {
+          ensureSize(fxC, w, h);
+          fxX.drawImage(canvas, 0, 0);
+          const sc = 1 + kick * 0.08;
+          const jx = Math.sin(f * 31.7) * kick * 8;
+          const jy = Math.cos(f * 23.3) * kick * 6;
+          ctx.save();
+          ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+          ctx.translate(w / 2 + jx, h / 2 + jy);
+          ctx.scale(sc, sc);
+          ctx.drawImage(fxC, -w / 2, -h / 2, w, h);
+          ctx.restore();
+        }
+        if (masterFX.strobeInv === 'on' && phase < 0.09) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'difference';
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+      }
+
+      if (masterFX.decay > 0 || masterFX.duotone !== 'off') {
+        const d01 = masterFX.decay / 100;
+        applySignalPass(ctx, w, h, {
+          rgb: Math.round(d01 * 12),
+          jitter: Math.round(d01 * 18),
+          scan: d01 * 70,
+          vignette: d01 * 70,
+          duotone: masterFX.duotone,
+          f
+        });
+      }
+
+      if (masterFX.subText.trim()) {
+        drawSubtitle(ctx, w, h, masterFX.subText, masterFX.subPos, f, fps);
+      }
+    }
+
+    async function renderRideFrame(ride, f, tot, fps) {
       const p = ride.params;
       const w = canvas.width, h = canvas.height;
       const tNorm = tot <= 1 ? 0 : f / (tot - 1);
@@ -540,12 +1119,110 @@
         const chosen = p.pattern === 'random'
           ? knivesItems[Math.floor(rng32(777 + idx * 7919)() * knivesItems.length)]
           : (p.pattern === 'anchor' && idx % 2 === 0 ? knivesItems[0] : knivesItems[idx % knivesItems.length]);
-        if (chosen.type === 'video' && !fastExport) await seekVid(chosen.el, f / fps);
+        if (chosen.type === 'video') await seekVid(chosen.el, f / fps);
         drawCover(ctx, chosen, w, h);
+      } else if (ride.id === 'chrome') {
+        const item = rideInputs.L;
+        if (item) {
+          if (item.type === 'video') await seekVid(item.el, f / fps);
+          drawCover(srcX, item, w, h);
+          ctx.save();
+          ctx.filter = 'blur(8px) brightness(0.45)';
+          ctx.drawImage(srcC, -16, -16, w + 32, h + 32);
+          ctx.restore();
+        } else {
+          const bgG = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.hypot(w, h) * 0.6);
+          bgG.addColorStop(0, '#1f2633');
+          bgG.addColorStop(1, '#040508');
+          ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
+          // 背後パルスリング
+          ctx.save();
+          ctx.strokeStyle = p.metal === 'gold' ? 'rgba(255,200,70,0.22)' : p.metal === 'blood' ? 'rgba(255,40,70,0.25)' : 'rgba(0,229,255,0.22)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(w / 2, h / 2, Math.min(w, h) * (0.34 + Math.sin(f * 0.14) * 0.03), 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        const lines = (p.text || 'AI|SUPREMACY').split('|').map(x => x.trim()).filter(Boolean);
+        if (!lines.length) lines.push('AI');
+        const longest = lines.reduce((a, b) => a.length >= b.length ? a : b, '');
+        let fSize = Math.round(Math.min(w * 0.24, h * 0.28 / Math.max(1, lines.length * 0.65)));
+        ctx.font = `900 ${fSize}px "IBM Plex Mono", "Noto Sans JP", sans-serif`;
+        const measured = ctx.measureText(longest).width;
+        if (measured > w * 0.84 && measured > 0) fSize = Math.max(16, Math.floor(fSize * ((w * 0.84) / measured)));
+
+        const palettes = {
+          chrome: { stops: [[0,'#9ec6f5'],[0.24,'#ffffff'],[0.48,'#1b2130'],[0.53,'#c5d7ef'],[0.78,'#6a768d'],[1,'#eef6ff']], side: '#151c2b', glow: 'rgba(130,210,255,0.78)' },
+          gold:   { stops: [[0,'#fff0a6'],[0.28,'#ffbc26'],[0.5,'#4d2600'],[0.56,'#ffd86b'],[0.82,'#b86e00'],[1,'#fff3bd']], side: '#3d1e00', glow: 'rgba(255,190,40,0.82)' },
+          cyber:  { stops: [[0,'#e0ffff'],[0.3,'#00f5ff'],[0.5,'#041a2b'],[0.56,'#00f59b'],[0.85,'#0077b6'],[1,'#b8ffff']], side: '#041c2c', glow: 'rgba(0,245,255,0.85)' },
+          blood:  { stops: [[0,'#ffd2da'],[0.28,'#ff2a55'],[0.5,'#2b030c'],[0.56,'#ff667e'],[0.85,'#7a0019'],[1,'#ffbcc7']], side: '#2b030c', glow: 'rgba(255,42,85,0.85)' }
+        };
+        const pal = palettes[p.metal] || palettes.chrome;
+
+        let sc = 1, rot = 0, skX = 0, flash = 0;
+        if (p.motion === 'slam') {
+          const hit = Math.min(1, tNorm * 3.5);
+          sc = 1 + Math.pow(1 - hit, 3) * 1.1;
+          flash = hit > 0.72 && hit < 0.94 ? 0.28 : 0;
+          rot = Math.sin(f * 0.16) * 0.025;
+        } else if (p.motion === 'breathe') {
+          sc = 1 + Math.sin(f * 0.2) * 0.07;
+        } else if (p.motion === 'tilt') {
+          skX = Math.sin(f * 0.14) * 0.16;
+          rot = Math.cos(f * 0.14) * 0.04;
+        }
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.transform(1, 0, skX, 1, 0, 0);
+        ctx.rotate(rot);
+        ctx.scale(sc, sc);
+        ctx.font = `900 ${fSize}px "IBM Plex Mono", "Noto Sans JP", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        const lineH = fSize * 1.08;
+        const startY = -((lines.length - 1) * lineH) / 2;
+
+        // 背面グロー
+        if (p.glow > 0) {
+          ctx.shadowColor = pal.glow;
+          ctx.shadowBlur = (p.glow / 100) * Math.min(w, h) * 0.14;
+        }
+        // 押し出し立体側面
+        const ext = Math.max(0, Math.round(p.extrude));
+        ctx.fillStyle = pal.side;
+        for (let e = ext; e >= 1; e--) {
+          lines.forEach((ln, i) => ctx.fillText(ln, e * 1.1, startY + i * lineH + e * 1.35));
+        }
+        ctx.shadowBlur = 0;
+
+        // メタリックグラデーション表面
+        const totalH = Math.max(fSize, lines.length * lineH);
+        const mg = ctx.createLinearGradient(0, -totalH / 2, 0, totalH / 2);
+        pal.stops.forEach(([st, col]) => mg.addColorStop(st, col));
+        lines.forEach((ln, i) => {
+          const y = startY + i * lineH;
+          ctx.lineWidth = Math.max(3, fSize * 0.08);
+          ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+          ctx.strokeText(ln, 0, y);
+          ctx.lineWidth = Math.max(1.2, fSize * 0.024);
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.strokeText(ln, 0, y);
+          ctx.fillStyle = mg;
+          ctx.fillText(ln, 0, y);
+        });
+        ctx.restore();
+
+        if (flash > 0) {
+          ctx.fillStyle = `rgba(255,255,255,${flash})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        applyVignette(ctx, w, h, 0.52);
       } else {
         const item = rideInputs[currentRideKey];
         if (!item) return;
-        if (item.type === 'video' && !fastExport) await seekVid(item.el, f / fps);
+        if (item.type === 'video') await seekVid(item.el, f / fps);
 
         if (ride.id === 'rubik') {
           drawCover(srcX, item, w, h);
@@ -564,8 +1241,10 @@
             ctx.drawImage(srcC, (sIdx % n) * tw, Math.floor(sIdx / n) * th, tw, th, -tw / 2, -th / 2, tw, th); ctx.restore();
           }
         } else if (ride.id === 'ghost') {
-          const snap = document.createElement('canvas'); snap.width = w; snap.height = h; drawCover(snap.getContext('2d'), item, w, h);
-          ghostRing.unshift(snap); if (ghostRing.length > 14) ghostRing.pop();
+          let snap = ghostRing.length >= 14 ? ghostRing.pop() : document.createElement('canvas');
+          ensureSize(snap, w, h);
+          drawCover(snap.getContext('2d'), item, w, h);
+          ghostRing.unshift(snap);
           ctx.fillStyle = '#08080a'; ctx.fillRect(0, 0, w, h);
           for (let l = p.layers - 1; l >= 0; l--) {
             const img = ghostRing[Math.min(ghostRing.length - 1, l)];
@@ -584,9 +1263,9 @@
           else if (p.dir === 'collapse') bs = Math.max(1, Math.round(1 + (maxB - 1) * Math.pow(tNorm, 1.8)));
           else { const r = Math.abs((Math.sin(f * 12.9898 + 78.233) * 43758.5453) % 1); bs = r > 0.7 ? 1 : r > 0.45 ? Math.max(2, Math.round(maxB * 0.4)) : maxB; }
           const sw = Math.max(2, Math.round(w / bs)), sh = Math.max(2, Math.round(h / bs));
-          smC.width = sw; smC.height = sh; smX.imageSmoothingEnabled = false; drawCover(smX, item, sw, sh);
+          ensureSize(smC, sw, sh); smX.imageSmoothingEnabled = false; drawCover(smX, item, sw, sh);
           if (p.levels < 16) {
-            const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / (p.levels - 1);
+            const id = smX.getImageData(0, 0, sw, sh), d = id.data, st = 255 / Math.max(1, p.levels - 1);
             for (let i = 0; i < d.length; i += 4) {
               d[i] = Math.round(Math.round(d[i] / st) * st);
               d[i + 1] = Math.round(Math.round(d[i + 1] / st) * st);
@@ -622,29 +1301,255 @@
             ctx.translate(cx, cy); ctx.rotate(isCore ? 0 : dir * f * sp); ctx.scale(sc, sc);
             ctx.drawImage(srcC, -cx, -cy, w, h); ctx.restore();
           }
+        } else if (ride.id === 'edge') {
+          // G: Sensor Edge（Sobel 3x3 輪郭検出）
+          const ew = Math.min(w, 320);
+          const eh = Math.max(2, Math.round((ew * h) / w));
+          ensureSize(smC, ew, eh);
+          drawCover(smX, item, ew, eh);
+          const id = smX.getImageData(0, 0, ew, eh);
+          const src = id.data;
+          const lum = new Float32Array(ew * eh);
+          for (let i = 0, j = 0; i < src.length; i += 4, j++) {
+            lum[j] = 0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2];
+          }
+          const out = smX.createImageData(ew, eh);
+          const od = out.data;
+          const PAL = {
+            nightvision: [72, 255, 110],
+            cyan:        [0, 238, 255],
+            magenta:     [255, 48, 172],
+            amber:       [255, 185, 36],
+            mono:        [240, 245, 255]
+          }[p.palette] || [72, 255, 110];
+          const thr = p.thresh, gn = p.gain;
+          for (let y = 1; y < eh - 1; y++) {
+            for (let x = 1; x < ew - 1; x++) {
+              const p00 = lum[(y - 1) * ew + (x - 1)], p01 = lum[(y - 1) * ew + x], p02 = lum[(y - 1) * ew + (x + 1)];
+              const p10 = lum[y * ew + (x - 1)],                                   p12 = lum[y * ew + (x + 1)];
+              const p20 = lum[(y + 1) * ew + (x - 1)], p21 = lum[(y + 1) * ew + x], p22 = lum[(y + 1) * ew + (x + 1)];
+              const gx = -p00 + p02 - 2 * p10 + 2 * p12 - p20 + p22;
+              const gy = -p00 - 2 * p01 - p02 + p20 + 2 * p21 + p22;
+              const mag = Math.hypot(gx, gy);
+              const idx = (y * ew + x) * 4;
+              if (mag > thr) {
+                const v = Math.min(1, ((mag - thr) / 160) * gn);
+                od[idx]     = Math.min(255, PAL[0] * v + (v > 0.75 ? 90 : 0));
+                od[idx + 1] = Math.min(255, PAL[1] * v + (v > 0.75 ? 90 : 0));
+                od[idx + 2] = Math.min(255, PAL[2] * v + (v > 0.75 ? 90 : 0));
+              } else {
+                od[idx] = 0; od[idx + 1] = 0; od[idx + 2] = 0;
+              }
+              od[idx + 3] = 255;
+            }
+          }
+          smX.putImageData(out, 0, 0);
+          ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+          if (p.blend > 0) {
+            drawCover(srcX, item, w, h);
+            ctx.save(); ctx.globalAlpha = (p.blend / 100) * 0.65;
+            ctx.drawImage(srcC, 0, 0, w, h); ctx.restore();
+            ctx.save(); ctx.globalCompositeOperation = 'lighter';
+            ctx.drawImage(smC, 0, 0, ew, eh, 0, 0, w, h); ctx.restore();
+          } else {
+            ctx.drawImage(smC, 0, 0, ew, eh, 0, 0, w, h);
+          }
+          applyScanlines(ctx, w, h, p.scanline / 100);
+          applyVignette(ctx, w, h, 0.45);
+        } else if (ride.id === 'halo') {
+          // H: Halo Forge（オービットBG + 回転光背 + 縮小拡大ブルーム + 被写体マスク）
+          drawOrbitBg(ctx, p.bg, w, h, f, p.hue);
+          const angle = (f / fps) * ((p.spin * Math.PI) / 180);
+          const rad = Math.min(w, h) * 0.42;
+
+          // 発光体レイヤーを描画
+          ensureSize(tmpC, w, h);
+          tmpX.clearRect(0, 0, w, h);
+          if (haloLogoItem) {
+            tmpX.save(); tmpX.translate(w / 2, h / 2); tmpX.rotate(angle); tmpX.translate(-w / 2, -h / 2);
+            drawContain(tmpX, haloLogoItem, w, h, 0.72);
+            tmpX.restore();
+          } else {
+            drawHaloShape(tmpX, p.haloShape, w / 2, h / 2, rad, p.hue, angle);
+          }
+
+          // iOS Safari完全互換の縮小→拡大多重ブルーム
+          if (p.glow > 0) {
+            const gAlpha = (p.glow / 100) * 0.85;
+            [[0.12, gAlpha * 0.9], [0.24, gAlpha * 0.75]].forEach(([scale, al]) => {
+              const gw = Math.max(8, Math.round(w * scale)), gh = Math.max(8, Math.round(h * scale));
+              ensureSize(glowC, gw, gh);
+              glowX.clearRect(0, 0, gw, gh);
+              glowX.drawImage(tmpC, 0, 0, w, h, 0, 0, gw, gh);
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.globalAlpha = al;
+              ctx.drawImage(glowC, 0, 0, gw, gh, 0, 0, w, h);
+              ctx.restore();
+            });
+          }
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.drawImage(tmpC, 0, 0);
+          ctx.restore();
+
+          // 被写体マスク合成
+          ensureSize(fgC, w, h);
+          fgX.globalCompositeOperation = 'source-over';
+          fgX.clearRect(0, 0, w, h);
+          drawCover(fgX, item, w, h);
+
+          if (p.mask === 'radial') {
+            fgX.globalCompositeOperation = 'destination-in';
+            const mg = fgX.createRadialGradient(w / 2, h * 0.5, Math.min(w, h) * 0.14, w / 2, h * 0.5, Math.min(w, h) * 0.44);
+            mg.addColorStop(0, 'rgba(255,255,255,1)');
+            mg.addColorStop(0.75, 'rgba(255,255,255,0.92)');
+            mg.addColorStop(1, 'rgba(255,255,255,0)');
+            fgX.fillStyle = mg;
+            fgX.fillRect(0, 0, w, h);
+            fgX.globalCompositeOperation = 'source-over';
+          } else if (p.mask === 'darkkey' || p.mask === 'lumakey') {
+            const fd = fgX.getImageData(0, 0, w, h);
+            const d = fd.data;
+            const isDark = p.mask === 'darkkey';
+            for (let i = 0; i < d.length; i += 4) {
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (isDark) d[i + 3] = lum < 36 ? 0 : lum < 85 ? Math.round(((lum - 36) / 49) * 255) : 255;
+              else d[i + 3] = lum > 224 ? 0 : lum > 175 ? Math.round(((224 - lum) / 49) * 255) : 255;
+            }
+            fgX.putImageData(fd, 0, 0);
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.mask === 'full' ? 0.8 : 1;
+          ctx.drawImage(fgC, 0, 0);
+          ctx.restore();
+
+          // ライトラップ風色光オーバーレイ
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const lr = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.22, w / 2, h / 2, Math.hypot(w, h) * 0.56);
+          lr.addColorStop(0, `hsla(${p.hue}, 100%, 60%, 0)`);
+          lr.addColorStop(1, `hsla(${p.hue}, 100%, 60%, ${Math.min(0.45, (p.glow / 100) * 0.36).toFixed(3)})`);
+          ctx.fillStyle = lr; ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+          applyVignette(ctx, w, h, 0.45);
+        } else if (ride.id === 'whip') {
+          // I: BPM Whip（BPM同期ズームブラー＆方向性ウィップ）
+          drawCover(srcX, item, w, h);
+          const phase = ((f / fps) * (p.bpm / 60)) % 1;
+          const kick = Math.pow(1 - phase, 3.2);
+          const blurAmt = (p.blur / 100) * kick;
+          const baseScale = 1 + kick * p.punch;
+
+          ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+          const passes = 7;
+          for (let i = 0; i < passes; i++) {
+            const frac = i / (passes - 1);
+            const alpha = i === 0 ? 1 : 0.22;
+            let sx = 0, sy = 0, sc = baseScale;
+            if (p.mode === 'zoom' || p.mode === 'combo') sc = baseScale + frac * blurAmt * 0.38;
+            if (p.mode === 'whipX' || p.mode === 'combo') sx = (frac - 0.5) * blurAmt * w * 0.28 * Math.sin(f * 1.9);
+            if (p.mode === 'whipY') sy = (frac - 0.5) * blurAmt * h * 0.28 * Math.cos(f * 1.7);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(w / 2 + sx, h / 2 + sy);
+            ctx.scale(sc, sc);
+            ctx.drawImage(srcC, -w / 2, -h / 2, w, h);
+            ctx.restore();
+          }
+          if (p.invert === 'on' && phase < 0.085) {
+            ctx.save(); ctx.globalCompositeOperation = 'difference';
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.restore();
+          }
+          applyVignette(ctx, w, h, 0.28 + kick * 0.35);
+        } else if (ride.id === 'decay') {
+          // J: Signal Decay
+          drawCover(ctx, item, w, h);
+          applySignalPass(ctx, w, h, { rgb: p.rgb, jitter: p.jitter, scan: p.scan, vignette: p.vignette, f });
+        } else if (ride.id === 'mosh') {
+          // K: Pseudo Mosh（確定論的データモッシュ）
+          drawCover(srcX, item, w, h);
+          ensureSize(moshC, w, h);
+          ensureSize(tmpC, w, h);
+          if (f === 0 || f < lastMoshFrame || f - lastMoshFrame > 3) {
+            moshX.drawImage(srcC, 0, 0);
+          } else {
+            tmpX.drawImage(moshC, 0, 0);
+            moshX.save();
+            const dr = p.drift;
+            if (p.flow === 'melt') moshX.drawImage(tmpC, 0, dr);
+            else if (p.flow === 'windR') moshX.drawImage(tmpC, dr, 0);
+            else if (p.flow === 'windL') moshX.drawImage(tmpC, -dr, 0);
+            else if (p.flow === 'swirl') {
+              moshX.translate(w / 2, h / 2); moshX.rotate(dr * 0.008); moshX.scale(1.02, 1.02);
+              moshX.drawImage(tmpC, -w / 2, -h / 2);
+            } else {
+              const sc = 1 + dr * 0.004;
+              moshX.translate(w / 2, h / 2); moshX.scale(sc, sc);
+              moshX.drawImage(tmpC, -w / 2, -h / 2);
+            }
+            moshX.restore();
+
+            // ブロック単位＋輝度しきい値で新フレームの断片を上書き
+            const rng = rng32(5150 + f * 997);
+            const blk = Math.max(8, p.block);
+            const refreshProb = Math.max(0.12, 1 - p.decay);
+            for (let by = 0; by < h; by += blk) {
+              for (let bx = 0; bx < w; bx += blk) {
+                const keep = rng();
+                if (keep < refreshProb) {
+                  moshX.drawImage(srcC, bx, by, blk, blk, bx, by, blk, blk);
+                }
+              }
+            }
+            // 高コントラスト部を残像側に薄く重ねて制御
+            if (p.threshold < 180) {
+              moshX.save();
+              moshX.globalAlpha = Math.max(0.08, (180 - p.threshold) / 360);
+              moshX.drawImage(srcC, 0, 0);
+              moshX.restore();
+            }
+          }
+          lastMoshFrame = f;
+          ctx.drawImage(moshC, 0, 0);
         }
       }
 
-      document.getElementById('hudFrame').textContent = `${f + 1} / ${tot}コマ`;
+      // 全施設共通の後段直列エフェクター
+      applyMasterFX(f, fps);
+
+      document.getElementById('hudFrame').textContent = TXT[lang].frameUnit(f + 1, tot);
       document.getElementById('hudTime').textContent = `${(f / fps).toFixed(1)}s / ${p.dur.toFixed(1)}s`;
       const sl = document.getElementById('scrubSlider');
       sl.max = String(Math.max(1, tot - 1));
       sl.value = String(f);
     }
 
+    function previewCurrentFrame() {
+      if (!isRideReady(currentRideKey)) return;
+      const ride = getRide(), fps = getFps();
+      const tot = Math.max(1, Math.round(ride.params.dur * fps));
+      if (frame >= tot) frame = 0;
+      renderRideFrame(ride, frame, tot, fps);
+    }
+
     function sendStashEntryToRide(entry, targetKey) {
-      const img = new Image(); img.src = entry.thumb;
+      const img = new Image();
       img.onload = () => {
         const nextRoute = `${entry.route}→${targetKey}`;
         const item = { type: 'image', el: img, name: `${targetKey}.jpg`, route: nextRoute, thumb: entry.thumb };
         if (targetKey === 'A') knivesItems.push(item);
         else rideInputs[targetKey] = item;
         currentRideKey = targetKey;
+        showCanvasView();
         updateSize(item);
+        lastMoshFrame = -999;
         renderUI();
-        if (isRideReady(targetKey)) renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * getFps())), getFps());
+        if (isRideReady(targetKey)) previewCurrentFrame();
         document.getElementById('msgPill').textContent = nextRoute;
       };
+      img.src = entry.thumb;
     }
 
     function renderUI() {
@@ -670,22 +1575,35 @@
       document.getElementById('tabStash').textContent = t.tabStash(stash.length);
       document.getElementById('tabInfo').textContent = t.tabInfo;
       document.getElementById('infoBadge').textContent = t.infoBadge;
-      document.getElementById('infoText').textContent = t.info;
+      document.getElementById('masterFxTitle').textContent = t.masterFxTitle;
       document.getElementById('footerCredit').innerHTML = t.credit;
+
+      const fxOn = isMasterFxActive();
+      const fxBadge = document.getElementById('masterFxBadge');
+      fxBadge.textContent = fxOn ? 'ON' : 'OFF';
+      fxBadge.classList.toggle('active', fxOn);
+      document.getElementById('hudFx').style.display = fxOn ? 'inline-block' : 'none';
+
+      const infoEl = document.getElementById('infoText');
+      infoEl.innerHTML = t.infoItems.map(([k, v]) => `<div><strong>${escHtml(k)}</strong> — ${escHtml(v)}</div>`).join('');
 
       const parkMap = document.getElementById('parkMap'); parkMap.innerHTML = '';
       RIDES.forEach(r => {
         const ready = isRideReady(r.key);
-        const pathTxt = r.key === 'A' ? `${knivesItems.length}/2+` : (rideInputs[r.key] ? (rideInputs[r.key].route === 'RAW' ? t.raw : rideInputs[r.key].route) : t.empty);
+        const pathTxt = r.key === 'A'
+          ? `${knivesItems.length}/2+`
+          : (rideInputs[r.key] ? (rideInputs[r.key].route === 'RAW' ? t.raw : rideInputs[r.key].route) : (r.key === 'L' ? t.auto : t.empty));
         const b = document.createElement('button');
-        b.className = `ride-btn ${r.key === currentRideKey ? 'active' : ''}`;
-        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${r[lang]}</span><span class="ride-path" style="color:${ready ? 'var(--accent)' : 'var(--muted)'};">${pathTxt}</span>`;
+        b.className = `ride-btn ${r.zone === 'new' ? 'new-zone' : ''} ${r.key === currentRideKey ? 'active' : ''}`;
+        b.innerHTML = `<span class="ride-key">${r.key}</span><span class="ride-name">${escHtml(r[lang])}</span><span class="ride-path" style="color:${ready ? (r.zone === 'new' ? 'var(--cyan)' : 'var(--accent)') : 'var(--muted)'};">${escHtml(pathTxt)}</span>`;
         b.addEventListener('click', () => {
-          playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0;
-          currentRideKey = r.key; renderUI();
+          playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0; lastMoshFrame = -999;
+          currentRideKey = r.key;
+          showCanvasView();
+          renderUI();
           if (isRideReady(r.key)) {
-            updateSize(r.key === 'A' ? knivesItems[0] : rideInputs[r.key]);
-            renderRideFrame(r, 0, Math.max(1, Math.round(r.params.dur * fps)), fps);
+            updateSize(getActiveBaseItem());
+            previewCurrentFrame();
           }
         });
         parkMap.appendChild(b);
@@ -695,7 +1613,9 @@
       const ready = isRideReady(currentRideKey);
       document.getElementById('rideTitle').textContent = `${ride.key} · ${ride[lang]}`;
       document.getElementById('hudRide').textContent = t.hudRide(ride.key);
-      document.getElementById('hudRoute').textContent = currentRideKey === 'A' ? `${knivesItems.length}枚` : (rideInputs[currentRideKey] ? (rideInputs[currentRideKey].route === 'RAW' ? t.raw : rideInputs[currentRideKey].route) : t.empty);
+      document.getElementById('hudRoute').textContent = currentRideKey === 'A'
+        ? `${knivesItems.length}`
+        : (rideInputs[currentRideKey] ? (rideInputs[currentRideKey].route === 'RAW' ? t.raw : rideInputs[currentRideKey].route) : (currentRideKey === 'L' ? t.auto : t.empty));
       document.getElementById('playBtn').disabled = !ready;
       document.getElementById('pauseBtn').disabled = playState !== 'playing';
       document.getElementById('stopBtn').disabled = !ready;
@@ -717,7 +1637,7 @@
         reelPool.forEach(item => {
           const tile = document.createElement('div');
           tile.className = `reel-tile ${item.picked ? 'picked' : ''}`;
-          tile.innerHTML = `<img src="${item.thumb}" alt="" /><div class="reel-badge">${item.name}</div>`;
+          tile.innerHTML = `<img src="${item.thumb}" alt="" /><div class="reel-badge">${escHtml(item.name)}</div>`;
           tile.addEventListener('click', () => { item.picked = !item.picked; renderUI(); });
           rGrid.appendChild(tile);
         });
@@ -725,8 +1645,8 @@
 
       const sel = document.getElementById('stashSourceSel');
       sel.innerHTML = stash.length
-        ? stash.map((s, i) => `<option value="${s.id}" ${s.id === activeStashId ? 'selected' : ''}>#${i + 1} ${s.route}</option>`).join('')
-        : `<option value="">${t.empty}</option>`;
+        ? stash.map((s, i) => `<option value="${s.id}" ${s.id === activeStashId ? 'selected' : ''}>#${i + 1} ${escHtml(s.route)}</option>`).join('')
+        : `<option value="">${escHtml(t.empty)}</option>`;
       document.getElementById('throwStashBtn').disabled = stash.length === 0;
 
       const kSec = document.getElementById('knivesSection');
@@ -738,27 +1658,114 @@
         const deck = document.getElementById('knivesDeck'); deck.innerHTML = '';
         knivesItems.forEach((it, idx) => {
           const card = document.createElement('div'); card.className = 'knife-card';
-          card.innerHTML = `<img class="knife-thumb" src="${it.thumb}" alt="" /><div class="knife-name">#${idx + 1} ${it.name}</div><button class="knife-rm">${t.remove}</button>`;
+          card.innerHTML = `<img class="knife-thumb" src="${it.thumb}" alt="" /><div class="knife-name">#${idx + 1} ${escHtml(it.name)}</div><button class="knife-rm">${escHtml(t.remove)}</button>`;
           card.querySelector('.knife-rm').addEventListener('click', () => { knivesItems.splice(idx, 1); renderUI(); });
           deck.appendChild(card);
         });
       }
 
+      const hSec = document.getElementById('haloSection');
+      hSec.style.display = currentRideKey === 'H' ? 'flex' : 'none';
+      if (currentRideKey === 'H') {
+        document.getElementById('lblHaloLogo').textContent = t.haloLogoBtn;
+        document.getElementById('haloLogoStashBtn').textContent = t.haloLogoStash;
+        document.getElementById('haloLogoStashBtn').disabled = stash.length === 0;
+        document.getElementById('haloLogoClearBtn').textContent = t.haloLogoClear;
+        document.getElementById('haloLogoClearBtn').disabled = !haloLogoItem;
+        document.getElementById('haloLogoState').textContent = haloLogoItem ? t.haloLogoSet(haloLogoItem.name) : t.haloLogoNone;
+      }
+
+      // 施設パラメータUI
       const ctrls = document.getElementById('rideControls'); ctrls.innerHTML = '';
       Object.entries(ride.params).forEach(([k, v]) => {
-        const row = document.createElement('div'); row.className = 'row';
-        if (typeof v === 'number') {
-          const max = k === 'dur' ? 8 : k === 'seed' ? 9999 : k === 'hold' ? 85 : k === 'spin' ? 180 : k === 'maxBlock' ? 64 : k === 'stretch' ? 0.5 : 24;
-          const step = k === 'dur' || k === 'curve' ? 0.5 : (k === 'decay' || k === 'stretch') ? 0.02 : 1;
-          row.innerHTML = `<div class="row-top"><span>${PARAM_LABELS[lang][k] || k}</span><strong>${v}</strong></div><input type="range" min="0.5" max="${max}" step="${step}" value="${v}" />`;
-          row.querySelector('input').addEventListener('input', e => { ride.params[k] = parseFloat(e.target.value); row.querySelector('strong').textContent = e.target.value; });
+        const meta = getParamMeta(ride.id, k);
+        const row = document.createElement('div');
+        row.className = `row ${meta.span2 ? 'span2' : ''}`;
+        const label = PARAM_LABELS[lang][k] || k;
+        if (meta.type === 'range') {
+          row.innerHTML = `<div class="row-top"><span>${escHtml(label)}</span><strong>${v}</strong></div><input type="range" min="${meta.min}" max="${meta.max}" step="${meta.step}" value="${v}" />`;
+          row.querySelector('input').addEventListener('input', e => {
+            ride.params[k] = parseFloat(e.target.value);
+            row.querySelector('strong').textContent = e.target.value;
+            if (playState !== 'playing') previewCurrentFrame();
+          });
+        } else if (meta.type === 'text') {
+          row.innerHTML = `<div class="row-top"><span>${escHtml(label)}</span></div><input type="text" class="ctrl" />`;
+          const inp = row.querySelector('input');
+          inp.value = v;
+          inp.addEventListener('input', e => {
+            ride.params[k] = e.target.value;
+            if (playState !== 'playing') previewCurrentFrame();
+          });
         } else {
-          const opts = k === 'tint' ? ['dreamcore', 'none'] : ['sequential', 'anchor', 'random', 'strobe', 'converge', 'collapse'];
-          row.innerHTML = `<div class="row-top"><span>${PARAM_LABELS[lang][k] || k}</span></div><select class="ctrl">${opts.map(o => `<option value="${o}" ${o === v ? 'selected' : ''}>${OPTION_LABELS[lang][o] || o}</option>`).join('')}</select>`;
-          row.querySelector('select').addEventListener('change', e => { ride.params[k] = e.target.value; });
+          row.innerHTML = `<div class="row-top"><span>${escHtml(label)}</span></div><select class="ctrl">${meta.opts.map(o => `<option value="${o}" ${o === v ? 'selected' : ''}>${escHtml(OPTION_LABELS[lang][o] || o)}</option>`).join('')}</select>`;
+          row.querySelector('select').addEventListener('change', e => {
+            ride.params[k] = e.target.value;
+            if (ride.id === 'decay' && k === 'preset' && DECAY_PRESETS[e.target.value]) {
+              Object.assign(ride.params, DECAY_PRESETS[e.target.value]);
+              renderUI();
+            }
+            if (playState !== 'playing') previewCurrentFrame();
+          });
         }
         ctrls.appendChild(row);
       });
+
+      // Master FX UI
+      const mBody = document.getElementById('masterFxBody');
+      if (!mBody.children.length || mBody.dataset.lang !== lang) {
+        mBody.dataset.lang = lang;
+        mBody.innerHTML = '';
+        const specs = [
+          { k: 'aspect', type: 'select', opts: ['orig', '1:1', '9:16', '16:9'], onChange: () => { updateSize(getActiveBaseItem()); } },
+          { k: 'duotone', type: 'select', opts: ['off', 'cyan', 'magenta', 'lime', 'amber', 'mono'] },
+          { k: 'decay', labelKey: 'masterDecay', type: 'range', min: 0, max: 100, step: 5 },
+          { k: 'bpm', labelKey: 'masterBpm', type: 'range', min: 0, max: 190, step: 5 },
+          { k: 'strobeInv', type: 'select', opts: ['off', 'on'] },
+          { k: 'subPos', type: 'select', opts: ['bottom', 'center'] },
+          { k: 'subText', type: 'text', span2: true }
+        ];
+        specs.forEach(sp => {
+          const row = document.createElement('div');
+          row.className = `row ${sp.span2 ? 'span2' : ''}`;
+          const lbl = PARAM_LABELS[lang][sp.labelKey || sp.k] || sp.k;
+          if (sp.type === 'range') {
+            row.innerHTML = `<div class="row-top"><span>${escHtml(lbl)}</span><strong data-mval="${sp.k}">${masterFX[sp.k]}</strong></div><input type="range" data-mfx="${sp.k}" min="${sp.min}" max="${sp.max}" step="${sp.step}" value="${masterFX[sp.k]}" />`;
+            row.querySelector('input').addEventListener('input', e => {
+              masterFX[sp.k] = parseFloat(e.target.value);
+              row.querySelector('strong').textContent = e.target.value;
+              const on = isMasterFxActive();
+              document.getElementById('masterFxBadge').textContent = on ? 'ON' : 'OFF';
+              document.getElementById('masterFxBadge').classList.toggle('active', on);
+              document.getElementById('hudFx').style.display = on ? 'inline-block' : 'none';
+              if (playState !== 'playing') previewCurrentFrame();
+            });
+          } else if (sp.type === 'text') {
+            row.innerHTML = `<div class="row-top"><span>${escHtml(lbl)}</span></div><input type="text" class="ctrl" data-mfx="${sp.k}" placeholder="We're *doing* it!" />`;
+            const inp = row.querySelector('input'); inp.value = masterFX[sp.k];
+            inp.addEventListener('input', e => {
+              masterFX[sp.k] = e.target.value;
+              const on = isMasterFxActive();
+              document.getElementById('masterFxBadge').textContent = on ? 'ON' : 'OFF';
+              document.getElementById('masterFxBadge').classList.toggle('active', on);
+              document.getElementById('hudFx').style.display = on ? 'inline-block' : 'none';
+              if (playState !== 'playing') previewCurrentFrame();
+            });
+          } else {
+            row.innerHTML = `<div class="row-top"><span>${escHtml(lbl)}</span></div><select class="ctrl" data-mfx="${sp.k}">${sp.opts.map(o => `<option value="${o}" ${o === masterFX[sp.k] ? 'selected' : ''}>${escHtml(OPTION_LABELS[lang][o] || o)}</option>`).join('')}</select>`;
+            row.querySelector('select').addEventListener('change', e => {
+              masterFX[sp.k] = e.target.value;
+              if (sp.onChange) sp.onChange();
+              const on = isMasterFxActive();
+              document.getElementById('masterFxBadge').textContent = on ? 'ON' : 'OFF';
+              document.getElementById('masterFxBadge').classList.toggle('active', on);
+              document.getElementById('hudFx').style.display = on ? 'inline-block' : 'none';
+              if (playState !== 'playing') previewCurrentFrame();
+            });
+          }
+          mBody.appendChild(row);
+        });
+      }
 
       const rTabs = document.getElementById('routeTabs'); rTabs.innerHTML = '';
       RIDES.forEach(r => {
@@ -771,17 +1778,17 @@
 
       const sList = document.getElementById('stashList'); sList.innerHTML = '';
       if (!stash.length) {
-        sList.innerHTML = `<div style="font-size:10px;color:var(--muted);">${t.stashEmpty}</div>`;
+        sList.innerHTML = `<div style="font-size:10px;color:var(--muted);">${escHtml(t.stashEmpty)}</div>`;
       } else {
         stash.forEach(entry => {
           const el = document.createElement('div');
           el.className = `stash-item ${entry.id === activeStashId ? 'current' : ''}`;
           el.innerHTML = `
             <img class="stash-thumb" src="${entry.thumb}" alt="" />
-            <div class="stash-route">${entry.route}</div>
+            <div class="stash-route">${escHtml(entry.route)}</div>
             <div class="stash-acts">
-              <button class="stash-mini" data-send="${entry.id}">${t.sendTo(routeTargetKey)}</button>
-              <a class="stash-mini dl" href="${entry.thumb}" download="stash_${entry.route}.jpg">${t.saveImg}</a>
+              <button class="stash-mini" data-send="${entry.id}">${escHtml(t.sendTo(routeTargetKey))}</button>
+              <a class="stash-mini dl" href="${entry.thumb}" download="stash_${escHtml(entry.route)}.jpg">${escHtml(t.saveImg)}</a>
             </div>
           `;
           el.querySelector(`[data-send="${entry.id}"]`).addEventListener('click', () => sendStashEntryToRide(entry, routeTargetKey));
@@ -789,6 +1796,16 @@
         });
       }
     }
+
+    document.getElementById('masterFxResetBtn').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      Object.assign(masterFX, { aspect: 'orig', duotone: 'off', decay: 0, bpm: 0, strobeInv: 'off', subText: '', subPos: 'bottom' });
+      document.getElementById('masterFxBody').dataset.lang = '';
+      updateSize(getActiveBaseItem());
+      renderUI();
+      if (isRideReady(currentRideKey)) previewCurrentFrame();
+      document.getElementById('msgPill').textContent = TXT[lang].msgFxReset;
+    });
 
     document.getElementById('langEn').addEventListener('click', () => { lang = 'en'; localStorage.setItem('schizo_park_lang', 'en'); renderUI(); });
     document.getElementById('langJa').addEventListener('click', () => { lang = 'ja'; localStorage.setItem('schizo_park_lang', 'ja'); renderUI(); });
@@ -802,9 +1819,33 @@
     document.getElementById('rideFile').addEventListener('change', async e => {
       const files = Array.from(e.target.files || []); if (!files.length) return;
       for (const f of files) reelPool.push(await loadFile(f));
-      if (reelPool.length) updateSize(reelPool[0]);
+      if (reelPool.length && !getActiveBaseItem()) updateSize(reelPool[0]);
       renderUI();
       e.target.value = '';
+    });
+
+    document.getElementById('haloLogoFile').addEventListener('change', async e => {
+      const file = (e.target.files || [])[0]; if (!file) return;
+      haloLogoItem = await loadFile(file);
+      renderUI();
+      if (isRideReady('H')) previewCurrentFrame();
+      e.target.value = '';
+    });
+    document.getElementById('haloLogoStashBtn').addEventListener('click', () => {
+      const id = document.getElementById('stashSourceSel').value;
+      const entry = stash.find(s => s.id === id) || stash[0];
+      if (!entry) return;
+      const img = new Image();
+      img.onload = () => {
+        haloLogoItem = { type: 'image', el: img, name: `stash_${entry.route}`, route: entry.route, thumb: entry.thumb };
+        renderUI();
+        if (isRideReady('H')) previewCurrentFrame();
+      };
+      img.src = entry.thumb;
+    });
+    document.getElementById('haloLogoClearBtn').addEventListener('click', () => {
+      haloLogoItem = null; renderUI();
+      if (isRideReady('H')) previewCurrentFrame();
     });
 
     document.getElementById('reelThrowBtn').addEventListener('click', () => {
@@ -812,12 +1853,11 @@
       if (!picked.length) return;
       if (currentRideKey === 'A') knivesItems.push(...picked.map(x => ({ ...x })));
       else rideInputs[currentRideKey] = { ...picked[0] };
+      showCanvasView();
       updateSize(picked[0]);
+      lastMoshFrame = -999;
       renderUI();
-      if (isRideReady(currentRideKey)) {
-        const fps = getFps();
-        renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * fps)), fps);
-      }
+      if (isRideReady(currentRideKey)) previewCurrentFrame();
     });
     document.getElementById('reelClearBtn').addEventListener('click', () => { reelPool.forEach(x => { x.picked = false; }); renderUI(); });
 
@@ -834,13 +1874,15 @@
       }
       if (knivesItems.length) updateSize(knivesItems[0]);
       renderUI();
+      if (isRideReady('A')) previewCurrentFrame();
     });
 
     document.getElementById('playBtn').addEventListener('click', () => {
       if (!isRideReady(currentRideKey)) return;
+      showCanvasView();
       const ride = getRide(), fps = getFps();
       const tot = Math.max(1, Math.round(ride.params.dur * fps));
-      if (frame >= tot - 1) frame = 0;
+      if (frame >= tot - 1) { frame = 0; lastMoshFrame = -999; }
       playState = 'playing'; lastTick = performance.now(); renderUI();
       cancelAnimationFrame(rafId);
       const loop = async now => {
@@ -850,7 +1892,7 @@
           await renderRideFrame(ride, frame, tot, fps);
           if (frame >= tot - 1) {
             playState = 'paused';
-            document.getElementById('msgPill').textContent = `${ride.params.dur.toFixed(1)}s で一旦停止`;
+            document.getElementById('msgPill').textContent = TXT[lang].pausedAtEnd(ride.params.dur);
             renderUI(); return;
           }
           frame++;
@@ -861,31 +1903,33 @@
     });
     document.getElementById('pauseBtn').addEventListener('click', () => { playState = 'paused'; cancelAnimationFrame(rafId); renderUI(); });
     document.getElementById('stopBtn').addEventListener('click', () => {
-      playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0; ghostRing.length = 0; renderUI();
-      if (isRideReady(currentRideKey)) renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * getFps())), getFps());
+      playState = 'stopped'; cancelAnimationFrame(rafId); frame = 0; ghostRing.length = 0; lastMoshFrame = -999;
+      showCanvasView(); renderUI();
+      if (isRideReady(currentRideKey)) previewCurrentFrame();
     });
     document.getElementById('scrubSlider').addEventListener('input', e => {
       if (!isRideReady(currentRideKey)) return;
       playState = 'paused'; cancelAnimationFrame(rafId);
       frame = parseInt(e.target.value, 10) || 0;
-      const fps = getFps();
-      renderRideFrame(getRide(), frame, Math.max(1, Math.round(getRide().params.dur * fps)), fps);
+      previewCurrentFrame();
       renderUI();
     });
 
+    document.getElementById('resSel').addEventListener('change', () => {
+      updateSize(getActiveBaseItem());
+      if (isRideReady(currentRideKey)) previewCurrentFrame();
+    });
     document.getElementById('fpsSel').addEventListener('change', () => {
-      frame = 0; renderUI();
-      if (isRideReady(currentRideKey)) renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * getFps())), getFps());
+      frame = 0; lastMoshFrame = -999; renderUI();
+      if (isRideReady(currentRideKey)) previewCurrentFrame();
     });
 
     document.getElementById('reloadBtn').addEventListener('click', async () => {
-      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0;
-      document.getElementById('resultVideo').pause(); document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
-      renderUI();
+      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; frame = 0; lastMoshFrame = -999;
+      showCanvasView(); renderUI();
       if (isRideReady(currentRideKey)) {
-        const fps = getFps();
-        updateSize(currentRideKey === 'A' ? knivesItems[0] : rideInputs[currentRideKey]);
-        await renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * fps)), fps);
+        updateSize(getActiveBaseItem());
+        await renderRideFrame(getRide(), 0, Math.max(1, Math.round(getRide().params.dur * getFps())), getFps());
       }
       document.getElementById('msgPill').textContent = TXT[lang].msgReloaded;
     });
@@ -893,8 +1937,10 @@
     document.getElementById('stashBtn').addEventListener('click', () => {
       if (!isRideReady(currentRideKey)) return;
       const ride = getRide();
-      const thumb = canvas.toDataURL('image/jpeg', 0.88);
-      const route = currentRideKey === 'A' ? `A(${knivesItems.length})` : (rideInputs[currentRideKey].route === 'RAW' ? ride.key : rideInputs[currentRideKey].route);
+      const thumb = canvas.toDataURL('image/jpeg', 0.9);
+      const route = currentRideKey === 'A'
+        ? `A(${knivesItems.length})`
+        : (currentRideKey === 'L' && !rideInputs.L ? 'L' : (rideInputs[currentRideKey].route === 'RAW' ? ride.key : rideInputs[currentRideKey].route));
       const img = new Image(); img.src = thumb;
       const entry = { id: crypto.randomUUID(), route, thumb, item: { type: 'image', el: img, name: `${ride.key}.jpg`, route, thumb } };
       stash.unshift(entry); activeStashId = entry.id;
@@ -907,45 +1953,48 @@
     document.getElementById('exportBtn').addEventListener('click', async () => {
       if (!isRideReady(currentRideKey)) return;
       const ride = getRide(), fps = getFps();
-      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0;
+      playState = 'stopped'; cancelAnimationFrame(rafId); ghostRing.length = 0; lastMoshFrame = -999;
       document.getElementById('exportBtn').disabled = true;
-      document.getElementById('exportModal').classList.remove('show');
-      document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
-      updateSize(currentRideKey === 'A' ? knivesItems[0] : rideInputs[currentRideKey]);
+      showCanvasView();
+      updateSize(getActiveBaseItem());
 
-      const tot = Math.max(1, Math.round(ride.params.dur * fps));
-      const stream = canvas.captureStream(0);
-      const track = stream.getVideoTracks()[0];
-      let mime = 'video/webm';
-      for (const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8', 'video/webm']) {
-        if (MediaRecorder.isTypeSupported(m)) { mime = m; break; }
-      }
-      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
-      const chunks = []; rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      const done = new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: mime })); });
-      rec.start();
+      try {
+        const tot = Math.max(1, Math.round(ride.params.dur * fps));
+        const stream = canvas.captureStream(0);
+        const track = stream.getVideoTracks()[0];
+        let mime = 'video/webm';
+        for (const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8', 'video/webm']) {
+          if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) { mime = m; break; }
+        }
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        const done = new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: mime })); });
+        rec.start();
 
-      const baseVid = (currentRideKey !== 'A' && rideInputs[currentRideKey]?.type === 'video') ? rideInputs[currentRideKey].el : null;
-      for (let f = 0; f < tot; f++) {
-        if (baseVid) await seekVid(baseVid, f / fps);
-        await renderRideFrame(ride, f, tot, fps, true);
-        if (track && typeof track.requestFrame === 'function') track.requestFrame();
-        document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
-        if (f % 4 === 0) await new Promise(r => setTimeout(r, 0));
+        for (let f = 0; f < tot; f++) {
+          await renderRideFrame(ride, f, tot, fps);
+          if (track && typeof track.requestFrame === 'function') track.requestFrame();
+          document.getElementById('msgPill').textContent = TXT[lang].msgExporting(f + 1, tot);
+          if (f % 3 === 0) await new Promise(r => setTimeout(r, 0));
+        }
+        rec.stop();
+        const blob = await done;
+        const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+        lastBlob = blob; lastName = `schizo_${ride.key.toLowerCase()}.${ext}`;
+        const url = URL.createObjectURL(blob);
+        canvas.style.display = 'none';
+        const vid = document.getElementById('resultVideo'); vid.src = url; vid.style.display = 'block';
+        const dl = document.getElementById('dlLink'); dl.href = url; dl.download = lastName; dl.textContent = TXT[lang].dl(ext);
+        const file = new File([blob], lastName, { type: blob.type });
+        document.getElementById('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [file] })) ? 'inline-flex' : 'none';
+        document.getElementById('exportLabel').textContent = TXT[lang].msgDone(ext);
+        document.getElementById('exportModal').classList.add('show');
+      } catch (err) {
+        document.getElementById('msgPill').textContent = TXT[lang].msgExportErr(err?.message || err);
+      } finally {
+        document.getElementById('exportBtn').disabled = !isRideReady(currentRideKey);
       }
-      rec.stop();
-      const blob = await done;
-      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-      lastBlob = blob; lastName = `schizo_${ride.key.toLowerCase()}.${ext}`;
-      const url = URL.createObjectURL(blob);
-      canvas.style.display = 'none';
-      const vid = document.getElementById('resultVideo'); vid.src = url; vid.style.display = 'block';
-      const dl = document.getElementById('dlLink'); dl.href = url; dl.download = lastName; dl.textContent = TXT[lang].dl(ext);
-      const file = new File([blob], lastName, { type: blob.type });
-      document.getElementById('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [file] })) ? 'inline-flex' : 'none';
-      document.getElementById('exportLabel').textContent = TXT[lang].msgDone(ext);
-      document.getElementById('exportModal').classList.add('show');
-      document.getElementById('exportBtn').disabled = false;
     });
 
     document.getElementById('shareBtn').addEventListener('click', async () => {
@@ -956,13 +2005,10 @@
     document.getElementById('copyBtn').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(`schizo machine\n${location.href}`); document.getElementById('msgPill').textContent = TXT[lang].copied; } catch (_) {}
     });
-    document.getElementById('backBtn').addEventListener('click', () => {
-      document.getElementById('exportModal').classList.remove('show');
-      document.getElementById('resultVideo').pause(); document.getElementById('resultVideo').style.display = 'none'; canvas.style.display = 'block';
-    });
+    document.getElementById('backBtn').addEventListener('click', showCanvasView);
 
+    updateSize(null);
     renderUI();
   </script>
 </body>
 </html>
-
