@@ -53,6 +53,7 @@
       position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 52vh;
       background: #07080b; border: 1px solid var(--border); border-radius: 8px;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: border-color 0.12s, box-shadow 0.12s;
     }
     canvas#workCanvas, video#resultVideo {
       max-width: 100%; max-height: 100%; background: #000;
@@ -75,7 +76,7 @@
       position: absolute; inset: 12px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 10px; text-align: center;
       border: 1px dashed #3d455c; border-radius: 6px; padding: 16px;
-      background: rgba(15,17,23,0.92); color: var(--muted); font-size: 12px;
+      background: rgba(15,17,23,0.92); color: var(--muted); font-size: 12px; line-height: 1.6;
     }
 
     .card {
@@ -173,7 +174,7 @@
       <canvas id="workCanvas" width="480" height="480"></canvas>
       <video id="resultVideo" controls playsinline></video>
       <div class="empty" id="emptyBox">
-        <div>画像・動画を数枚入れて<br>「AUTO」か「再生」を押すだけ。</div>
+        <div>画像・動画をここへ直接ドラッグ＆ドロップ<br>または Ctrl+V で貼り付けして<br>「AUTO」か「再生」を押すだけ。</div>
         <label class="file-lbl accent" style="flex:0;">+ 素材を入れる<input id="mediaIn2" type="file" accept="image/*,video/*" multiple style="display:none;" /></label>
       </div>
       <div class="hud">
@@ -228,7 +229,7 @@
       </div>
     </div>
 
-    <div class="foot">キー操作: Space=再生 / Enter=REC / 1〜6=FXパッド</div>
+    <div class="foot">Space=再生 / Enter=REC / 1〜6=FXパッド / 画像は直D&amp;D・Ctrl+V可</div>
   </div>
 
   <script>
@@ -243,8 +244,8 @@
     const KEY_MAP = Object.fromEntries(FX.map(x => [x.key, x.id]));
 
     let assets = [];
-    let clips = [];   // { asset, start, dur }
-    let fxBands = []; // { fxId, start, dur }
+    let clips = [];
+    let fxBands = [];
     let look = 'cyan';
     let bpm = 140;
     let totalDur = 0;
@@ -296,6 +297,23 @@
       }
       buildTimeline(clips.length ? totalDur : (audioObj.dur > 5 ? Math.min(120, audioObj.dur) : 20));
       setMsg(`${assets.length}個の素材を読み込みました`);
+    }
+
+    async function addImageFromUrl(url) {
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = url;
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+        assets.push({ kind: 'image', el: img, name: 'WEB_IMG' });
+        buildTimeline(clips.length ? totalDur : (audioObj.dur > 5 ? Math.min(120, audioObj.dur) : 20));
+        setMsg(`Web画像を追加しました（計 ${assets.length} 個）`);
+      } catch (_) {
+        setMsg('直読みブロック(CORS)中です。画像を右クリック「コピー」→ Ctrl+V なら入ります');
+      }
     }
 
     async function loadAudio(file) {
@@ -436,7 +454,7 @@
       }
     }
 
-    function applyLook(t) {
+    function applyLook() {
       if (look === 'clean') return;
       ctx.save();
       ctx.globalCompositeOperation = 'color';
@@ -467,7 +485,7 @@
       drawCover(c.asset);
 
       ['rubik', 'ghost', 'pixel', 'sensor', 'whip'].forEach(id => { if (active.has(id)) applyFx(id, f, t); });
-      applyLook(t);
+      applyLook();
 
       document.getElementById('hudCut').textContent = `${idx + 1} / ${clips.length}`;
       document.getElementById('hudTime').textContent = `${fmt(t)} / ${fmt(totalDur)}`;
@@ -637,6 +655,45 @@
     });
     window.addEventListener('keyup', e => { if (KEY_MAP[e.key]) releasePad(KEY_MAP[e.key]); });
     window.addEventListener('blur', () => { held.clear(); updatePads(); });
+
+    // === 直ドラッグ＆ドロップ対応（ローカルファイル & Web上の画像URL） ===
+    const stageEl = document.querySelector('.stage');
+    ['dragenter', 'dragover'].forEach(ev => {
+      stageEl.addEventListener(ev, e => {
+        e.preventDefault();
+        stageEl.style.borderColor = 'var(--accent)';
+        stageEl.style.boxShadow = '0 0 0 2px var(--accent) inset';
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      stageEl.addEventListener(ev, e => {
+        e.preventDefault();
+        stageEl.style.borderColor = 'var(--border)';
+        stageEl.style.boxShadow = 'none';
+      });
+    });
+    stageEl.addEventListener('drop', async e => {
+      const dt = e.dataTransfer;
+      if (!dt) return;
+      if (dt.files && dt.files.length > 0) {
+        loadMedia(dt.files);
+        return;
+      }
+      const html = dt.getData('text/html') || '';
+      const uri = dt.getData('text/uri-list') || '';
+      const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+      const url = (m && m[1]) || uri.split('\n').find(u => u && !u.startsWith('#'));
+      if (url && /^https?:|^data:image\//.test(url)) {
+        await addImageFromUrl(url);
+      }
+    });
+
+    // === クリップボード貼り付け対応（Ctrl+V / Cmd+V） ===
+    window.addEventListener('paste', e => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const imgFiles = items.filter(it => it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
+      if (imgFiles.length) loadMedia(imgFiles);
+    });
   </script>
 </body>
 </html>
