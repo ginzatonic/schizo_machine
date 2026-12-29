@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>schizo machine — NLE Edition</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101116'/><rect x='4' y='7' width='24' height='5' rx='1' fill='%2300f59b'/><rect x='4' y='14' width='16' height='5' rx='1' fill='%2300e5ff'/><rect x='4' y='21' width='20' height='5' rx='1' fill='%23ff2a6d'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +30,7 @@
     }
     @media (min-height: 860px) { :root { --tl-height: 318px; } }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100vh; overflow: hidden;
       background: var(--bg); color: var(--text); font-family: var(--sans);
@@ -50,13 +50,14 @@
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 10px; background: #111319; border-bottom: 1px solid var(--border); gap: 8px;
+      overflow-x: auto; overflow-y: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+    .brand { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-weight: 700; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
     .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(0,245,155,0.7); }
     .brand-dot.rec { background: var(--pink); box-shadow: 0 0 10px rgba(255,42,109,0.8); animation: blink .55s infinite alternate; }
     @keyframes blink { from { opacity: 0.45; } to { opacity: 1; } }
     .badge { font-family: var(--mono); font-size: 9px; padding: 1px 6px; border-radius: 3px; border: 1px solid #304c59; background: #13252d; color: var(--cyan); }
-    .top-ctrl { display: flex; align-items: center; gap: 5px; }
+    .top-ctrl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .lang-box { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--bg); }
     .lang-btn { background: transparent; border: none; color: var(--muted); font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 3px 6px; cursor: pointer; }
     .lang-btn.active { background: var(--text); color: #0c0d11; }
@@ -79,7 +80,6 @@
     .btn.pink.active { background: var(--pink); border-color: var(--pink); color: #fff; }
     .btn.amber { border-color: #7a5817; color: var(--amber); }
     .btn.amber.active { background: var(--amber); border-color: var(--amber); color: #140f03; }
-    .btn.active-tool { background: #153b31; border-color: var(--accent); color: var(--accent); }
     .btn.mini { padding: 2px 6px; font-size: 9.5px; }
     .file-lbl {
       background: var(--panel-2); border: 1px dashed #454d63; border-radius: 4px;
@@ -89,12 +89,12 @@
     .file-lbl:hover { border-color: var(--accent); color: var(--accent); }
     .file-lbl.accent { border-style: solid; border-color: var(--accent); color: var(--accent); background: #11241d; }
 
-    /* 3-COLUMN UPPER WORKSPACE (BIN | MONITOR | EFFECTS & INSPECTOR) */
+    /* 3-COLUMN UPPER WORKSPACE */
     .workspace {
       display: grid; grid-template-columns: minmax(220px, 265px) minmax(360px, 1fr) minmax(275px, 325px);
       min-height: 0; min-width: 0; border-bottom: 1px solid var(--border);
     }
-    @media (max-width: 1020px) {
+    @media (max-width: 1020px) and (min-width: 861px) {
       .workspace { grid-template-columns: 205px 1fr 250px; }
     }
 
@@ -105,7 +105,7 @@
     .panel:last-child { border-right: none; }
     .panel-tabs {
       display: flex; align-items: stretch; height: 28px; background: #12141a;
-      border-bottom: 1px solid var(--border); flex-shrink: 0;
+      border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto;
     }
     .ptab {
       background: transparent; border: none; color: var(--muted); font-size: 10px; font-weight: 700;
@@ -159,11 +159,11 @@
     }
     video#resultVideo { display: none; }
     .stage-empty {
-      position: absolute; inset: 16px; display: flex; flex-direction: column;
+      position: absolute; inset: 12px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 10px; text-align: center;
-      background: rgba(15,17,23,0.9); border: 1px dashed #3d455c; border-radius: 6px; padding: 18px;
+      background: rgba(15,17,23,0.92); border: 1px dashed #3d455c; border-radius: 6px; padding: 14px;
     }
-    .stage-empty p { font-size: 11px; color: var(--muted); line-height: 1.6; max-width: 340px; }
+    .stage-empty p { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 340px; }
     .hud-row {
       position: absolute; top: 8px; left: 8px; right: 8px;
       display: flex; justify-content: space-between; pointer-events: none; gap: 5px;
@@ -174,13 +174,13 @@
       background: rgba(10,11,16,0.88); border: 1px solid #2f3445; color: var(--text);
     }
     .pill.rec { border-color: var(--pink); color: var(--pink); font-weight: 700; }
-    .pill.msg { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+    .pill.msg { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
     .razor-tag { border-color: var(--pink); color: #ff8fb1; }
 
     .export-modal {
-      position: absolute; inset: 14px; background: rgba(13,16,20,0.97);
+      position: absolute; inset: 12px; background: rgba(13,16,20,0.97);
       border: 1px solid var(--accent); border-radius: 6px; display: none;
-      flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; z-index: 30;
+      flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; z-index: 30;
     }
     .export-modal.show { display: flex; }
     .dl-btn {
@@ -226,30 +226,32 @@
     .transport {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 0 10px; background: #13151c; border-bottom: 1px solid var(--border);
+      overflow-x: auto; overflow-y: hidden;
     }
-    .t-grp { display: flex; align-items: center; gap: 5px; }
+    .t-grp { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .tc {
       font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--cyan);
       background: #0b0c10; border: 1px solid var(--border); border-radius: 3px;
-      padding: 2px 8px; min-width: 96px; text-align: center;
+      padding: 2px 8px; min-width: 92px; text-align: center;
     }
 
     /* LIVE FX PADS STRIP */
     .pad-strip {
       display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
       padding: 4px 10px; background: #0d0e13; border-bottom: 1px solid var(--border);
+      touch-action: none;
     }
     .pad-btn {
       position: relative; background: #181a23; border: 1px solid #2e3240; border-radius: 3px;
       padding: 0 7px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
       color: var(--text); font-family: var(--mono); font-size: 9.5px; font-weight: 700;
-      overflow: hidden; transition: transform 0.04s, background 0.05s;
+      overflow: hidden; transition: transform 0.04s, background 0.05s; touch-action: none;
     }
     .pad-btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pad-col, var(--accent)); }
     .pad-btn .pk { font-size: 8px; color: var(--muted); border: 1px solid #353b4d; border-radius: 2px; padding: 0 3px; }
     .pad-btn.active {
-      transform: scale(0.97);
-      background: color-mix(in srgb, var(--pad-col, var(--accent)) 32%, #0e0f14);
+      transform: scale(0.96);
+      background: color-mix(in srgb, var(--pad-col, var(--accent)) 35%, #0e0f14);
       border-color: var(--pad-col, var(--accent));
       box-shadow: 0 0 10px color-mix(in srgb, var(--pad-col, var(--accent)) 45%, transparent);
     }
@@ -295,15 +297,46 @@
     .ic-btn.locked { color: var(--amber); border-color: #6b5017; background: #2d220d; }
     .ic-btn.muted { color: var(--pink); border-color: #6b2038; background: #2d121b; }
 
-    .tl-scroll { overflow-x: auto; overflow-y: hidden; position: relative; background: #0a0b0f; }
+    .tl-scroll { overflow-x: auto; overflow-y: hidden; position: relative; background: #0a0b0f; -webkit-overflow-scrolling: touch; }
     .tl-scroll.drop-target { outline: 2px dashed var(--accent); outline-offset: -3px; }
-    canvas#tlCanvas { display: block; }
+    canvas#tlCanvas { display: block; touch-action: pan-x; }
 
     .kbd { font-family: var(--mono); font-size: 9px; padding: 1px 4px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); color: var(--accent); }
     .info-line { font-size: 10px; color: var(--muted); line-height: 1.55; }
     .info-line strong { color: var(--text); font-family: var(--mono); }
     .footer-note { font-family: var(--mono); font-size: 9.5px; color: var(--muted); text-align: center; padding-top: 4px; }
     .footer-note a { color: var(--text); text-decoration: none; }
+
+    /* === MOBILE RESPONSIVE (<= 860px) === */
+    @media (max-width: 860px) {
+      html, body { height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }
+      .app {
+        display: flex; flex-direction: column; height: auto; min-height: 100vh;
+      }
+      .topbar { height: auto; min-height: 44px; padding: 6px 8px; flex-wrap: wrap; gap: 6px; order: 1; }
+      .workspace { display: contents; }
+      .monitor-wrap { order: 2; border-right: none; border-bottom: 1px solid var(--border); }
+      .stage { min-height: 260px; max-height: 48vh; padding: 6px; }
+      .transport { order: 3; height: auto; min-height: 44px; padding: 6px 8px; flex-wrap: wrap; gap: 6px; }
+      .pad-strip {
+        order: 4; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px;
+      }
+      .pad-btn { height: 48px; font-size: 10.5px; padding: 0 8px 0 11px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; }
+      .pad-btn .pk { font-size: 8px; }
+      .timeline-shell {
+        order: 5; grid-template-columns: 38px 96px 1fr; height: auto;
+        border-bottom: 1px solid var(--border);
+      }
+      .tl-headers { font-size: 8.5px; }
+      .tl-hd { padding: 0 3px 0 4px; }
+      .ic-btn { width: 16px; height: 16px; font-size: 8.5px; }
+      .panel.bin-panel { order: 6; border-right: none; border-bottom: 1px solid var(--border); max-height: 360px; }
+      .panel.fx-panel { order: 7; border-right: none; max-height: 460px; }
+      .btn { padding: 6px 10px; font-size: 11px; }
+      .btn.mini { padding: 5px 8px; font-size: 10px; }
+      .file-lbl { padding: 6px 10px; }
+      .tool-btn { width: 32px; height: 32px; }
+    }
   </style>
 </head>
 <body>
@@ -334,6 +367,7 @@
           <option value="audio">Video+BGM (1x)</option>
         </select>
         <button type="button" class="btn mini cyan" id="demoTopBtn">DEMO</button>
+        <button type="button" class="btn mini accent" id="autoBuildBtn">AUTO 1-MIN</button>
         <button type="button" class="btn mini" id="saveProjBtn">Save</button>
         <label class="file-lbl" style="padding:2px 6px;font-size:10px;"><span id="lblLoadProj">Load</span><input id="loadProjInput" type="file" accept=".json,application/json" style="display:none;" /></label>
         <button type="button" class="btn accent" id="exportBtn" disabled>EXPORT</button>
@@ -343,7 +377,7 @@
     <!-- 3-PANEL UPPER WORKSPACE -->
     <section class="workspace">
       <!-- PANEL 1: PROJECT / MEDIA BIN -->
-      <aside class="panel">
+      <aside class="panel bin-panel">
         <div class="panel-tabs">
           <button type="button" class="ptab active" id="binTabMedia"></button>
         </div>
@@ -405,7 +439,7 @@
       </section>
 
       <!-- PANEL 3: EFFECTS LIBRARY & EFFECT CONTROLS -->
-      <aside class="panel">
+      <aside class="panel fx-panel">
         <div class="panel-tabs">
           <button type="button" class="ptab active" data-rtab="fx" id="rtabFx"></button>
           <button type="button" class="ptab" data-rtab="ctrl" id="rtabCtrl"></button>
@@ -495,7 +529,7 @@
         binDrop: '画像・動画・音声をドロップ（V1/V2へドラッグ配置）',
         binAssets: 'IMPORTED MEDIA', binGen: 'GENERATORS / 調整層',
         monTab: 'プログラムモニター',
-        emptyText: '素材ビンへ画像・動画を放り込み、タイムラインへドラッグして配置。右上の「DEMO」を押すとシアン→ニュートラル→マゼンタの調整レイヤー分割サンプルを読み込めます。',
+        emptyText: '素材を入れて「AUTO 1-MIN」を押すと1分構成を一瞬で自動作成。まず試すなら「DEMO」をどうぞ。',
         emptyAdd: '+ V1へ追加', demo: 'DEMO',
         rtabFx: 'エフェクト', rtabCtrl: 'プロパティ', rtabSeq: '設定/調整', rtabKeys: '説明',
         play: '再生', pause: '停止', rec: 'REC', recOn: 'REC中', stop: '頭出し',
@@ -554,7 +588,7 @@
         binDrop: 'Drop images, videos or audio (drag onto V1/V2)',
         binAssets: 'IMPORTED MEDIA', binGen: 'GENERATORS / ADJ',
         monTab: 'Program Monitor',
-        emptyText: 'Import media into the Bin and drag onto timeline tracks, or click DEMO to load a 3-chapter split Adjustment Layer sample.',
+        emptyText: 'Import media and hit AUTO 1-MIN to build a 1-minute cut instantly, or try DEMO.',
         emptyAdd: '+ Add to V1', demo: 'DEMO',
         rtabFx: 'Effects', rtabCtrl: 'Properties', rtabSeq: 'Sequence', rtabKeys: 'Keys',
         play: 'Play', pause: 'Pause', rec: 'REC', recOn: 'REC ON', stop: 'Stop',
@@ -630,11 +664,11 @@
     };
     let audioTrack = { name: '', el: null, buffer: null, peaks: null, dur: 0, volume: 0.85 };
 
-    let tool = 'select'; // 'select' | 'razor'
+    let tool = 'select';
     let snapOn = true;
     let isErasing = false;
-    let selection = null; // { kind: 'v1'|'v2'|'text'|'adj'|'fx', id }
-    let rightTab = 'fx';  // 'fx'|'ctrl'|'seq'|'keys'
+    let selection = null;
+    let rightTab = 'fx';
     let pxPerSec = 110;
     let playTime = 0;
     let isPlaying = false;
@@ -651,7 +685,6 @@
     let dragState = null;
     let audioCtx = null;
 
-    // 決定論的ステートfulエフェクト（Ghost / Mosh）のスコープ分離バッファ
     const fxState = new Map();
 
     const hiddenMedia = document.createElement('div');
@@ -684,20 +717,11 @@
     };
 
     function getRowGeo() {
-      const ruler = 22;
-      const txt = 26;
-      const adj = 24;
+      const ruler = 22, txt = 26, adj = 24;
       const fxLane = tracks.fx.expanded ? 11 : 3;
       const fx = tracks.fx.expanded ? fxLane * FX_LIST.length : 22;
-      const v2 = 34;
-      const v1 = 38;
-      const aud = 30;
-      const yTxt = ruler;
-      const yAdj = yTxt + txt;
-      const yFx = yAdj + adj;
-      const yV2 = yFx + fx;
-      const yV1 = yV2 + v2;
-      const yAud = yV1 + v1;
+      const v2 = 34, v1 = 38, aud = 30;
+      const yTxt = ruler, yAdj = yTxt + txt, yFx = yAdj + adj, yV2 = yFx + fx, yV1 = yV2 + v2, yAud = yV1 + v1;
       return { ruler, txt, adj, fx, fxLane, v2, v1, aud, yTxt, yAdj, yFx, yV2, yV1, yAud, totalH: yAud + aud };
     }
 
@@ -874,7 +898,7 @@
       rightTab = 'ctrl'; showCanvasView(); renderAll(); previewNow();
     }
 
-    // === RAZOR SPLIT (C / Ctrl+K) ===
+    // === RAZOR SPLIT ===
     function splitClipObj(kind, clipId, t) {
       if (isTrackLocked(kind)) return false;
       const arr = getTrackArray(kind); if (!arr) return false;
@@ -961,7 +985,85 @@
       renderAll(); previewNow();
     }
 
-    // === 6-LAYER DEMO (3-Chapter Split Adjustment Layer!) ===
+    // === AUTO-BUILD (1分構成をワンクリックで仮組み) ===
+    function autoBuildSequence(targetSec = 60) {
+      const mediaPool = Array.from(assets.values());
+      if (mediaPool.length === 0) {
+        setMsg(lang === 'ja' ? '先に素材ビンへ画像/動画を1枚以上入れてください' : 'Import at least 1 image/video into the Bin first');
+        return;
+      }
+
+      pushUndo();
+      v1Clips = []; v2Clips = []; adjClips = []; fxClips = []; textClips = [];
+
+      const beat = 60 / Math.max(60, seq.bpm);
+      const cutDur = Number((beat * 2).toFixed(3));
+      let cur = 0, idx = 0;
+
+      while (cur < targetSec - 2.0) {
+        const asset = mediaPool[idx % mediaPool.length];
+        const dur = (idx % 4 === 3) ? Number(beat.toFixed(3)) : cutDur;
+        v1Clips.push({
+          id: crypto.randomUUID(),
+          assetId: asset.id,
+          type: asset.kind,
+          name: asset.name,
+          start: Number(cur.toFixed(3)),
+          dur,
+          trimStart: 0,
+          fit: 'cover',
+          zoom: (idx % 3 === 1) ? 1.15 : 1.0,
+          panX: 0,
+          panY: 0,
+          effects: []
+        });
+
+        if (idx > 0 && idx % 6 === 0) {
+          fxClips.push({ id: crypto.randomUUID(), fxId: 'whip', start: Number(cur.toFixed(3)), dur: Number(beat.toFixed(3)) });
+        } else if (idx > 0 && idx % 10 === 0) {
+          fxClips.push({ id: crypto.randomUUID(), fxId: 'pixel', start: Number(cur.toFixed(3)), dur: Number((beat * 0.5).toFixed(3)) });
+        } else if (idx > 0 && idx % 14 === 0) {
+          fxClips.push({ id: crypto.randomUUID(), fxId: 'rubik', start: Number(cur.toFixed(3)), dur: Number(beat.toFixed(3)) });
+        }
+
+        cur += dur;
+        idx++;
+      }
+
+      const total = cur;
+      const t1 = Number((total * 0.33).toFixed(3));
+      const t2 = Number((total * 0.66).toFixed(3));
+      adjClips = [
+        { id: crypto.randomUUID(), name: 'CYAN DOC',   preset: 'cyan_doc',   start: 0,  dur: t1,          ...ADJ_PRESETS.cyan_doc },
+        { id: crypto.randomUUID(), name: 'CLASSIFIED', preset: 'classified', start: t1, dur: t2 - t1,     ...ADJ_PRESETS.classified },
+        { id: crypto.randomUUID(), name: 'PINK AI',    preset: 'pink_ai',    start: t2, dur: total - t2,  ...ADJ_PRESETS.pink_ai }
+      ];
+
+      v2Clips.push({
+        id: crypto.randomUUID(), type: 'halo_shape', name: 'HALO INTRO',
+        start: 0, dur: Math.min(4.0, total), z: 0, x: 0, y: 0, scale: 0.85,
+        opacity: 0.85, rot: 0, spin: 42, blend: 'lighter', mask: 'full',
+        keyThresh: 40, glow: 80, glowHue: 192, haloShape: 'star', effects: []
+      });
+
+      textClips.push({
+        id: crypto.randomUUID(), type: 'chrome', name: 'END TITLE',
+        start: Number(cur.toFixed(3)), dur: 2.0,
+        text: 'FIN|2026', metal: 'chrome', extrude: 10, glow: 72,
+        motion: 'slam', underGlobal: true, opaque: true
+      });
+
+      selection = { kind: 'adj', id: adjClips[0].id };
+      playTime = 0;
+      showCanvasView();
+      renderAll();
+      previewNow();
+      setMsg(lang === 'ja'
+        ? `AUTO完了（${(cur + 2).toFixed(1)}秒）— RECを押して1〜8でライブ上書き`
+        : `AUTO built (${(cur + 2).toFixed(1)}s) — Hit REC + 1–8 to perform!`);
+    }
+
+    // === 6-LAYER DEMO ===
     async function loadDemo() {
       pushUndo();
       v1Clips = []; v2Clips = []; textClips = []; adjClips = []; fxClips = [];
@@ -1014,7 +1116,6 @@
         { id: crypto.randomUUID(), fxId: 'whip', start: 3.4, dur: 0.85 },
         { id: crypto.randomUUID(), fxId: 'pixel', start: 4.25, dur: 0.35 }
       ];
-      // 3分割された調整レイヤー（シアン → 機密CRT → マゼンタ）
       adjClips = [
         { id: crypto.randomUUID(), name: 'CYAN DOC', preset: 'cyan_doc', start: 0.0, dur: 2.2, ...ADJ_PRESETS.cyan_doc },
         { id: crypto.randomUUID(), name: 'CLASSIFIED', preset: 'classified', start: 2.2, dur: 2.4, ...ADJ_PRESETS.classified },
@@ -1271,7 +1372,6 @@
           tmpX.putImageData(fd, 0, 0);
         }
       }
-      // クリップ直付けFX（V2単体）
       if (c.effects?.length) {
         for (const fxId of c.effects) if (fxId !== 'knives') applySpotFx(fxId, tmpX, w, h, f, t, `v2:${c.id}:${fxId}`);
       }
@@ -1367,7 +1467,6 @@
       const activeV1 = activeV1Idx >= 0 ? v1Clips[activeV1Idx] : null;
       const v1Knives = activeV1?.effects?.includes('knives');
 
-      // V1 BASE (+ Knives override + V1 attached effects)
       if (tracks.v1.vis) {
         if ((activeLaneFx.has('knives') || v1Knives) && v1Clips.length > 0) {
           const step = Math.max(1, padTune.knivesStep), kIdx = Math.floor(f / step);
@@ -1384,34 +1483,28 @@
         }
       }
 
-      // V2 OVERLAY
       if (tracks.v2.vis) {
         const actV2 = v2Clips.filter(c => t >= c.start && t < c.start + c.dur).sort((a,b)=>(a.z??1)-(b.z??1)||a.start-b.start);
         for (const c of actV2) await drawV2Clip(c, Math.max(0, t - c.start), f, t, w, h);
       }
 
-      // FX LANE BANDS & LIVE HELD PADS
       const order = ['rubik','radial','mosh','ghost','pixel','sensor','whip'];
       for (const fxId of order) if (activeLaneFx.has(fxId)) applySpotFx(fxId, ctx, w, h, f, t, `lane:${fxId}`);
 
-      // TXT/3D (under ADJ)
       const actText = tracks.txt.vis ? textClips.filter(c => t >= c.start && t < c.start + c.dur) : [];
       for (const c of actText) if (c.type === 'chrome' && c.underGlobal) drawChromeClip(c, Math.max(0, t - c.start), w, h);
 
-      // ADJ LAYER (Razor-splittable chapter wrapper)
       let curAdj = null;
       if (tracks.adj.vis) {
         curAdj = adjClips.find(c => t >= c.start && t < c.start + c.dur) || null;
         if (curAdj) applyAdjPass(curAdj, w, h, f, t);
       }
 
-      // TXT/3D (over ADJ)
       for (const c of actText) {
         if (c.type === 'chrome' && !c.underGlobal) drawChromeClip(c, Math.max(0, t - c.start), w, h);
         else if (c.type === 'subtitle') drawSubtitleClip(c, t, w, h);
       }
 
-      // HUD
       document.getElementById('hudCut').textContent = `V1 ${activeV1Idx>=0?activeV1Idx+1:'-'}/${v1Clips.length}`;
       const totF = Math.max(1, Math.round(getExportDuration() * fps));
       document.getElementById('hudFrame').textContent = `${f+1} / ${totF}f`;
@@ -1431,7 +1524,7 @@
       const eyeBtn = (tk) => `<button type="button" class="ic-btn ${tracks[tk].vis?'on':''}" data-eye="${tk}" title="Visibility">${tracks[tk].vis?'●':'○'}</button>`;
       const lockBtn = (tk) => `<button type="button" class="ic-btn ${tracks[tk].lock?'locked':''}" data-lock="${tk}" title="Lock">${tracks[tk].lock?'L':'u'}</button>`;
       hEl.innerHTML = `
-        <div class="tl-hd" style="height:${g.ruler}px;color:var(--muted);"><span>TIME</span><span>${seq.bpm}BPM</span></div>
+        <div class="tl-hd" style="height:${g.ruler}px;color:var(--muted);"><span>TIME</span><span>${seq.bpm}</span></div>
         <div class="tl-hd" style="height:${g.txt}px;color:var(--purple);"><span class="tname">${t.hdrTxt}</span><span class="tctrl">${eyeBtn('txt')}${lockBtn('txt')}</span></div>
         <div class="tl-hd" style="height:${g.adj}px;color:var(--cyan);"><span class="tname">${t.hdrAdj}</span><span class="tctrl">${eyeBtn('adj')}${lockBtn('adj')}</span></div>
         <div class="tl-hd" style="height:${g.fx}px;color:var(--amber);align-items:flex-start;padding-top:4px;"><span class="tname" style="cursor:pointer;" id="fxFoldLbl">${tracks.fx.expanded?'▾':'▸'} ${t.hdrFx}</span><span class="tctrl">${eyeBtn('fx')}${lockBtn('fx')}</span></div>
@@ -1456,7 +1549,6 @@
       tlCtx.fillStyle = '#090a0e'; tlCtx.fillRect(0, 0, cw, ch);
       const xOf = t => t * pxPerSec;
 
-      // Track backgrounds
       tlCtx.fillStyle = '#14161e'; tlCtx.fillRect(0, 0, cw, g.ruler);
       tlCtx.fillStyle = tracks.txt.vis ? 'rgba(184,125,255,0.06)' : 'rgba(255,255,255,0.015)'; tlCtx.fillRect(0, g.yTxt, cw, g.txt);
       tlCtx.fillStyle = tracks.adj.vis ? 'rgba(0,216,255,0.06)' : 'rgba(255,255,255,0.015)'; tlCtx.fillRect(0, g.yAdj, cw, g.adj);
@@ -1467,7 +1559,6 @@
       tlCtx.fillStyle = 'rgba(78,161,255,0.05)'; tlCtx.fillRect(0, g.yAud, cw, g.aud);
       [g.yTxt, g.yAdj, g.yFx, g.yV2, g.yV1, g.yAud].forEach(y => { tlCtx.fillStyle = '#242834'; tlCtx.fillRect(0, y, cw, 1); });
 
-      // BPM grid + ruler
       const beat = 60 / Math.max(40, seq.bpm), off = seq.beatOffset || 0;
       tlCtx.font = '600 9px "IBM Plex Mono",monospace';
       for (let b = 0; ; b++) {
@@ -1490,7 +1581,6 @@
           tlCtx.save(); tlCtx.beginPath(); tlCtx.rect(x+4, y, Math.max(0, ww-9), h); tlCtx.clip();
           tlCtx.fillStyle = '#fff'; tlCtx.font = '700 9.5px "IBM Plex Mono","Noto Sans JP",monospace';
           tlCtx.fillText(labelFn(c), x+6, y+h/2+3);
-          // クリップ直付けFXバッジ
           if ((kind === 'v1' || kind === 'v2') && c.effects?.length) {
             let bx = x + ww - 6;
             for (let i = c.effects.length - 1; i >= 0; i--) {
@@ -1506,7 +1596,6 @@
       drawBands(textClips, 'text', g.yTxt+3, g.txt-6, c => c.type==='chrome'?'#5b21b6':'#7e22ce', c => c.type==='chrome'?`3D ${c.text}`:`T ${c.text}`, tracks.txt.lock, tracks.txt.vis);
       drawBands(adjClips, 'adj', g.yAdj+3, g.adj-6, c => c.duotone==='cyan'?'#0369a1':c.duotone==='magenta'?'#9d174d':'#0e7490', c => `ADJ ${c.name}`, tracks.adj.lock, tracks.adj.vis);
 
-      // FX 8レーン
       if (tracks.fx.expanded) {
         FX_LIST.forEach((p, li) => {
           const y = g.yFx + li*g.fxLane + 1, h = g.fxLane - 2;
@@ -1533,7 +1622,6 @@
       drawBands(v2Clips, 'v2', g.yV2+3, g.v2-6, c => c.type==='halo_shape'?'#0e7490':(c.z===0?'#9d174d':'#be123c'), c => `${c.z===0?'[B]':'[F]'} ${c.name}`, tracks.v2.lock, tracks.v2.vis);
       drawBands(v1Clips, 'v1', g.yV1+3, g.v1-6, c => c.type.startsWith('bg_')?'#1e3a8a':'#0f766e', c => c.name, tracks.v1.lock, tracks.v1.vis);
 
-      // Audio Waveform
       if (audioTrack.peaks && audioTrack.dur > 0) {
         const wTot = xOf(audioTrack.dur), midY = g.yAud + g.aud/2, amp = g.aud*.43;
         tlCtx.fillStyle = 'rgba(78,161,255,0.16)'; tlCtx.fillRect(0, g.yAud+2, wTot, g.aud-4);
@@ -1549,7 +1637,6 @@
         tlCtx.fillStyle = 'rgba(148,163,184,0.4)'; tlCtx.font = '600 8.5px "IBM Plex Mono",monospace'; tlCtx.fillText(TXT[lang].audNone, 6, g.yAud+19);
       }
 
-      // Razor preview line
       if (tool === 'razor' && razorHoverT !== null && razorHoverTrack) {
         const rx = xOf(razorHoverT);
         tlCtx.save(); tlCtx.strokeStyle = '#ff2a6d'; tlCtx.lineWidth = 1.5; tlCtx.setLineDash([3, 3]);
@@ -1557,7 +1644,6 @@
         tlCtx.restore();
       }
 
-      // Playhead
       const px = xOf(playTime);
       tlCtx.fillStyle = isRecording ? '#ff2a6d' : '#fff';
       tlCtx.fillRect(px - 1, 0, 2, ch);
@@ -1655,7 +1741,6 @@
       else if (hit.area === 'empty' && hit.kind === 'text') placeGenerator('subtitle', st);
     });
 
-    // HTML5 Drag & Drop: Bin / Effects -> Timeline
     tlScroll.addEventListener('dragover', e => { e.preventDefault(); tlScroll.classList.add('drop-target'); });
     tlScroll.addEventListener('dragleave', () => tlScroll.classList.remove('drop-target'));
     tlScroll.addEventListener('drop', e => {
@@ -1740,7 +1825,7 @@
       });
     }
 
-    // === RIGHT PANEL (EFFECTS / PROPERTIES / SEQ / KEYS) ===
+    // === RIGHT PANEL ===
     function ctrlRow(label, type, obj, key, cfg = {}, onChg = () => {}) {
       const t = TXT[lang], row = document.createElement('div');
       row.className = `row ${cfg.span2 ? 'span2' : ''}`;
@@ -1869,7 +1954,6 @@
         }
         card.appendChild(g); body.appendChild(card);
 
-        // クリップ直付けFX管理（V1/V2）
         if (selection.kind === 'v1' || selection.kind === 'v2') {
           const fxCard = document.createElement('div'); fxCard.className = 'sec-box';
           fxCard.innerHTML = `<div class="sec-hd"><span>${escHtml(t.attachedFx)}</span></div>`;
@@ -1918,7 +2002,7 @@
           <div class="info-line"><span class="kbd">1–8</span> / <span class="kbd">QWER ASDF</span> Hold FX Pads</div>
           <div class="info-line"><span class="kbd">X</span> Live Erase · <span class="kbd">Del</span> Delete Selected</div>
           <div class="info-line"><span class="kbd">Ctrl+Z</span> Undo · <span class="kbd">Ctrl+Shift+Z</span> Redo</div>
-          <div class="info-line" style="margin-top:4px;">• <strong>3 Ways to apply 8FX:</strong> D&D onto V1/V2 clip, D&D onto FX lanes, or Hold pads while REC.</div>
+          <div class="info-line" style="margin-top:4px;">• <strong>AUTO 1-MIN:</strong> Import media and tap AUTO 1-MIN to build a 60s rough cut with 3-chapter ADJ layers, then hit REC + tap FX pads.</div>
           <div class="footer-note">By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Dopamine Age Ltd.</div>`;
         body.appendChild(kBox);
       }
@@ -2150,6 +2234,10 @@
     document.getElementById('fpsSel').onchange = previewNow;
     document.getElementById('demoBtn').onclick = loadDemo;
     document.getElementById('demoTopBtn').onclick = loadDemo;
+    document.getElementById('autoBuildBtn').onclick = () => {
+      const target = audioTrack.dur > 5 ? Math.min(180, audioTrack.dur) : 60;
+      autoBuildSequence(target);
+    };
     document.getElementById('binFileInput').onchange = e => { importFiles(e.target.files, null); e.target.value = ''; };
     document.getElementById('emptyFileInput').onchange = e => { importFiles(e.target.files, 'v1'); e.target.value = ''; };
     document.getElementById('packV1Btn').onclick = () => { if (!v1Clips.length || tracks.v1.lock) return; pushUndo(); let cur = 0; v1Clips.sort((a,b)=>a.start-b.start).forEach(c=>{c.start=Number(cur.toFixed(3));cur+=c.dur;}); drawTimeline(); previewNow(); };
